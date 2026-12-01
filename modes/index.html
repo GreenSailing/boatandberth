@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Modes – a calm home screen for your Android tablet · Boat &amp; Berth</title>
+<meta name="description" content="Modes: a home screen for Android tablets with a mode for every part of your day. Each mode sets its own apps, screen and sound, and switches by itself. From the makers of Boat & Berth.">
+<link rel="canonical" href="https://boatandberth.com/modes/">
+<link rel="icon" href="img/icon.png">
+<meta property="og:title" content="Modes – a calm home screen for your Android tablet">
+<meta property="og:description" content="A mode for every part of your day, and a Sail mode at its heart. From the makers of Boat & Berth.">
+<meta property="og:image" content="https://boatandberth.com/modes/img/start.webp">
+<style>
+@font-face{font-family:"Inter";font-weight:200;src:url("../fonts/inter-200.woff2") format("woff2");font-display:swap}
+@font-face{font-family:"Inter";font-weight:400;src:url("../fonts/inter-400.woff2") format("woff2");font-display:swap}
+@font-face{font-family:"Inter";font-weight:600;src:url("../fonts/inter-600.woff2") format("woff2");font-display:swap}
+:root{--cream:#F4F0EA;--sand:#E8E3DA;--card:#FFFFFF;--navy:#0B2340;--ink:#1E2A36;--soft:#5E6B78;--line:#DDD6CB;--clay:#C96B40;--sea:#2F6FB5;--grey:#9AA2AD;--red:#9E1B1B}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:var(--ink);font:17px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--sea)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;max-width:1120px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;color:var(--navy);text-decoration:none}
+.brand img{width:34px;height:34px;border-radius:9px}
+.top nav a{color:var(--soft);text-decoration:none;font-size:.92rem;margin-left:16px}
+.hero{padding:36px 0 56px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;align-items:center}
+.kicker{text-transform:uppercase;letter-spacing:.18em;font-size:.74rem;color:var(--clay);font-weight:600;margin:0 0 12px}
+h1{font-weight:200;font-size:clamp(2.4rem,6vw,4.1rem);line-height:1.05;letter-spacing:-.02em;color:var(--navy);margin:0 0 18px}
+.lead{font-size:1.15rem;color:var(--soft);margin:0 0 26px;max-width:34em}
+.play{display:inline-flex;align-items:center;gap:10px;background:var(--navy);color:#fff;border-radius:12px;padding:12px 18px;font-weight:600;text-decoration:none}
+.play[aria-disabled="true"]{opacity:.85;cursor:default}
+.play small{display:block;font-weight:400;font-size:.75rem;opacity:.8}
+.meta{margin:14px 0 0;color:var(--soft);font-size:.88rem}
+.shot{border-radius:18px;overflow:hidden;box-shadow:0 18px 50px rgba(11,35,64,.16);background:#fff}
+.tablet{border:10px solid #15191E;border-radius:26px;overflow:hidden;box-shadow:0 22px 60px rgba(11,35,64,.22)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+section.alt{background:var(--sand)}
+h2{font-weight:200;font-size:clamp(1.9rem,4vw,2.7rem);line-height:1.12;letter-spacing:-.01em;color:var(--navy);margin:0 0 14px}
+h3{font-size:1.05rem;margin:0 0 6px;color:var(--navy)}
+.sub{color:var(--soft);max-width:44em;margin:0 0 30px}
+.points{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}
+.point{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.point p{margin:0;color:var(--soft);font-size:.95rem}
+.dot{width:14px;height:14px;border-radius:4px;margin-bottom:12px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;align-items:start}
+ul.list{margin:0;padding:0;list-style:none}
+ul.list li{padding:10px 0 10px 26px;border-bottom:1px solid var(--line);position:relative}
+ul.list li:last-child{border-bottom:0}
+ul.list li::before{content:"";position:absolute;left:2px;top:19px;width:10px;height:10px;border-radius:3px;background:var(--clay)}
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:26px}
+figure{margin:0}
+figcaption{font-size:.85rem;color:var(--soft);margin-top:8px}
+.safety{margin:22px 0 0;padding:14px 16px;border-left:4px solid var(--red);background:#fff;border-radius:0 12px 12px 0;font-size:.93rem}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+th,td{text-align:left;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line);font-size:.95rem}
+th{width:34%;color:var(--navy);font-weight:600}
+tr:last-child th,tr:last-child td{border-bottom:0}
+.soon{display:inline-block;font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;background:#FCE9DE;color:#8A3F17;border-radius:99px;padding:2px 8px;margin-left:6px;vertical-align:1px}
+.note{font-size:.82rem;color:var(--soft);margin-top:18px}
+footer{background:var(--navy);color:#D5DEE8;padding:36px 0;font-size:.9rem}
+footer a{color:#fff}
+footer .row{display:flex;flex-wrap:wrap;gap:10px 22px;margin-bottom:12px}
+@media (max-width:820px){
+  .hero .wrap,.split{grid-template-columns:1fr;gap:26px}
+  .gallery{grid-template-columns:1fr}
+  .top nav{display:none}
+  .tablet{border-width:7px;border-radius:18px}
+  section{padding:42px 0}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="./"><img src="img/icon.png" alt="" width="34" height="34">Modes</a>
+  <nav><a href="#sail">Sail mode</a><a href="#look">Make it yours</a><a href="#price">Price</a><a href="../">Boat &amp; Berth</a></nav>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <p class="kicker">Home screen for Android tablets</p>
+      <h1>One tablet. A mode for every moment.</h1>
+      <p class="lead">Home, Bedside, Travel, Sail: each mode has its own apps, screen and sound settings. Modes switches by itself as your day changes.</p>
+      <a class="play" aria-disabled="true" role="link">▶ <span>Coming to Google Play<small>after closed testing</small></span></a>
+      <p class="meta">Free to download · Android 10 or newer · English</p>
+    </div>
+    <div class="tablet"><img src="img/start.webp" srcset="img/start-640.webp 640w, img/start.webp 1280w" sizes="(max-width:820px) 100vw, 640px" width="1280" height="800" alt="Modes start screen with a large clock and the mode tiles Home, Travel, Sail, Tools, Bedside and Work"></div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <h2>The tablet adapts to you</h2>
+    <p class="sub">One tablet does many jobs. Modes gives each one its own screen, and changes the tablet to suit.</p>
+    <div class="points">
+      <div class="point"><div class="dot" style="background:var(--clay)"></div><h3>The right apps</h3><p>Each mode shows only the few apps and cards it needs.</p></div>
+      <div class="point"><div class="dot" style="background:var(--sea)"></div><h3>The right settings</h3><p>Brightness, screen timeout, keep-awake and Do Not Disturb change with the mode.</p></div>
+      <div class="point"><div class="dot" style="background:var(--grey)"></div><h3>Switches by itself</h3><p>At home Wi-Fi, on the charger or at set times. Or one tap.</p></div>
+      <div class="point"><div class="dot" style="background:var(--navy)"></div><h3>Calm</h3><p>Big type, no badges, no feeds. Red screens at night.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <h2>A mode for every part of the day</h2>
+    <div class="split">
+      <ul class="list">
+        <li>Ready-made: Home, Bedside, Travel, Tools, Work, Sail.</li>
+        <li>Or make your own: apps, cards, colour, name.</li>
+        <li>Your own settings come back when you leave a mode.</li>
+        <li>Touch lock against spray, sleeves and small hands.</li>
+      </ul>
+      <figure><div class="shot"><img src="img/editor.webp" srcset="img/editor-640.webp 640w, img/editor.webp 1280w" sizes="(max-width:820px) 100vw, 540px" width="1280" height="800" loading="lazy" alt="Mode editor with apps, cards, screen settings and automatic switching"></div><figcaption>The mode editor</figcaption></figure>
+    </div>
+    <div class="gallery">
+      <figure><div class="shot"><img src="img/bedside-640.webp" width="640" height="400" loading="lazy" alt="Bedside mode at night in dim red, with clock, next alarm and tomorrow's weather"></div><figcaption>Bedside, at night</figcaption></figure>
+      <figure><div class="shot"><img src="img/travel-640.webp" width="640" height="400" loading="lazy" alt="Travel mode with films and series"></div><figcaption>Travel</figcaption></figure>
+      <figure><div class="shot"><img src="img/fields-640.webp" width="640" height="400" loading="lazy" alt="Start screen in the Colour fields look, each mode a tall block of colour"></div><figcaption>The start screen in Colour fields</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="sail">
+  <div class="wrap">
+    <h2>Sail mode</h2>
+    <p class="sub">The cockpit screen, built for life on board.</p>
+    <div class="split">
+      <figure><div class="shot"><img src="img/sail.webp" srcset="img/sail-640.webp 640w, img/sail.webp 1280w" sizes="(max-width:820px) 100vw, 540px" width="1280" height="800" loading="lazy" alt="Sail mode under way with wind, waves, tide, a water-level battery and a red man-overboard button"></div><figcaption>Under way</figcaption></figure>
+      <ul class="list">
+        <li>Wind, waves, tide, speed and course.</li>
+        <li>Changes with the boat: under way, in harbour, at anchor.</li>
+        <li>Anchor watch with a full-screen drag alarm, also on a paired phone.</li>
+        <li>Man overboard: position, distance and bearing back, VHF steps.</li>
+        <li>Red night view.</li>
+        <li>Works with Boat &amp; Berth's logbook. <span class="soon">Coming soon</span></li>
+      </ul>
+    </div>
+    <div class="gallery" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+      <figure><div class="shot"><img src="img/anchor-night-640.webp" width="640" height="400" loading="lazy" alt="Sail mode at anchor in red night view, with the anchor watch running"></div><figcaption>At anchor, at night</figcaption></figure>
+      <figure><div class="shot"><img src="img/mob-640.webp" width="640" height="400" loading="lazy" alt="Man-overboard screen showing 86 m, bearing 254 degrees, an arrow and the VHF steps"></div><figcaption>Man overboard</figcaption></figure>
+    </div>
+    <p class="safety">Modes is a convenience aid, not a substitute for proper navigation, anchoring practice, a VHF radio or safety equipment.</p>
+  </div>
+</section>
+
+<section class="alt" id="look">
+  <div class="wrap">
+    <h2>Make it yours</h2>
+    <p class="sub">Three looks: Chart, Horizon and Colour fields.</p>
+    <div class="gallery">
+      <figure><div class="shot"><img src="img/look-chart-640.webp" width="640" height="400" loading="lazy" alt="Start screen in the Chart look"></div><figcaption>Chart</figcaption></figure>
+      <figure><div class="shot"><img src="img/look-horizon-640.webp" width="640" height="400" loading="lazy" alt="Start screen in the Horizon look, an evening sky over the sea"></div><figcaption>Horizon</figcaption></figure>
+      <figure><div class="shot"><img src="img/fields-640.webp" width="640" height="400" loading="lazy" alt="Start screen in the Colour fields look"></div><figcaption>Colour fields</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="price">
+  <div class="wrap">
+    <div class="split">
+      <div>
+        <h2>Private</h2>
+        <ul class="list">
+          <li>No account, no ads, no tracking.</li>
+          <li>Your data stays on the tablet.</li>
+          <li>Set-up saves to a file for a new tablet.</li>
+        </ul>
+        <p class="note">Read the <a href="privacy.html">Modes privacy policy</a>.</p>
+      </div>
+      <div>
+        <h2>Price</h2>
+        <table>
+          <tr><th>Download</th><td>Free, Google Play</td></tr>
+          <tr><th>Always free</th><td>Home, Bedside, Tools; anchor alarm and man overboard</td></tr>
+          <tr><th>Free trial</th><td>All other modes, 7 days</td></tr>
+          <tr><th>Unlock</th><td>Once, for good: US$6.99 / €6.99</td></tr>
+          <tr><th>Boat &amp; Berth members</th><td>Free with the Owner or Full plan <span class="soon">Coming soon</span></td></tr>
+          <tr><th>Ads, account</th><td>None</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="row">
+      <a href="privacy.html">Modes privacy policy</a>
+      <a href="mailto:info@boatandberth.com?subject=Modes">Help, ideas and bug reports: info@boatandberth.com</a>
+      <a href="../modes-phone/privacy.html">Modes Phone (for phones)</a>
+      <a href="../">Boat &amp; Berth</a>
+    </div>
+    <p>Pictures show the app's design; app tiles show apps users add themselves. App names belong to their owners.</p>
+    <p>Modes is published by Alison Weedall, trading as Green Sailing · © 2026</p>
+  </div>
+</footer>
+</body>
+</html>

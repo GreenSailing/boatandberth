@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Modes Phone – a calm home screen for your Android phone · Boat &amp; Berth</title>
+<meta name="description" content="Modes Phone: a calm home screen for Android phones. Three quiet screens, and a mode for Run, Sail, Hike, Ride and Travel. From the makers of Boat & Berth.">
+<link rel="canonical" href="https://boatandberth.com/modes-phone/">
+<link rel="icon" href="img/icon.png">
+<meta property="og:title" content="Modes Phone – your phone, calmed down">
+<meta property="og:image" content="https://boatandberth.com/modes-phone/img/main.webp">
+<style>
+@font-face{font-family:"Inter";font-weight:200;src:url("../fonts/inter-200.woff2") format("woff2");font-display:swap}
+@font-face{font-family:"Inter";font-weight:400;src:url("../fonts/inter-400.woff2") format("woff2");font-display:swap}
+@font-face{font-family:"Inter";font-weight:600;src:url("../fonts/inter-600.woff2") format("woff2");font-display:swap}
+:root{--cream:#F4F0EA;--sand:#E8E3DA;--card:#FFFFFF;--navy:#0B2340;--ink:#1E2A36;--soft:#5E6B78;--line:#DDD6CB;--clay:#C96B40;--sea:#2F6FB5;--grey:#9AA2AD;--red:#9E1B1B}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:var(--ink);font:17px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--sea)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;max-width:1120px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;color:var(--navy);text-decoration:none}
+.brand img{width:34px;height:34px;border-radius:9px}
+.top nav a{color:var(--soft);text-decoration:none;font-size:.92rem;margin-left:16px}
+.hero{padding:36px 0 56px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;align-items:center}
+.kicker{text-transform:uppercase;letter-spacing:.18em;font-size:.74rem;color:var(--clay);font-weight:600;margin:0 0 12px}
+h1{font-weight:200;font-size:clamp(2.4rem,6vw,4.1rem);line-height:1.05;letter-spacing:-.02em;color:var(--navy);margin:0 0 18px}
+.lead{font-size:1.15rem;color:var(--soft);margin:0 0 26px;max-width:34em}
+.play{display:inline-flex;align-items:center;gap:10px;background:var(--navy);color:#fff;border-radius:12px;padding:12px 18px;font-weight:600;text-decoration:none}
+.play[aria-disabled="true"]{opacity:.85;cursor:default}
+.play small{display:block;font-weight:400;font-size:.75rem;opacity:.8}
+.meta{margin:14px 0 0;color:var(--soft);font-size:.88rem}
+.shot{border-radius:18px;overflow:hidden;box-shadow:0 18px 50px rgba(11,35,64,.16);background:#fff}
+.tablet{border:10px solid #15191E;border-radius:26px;overflow:hidden;box-shadow:0 22px 60px rgba(11,35,64,.22)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+section.alt{background:var(--sand)}
+h2{font-weight:200;font-size:clamp(1.9rem,4vw,2.7rem);line-height:1.12;letter-spacing:-.01em;color:var(--navy);margin:0 0 14px}
+h3{font-size:1.05rem;margin:0 0 6px;color:var(--navy)}
+.sub{color:var(--soft);max-width:44em;margin:0 0 30px}
+.points{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}
+.point{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.point p{margin:0;color:var(--soft);font-size:.95rem}
+.dot{width:14px;height:14px;border-radius:4px;margin-bottom:12px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;align-items:start}
+ul.list{margin:0;padding:0;list-style:none}
+ul.list li{padding:10px 0 10px 26px;border-bottom:1px solid var(--line);position:relative}
+ul.list li:last-child{border-bottom:0}
+ul.list li::before{content:"";position:absolute;left:2px;top:19px;width:10px;height:10px;border-radius:3px;background:var(--clay)}
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:26px}
+figure{margin:0}
+figcaption{font-size:.85rem;color:var(--soft);margin-top:8px}
+.safety{margin:22px 0 0;padding:14px 16px;border-left:4px solid var(--red);background:#fff;border-radius:0 12px 12px 0;font-size:.93rem}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+th,td{text-align:left;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line);font-size:.95rem}
+th{width:34%;color:var(--navy);font-weight:600}
+tr:last-child th,tr:last-child td{border-bottom:0}
+.soon{display:inline-block;font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;background:#FCE9DE;color:#8A3F17;border-radius:99px;padding:2px 8px;margin-left:6px;vertical-align:1px}
+.note{font-size:.82rem;color:var(--soft);margin-top:18px}
+footer{background:var(--navy);color:#D5DEE8;padding:36px 0;font-size:.9rem}
+footer a{color:#fff}
+footer .row{display:flex;flex-wrap:wrap;gap:10px 22px;margin-bottom:12px}
+@media (max-width:820px){
+  .hero .wrap,.split{grid-template-columns:1fr;gap:26px}
+  .gallery{grid-template-columns:1fr}
+  .phones{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .top nav{display:none}
+  .tablet{border-width:7px;border-radius:18px}
+  section{padding:42px 0}
+}
+
+.phone{border:9px solid #15191E;border-radius:30px;overflow:hidden;box-shadow:0 18px 46px rgba(11,35,64,.18);background:#fff;max-width:300px}
+.hero .phone{max-width:330px;margin:0 auto}
+.phones{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px;margin-top:26px}
+.phones .phone{max-width:none;border-width:6px;border-radius:22px}
+.phones figure{text-align:center}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="./"><img src="img/icon.png" alt="" width="34" height="34">Modes Phone</a>
+  <nav><a href="#modes">Modes</a><a href="#sail">Sail</a><a href="#price">Price</a><a href="../modes/">For tablets</a></nav>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <p class="kicker">Home screen for Android phones</p>
+      <h1>Your phone, calmed down.</h1>
+      <p class="lead">Three quiet screens instead of a wall of icons. Heading out? One tap turns the phone into a mode for Run, Sail, Hike, Ride or Travel.</p>
+      <a class="play" aria-disabled="true" role="link">▶ <span>Coming to Google Play<small>after closed testing</small></span></a>
+      <p class="meta">Free to download · Android 10 or newer · English</p>
+    </div>
+    <div class="phone"><img src="img/main.webp" width="540" height="960" alt="Modes Phone main screen: clock card, next appointment, favourite apps as plain names, the battery as water behind"></div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <h2>Three screens, not thirty</h2>
+    <p class="sub">Apps as plain names, not icons. The battery is the water behind them.</p>
+    <div class="phones" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+      <figure><div class="phone"><img src="img/main.webp" width="540" height="960" loading="lazy" alt="Main screen: clock card, next appointment and favourite apps"></div><figcaption>Main</figcaption></figure>
+      <figure><div class="phone"><img src="img/calendar.webp" width="540" height="960" loading="lazy" alt="Calendar: the month with holidays and today's events: team call with a Join button, dentist, school pick-up, dinner"></div><figcaption>Calendar</figcaption></figure>
+      <figure><div class="phone"><img src="img/folders.webp" width="540" height="960" loading="lazy" alt="Folders: every app sorted into folders"></div><figcaption>Folders</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="folders">
+  <div class="wrap">
+    <h2>Folders that sort themselves</h2>
+    <p class="sub">One tap sorts every app into ready-made folders. Open a folder and your three most-used apps are on top. Banks opens with a PIN.</p>
+    <div class="phones" style="grid-template-columns:repeat(4,minmax(0,1fr))">
+      <figure><div class="phone"><img src="img/folders-sorting.webp" width="540" height="960" loading="lazy" alt="Your folders: apps already sorted into Messages, Music, Travel, News and Banks"></div><figcaption>Sorted for you</figcaption></figure>
+      <figure><div class="phone"><img src="img/sort-undo.webp" width="540" height="960" loading="lazy" alt="Main screen: 12 apps sorted into 8 folders, with Keep and Undo"></div><figcaption>Keep or undo</figcaption></figure>
+      <figure><div class="phone"><img src="img/folder-open.webp" width="540" height="960" loading="lazy" alt="Travel and maps folder open: most used Maps, Trains, Boarding passes on top"></div><figcaption>Most used on top</figcaption></figure>
+      <figure><div class="phone"><img src="img/banks-pin.webp" width="540" height="960" loading="lazy" alt="Banks folder asking for its PIN"></div><figcaption>Banks, behind a PIN</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="sim">
+  <div class="wrap">
+    <h2>SIM by place</h2>
+    <p class="sub">Two SIMs? Pair each country with a SIM once. Land in Frankfurt and Main says switch data to SIM 2. One tap opens Android's SIM screen; pick it and you're done.</p>
+    <div class="phones" style="grid-template-columns:repeat(4,minmax(0,1fr))">
+      <figure><div class="phone"><img src="img/sim-by-place.webp" width="540" height="960" loading="lazy" alt="Main screen in Frankfurt: switch data to SIM 2"></div><figcaption>1. You arrive</figcaption></figure>
+      <figure><div class="phone"><img src="img/sim-android.webp" width="540" height="960" loading="lazy" alt="Android's SIM screen: mobile data set to SIM 2"></div><figcaption>2. Tap, pick SIM 2</figcaption></figure>
+      <figure><div class="phone"><img src="img/sim-switched.webp" width="540" height="960" loading="lazy" alt="Main screen in Frankfurt showing SIM 2 for data"></div><figcaption>3. Done</figcaption></figure>
+      <figure><div class="phone"><img src="img/sim-settings.webp" width="540" height="960" loading="lazy" alt="SIM by place settings: United Kingdom SIM 1, Germany SIM 2"></div><figcaption>Countries and SIMs</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="music">
+  <div class="wrap">
+    <div class="split">
+      <div>
+        <h2>What's playing, on Main</h2>
+        <p class="sub">Spotify or any music app: pause, skip or stop from the main screen, without opening the app.</p>
+      </div>
+      <figure><div class="phone"><img src="img/main-music.webp" width="540" height="960" loading="lazy" alt="Main screen with Spotify playing and pause, next and stop buttons"></div><figcaption>Music controls on Main</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="modes">
+  <div class="wrap">
+    <h2>A mode for each outing</h2>
+    <p class="sub">Only what that outing needs, in big type for sun and rain.</p>
+    <div class="phones">
+      <figure><div class="phone"><img src="img/run.webp" width="540" height="960" loading="lazy" alt="Run mode: time, distance, pace and music"></div><figcaption>Run: pace, distance, music</figcaption></figure>
+      <figure><div class="phone"><img src="img/hike.webp" width="540" height="960" loading="lazy" alt="Hike mode: daylight left, distance, time, altitude, climb and pace"></div><figcaption>Hike: daylight left, climb</figcaption></figure>
+      <figure><div class="phone"><img src="img/ride.webp" width="540" height="960" loading="lazy" alt="Ride mode: speed, distance, time, average and top speed"></div><figcaption>Ride: speed, distance</figcaption></figure>
+      <figure><div class="phone"><img src="img/travel.webp" width="540" height="960" loading="lazy" alt="Travel mode: time here and at home, next flight, travel apps"></div><figcaption>Travel: two clocks, next trip</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="sail">
+  <div class="wrap">
+    <h2>Sail</h2>
+    <p class="sub">Wind, waves, tide and a 48-hour wind chart. Anchor alarm and man overboard, free for everyone.</p>
+    <div class="phones">
+      <figure><div class="phone"><img src="img/sail-under-way.webp" width="540" height="960" loading="lazy" alt="Sail mode under way with wind, waves, tide, speed and course"></div><figcaption>Under way</figcaption></figure>
+      <figure><div class="phone"><img src="img/sail-at-anchor-night.webp" width="540" height="960" loading="lazy" alt="Anchor alarm at night in red"></div><figcaption>Anchor alarm, at night</figcaption></figure>
+      <figure><div class="phone"><img src="img/man-overboard.webp" width="540" height="960" loading="lazy" alt="Man overboard: bearing and distance back"></div><figcaption>Man overboard</figcaption></figure>
+    </div>
+    <p class="safety">Modes Phone is a convenience aid, not a substitute for proper navigation, anchoring practice, a VHF radio or safety equipment.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="split">
+      <div>
+        <h2>Make it yours</h2>
+        <p class="sub">Moving water or still, nine colours or your own.</p>
+      </div>
+      <figure><div class="phone"><img src="img/battery-look.webp" width="540" height="960" loading="lazy" alt="Settings: Banks PIN, battery look animated or still, colours"></div><figcaption>Battery look</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="price">
+  <div class="wrap">
+    <div class="split">
+      <div>
+        <h2>Private</h2>
+        <ul class="list">
+          <li>No account, no ads, no tracking.</li>
+          <li>Your data stays on the phone.</li>
+        </ul>
+        <p class="note">Read the <a href="privacy.html">Modes Phone privacy policy</a>. Also for tablets: <a href="../modes/">Modes</a>.</p>
+      </div>
+      <div>
+        <h2>Price</h2>
+        <table>
+          <tr><th>Download</th><td>Free, Google Play</td></tr>
+          <tr><th>Always free</th><td>Main, Calendar, Folders, Banks PIN, SIM by place, battery looks; anchor alarm and man overboard</td></tr>
+          <tr><th>Free trial</th><td>All five modes, 7 days</td></tr>
+          <tr><th>Unlock</th><td>Once, for good: US$4.99</td></tr>
+          <tr><th>Boat &amp; Berth members</th><td>Free with the Owner or Full plan <span class="soon">Coming soon</span></td></tr>
+          <tr><th>Ads, account</th><td>None</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="row">
+      <a href="privacy.html">Modes Phone privacy policy</a>
+      <a href="mailto:info@boatandberth.com?subject=Modes%20Phone">Help, ideas and bug reports: info@boatandberth.com</a>
+      <a href="../modes/">Modes for tablets</a>
+      <a href="../">Boat &amp; Berth</a>
+    </div>
+    <p>Pictures show the app's design; places, times and positions are examples. App names belong to their owners.</p>
+    <p>Modes Phone is published by Alison Weedall, trading as Green Sailing · © 2026</p>
+  </div>
+</footer>
+</body>
+</html>
