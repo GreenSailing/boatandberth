@@ -75,7 +75,7 @@ footer .row{display:flex;flex-wrap:wrap;gap:10px 22px;margin-bottom:12px}
 <body>
 <header class="top">
   <a class="brand" href="./"><img src="img/icon.png" alt="" width="34" height="34">Modes</a>
-  <nav><a href="#sail">Sail mode</a><a href="#look">Make it yours</a><a href="#price">Price</a><a href="../">Boat &amp; Berth</a></nav>
+  <nav><a href="#day">Modes</a><a href="#sail">Sail</a><a href="#look">Make it yours</a><a href="#price">Price</a><a href="../">Boat &amp; Berth</a></nav>
 </header>
 
 <div class="hero">
@@ -83,90 +83,113 @@ footer .row{display:flex;flex-wrap:wrap;gap:10px 22px;margin-bottom:12px}
     <div>
       <p class="kicker">Home screen for Android tablets</p>
       <h1>One tablet. A mode for every moment.</h1>
-      <p class="lead">Home, Bedside, Travel, Sail: each mode has its own apps, screen and sound settings. Modes switches by itself as your day changes.</p>
+      <p class="lead">A calm home screen for your tablet, with a mode for every part of your day. Each mode has its own few apps, and the tablet sets itself to match.</p>
       <a class="play" aria-disabled="true" role="link">▶ <span>Coming to Google Play<small>after closed testing</small></span></a>
       <p class="meta">Free to download · Android 10 or newer · English</p>
     </div>
-    <div class="tablet"><img src="img/start.webp" srcset="img/start-640.webp 640w, img/start.webp 1280w" sizes="(max-width:820px) 100vw, 640px" width="1280" height="800" alt="Modes start screen with a large clock and the mode tiles Home, Travel, Sail, Tools, Bedside and Work"></div>
+    <div class="tablet"><img src="img/start.webp" srcset="img/start-640.webp 640w, img/start.webp 1280w" sizes="(max-width:820px) 100vw, 640px" width="1280" height="800" alt="Modes start screen: a large clock, the battery, and the mode tiles Home, Travel, Sail, Tools, Bedside and Films"></div>
   </div>
 </div>
 
 <section>
   <div class="wrap">
-    <h2>The tablet adapts to you</h2>
-    <p class="sub">One tablet does many jobs. Modes gives each one its own screen, and changes the tablet to suit.</p>
+    <h2>The tablet adapts, not you</h2>
+    <p class="sub">A tablet does different jobs through the day. Modes gives each job its own screen.</p>
     <div class="points">
-      <div class="point"><div class="dot" style="background:var(--clay)"></div><h3>The right apps</h3><p>Each mode shows only the few apps and cards it needs.</p></div>
-      <div class="point"><div class="dot" style="background:var(--sea)"></div><h3>The right settings</h3><p>Brightness, screen timeout, keep-awake and Do Not Disturb change with the mode.</p></div>
-      <div class="point"><div class="dot" style="background:var(--grey)"></div><h3>Switches by itself</h3><p>At home Wi-Fi, on the charger or at set times. Or one tap.</p></div>
-      <div class="point"><div class="dot" style="background:var(--navy)"></div><h3>Calm</h3><p>Big type, no badges, no feeds. Red screens at night.</p></div>
+      <div class="point"><div class="dot" style="background:var(--clay)"></div><h3>Only what the moment needs</h3><p>A handful of apps and a few large boxes per mode.</p></div>
+      <div class="point"><div class="dot" style="background:var(--sea)"></div><h3>Sets the tablet</h3><p>Quiet at night, screen on while cooking, warm light for reading. Switches by itself at home Wi-Fi, on the charger or at set times.</p></div>
+      <div class="point"><div class="dot" style="background:var(--grey)"></div><h3>Calm</h3><p>Big type, soft colours, no badges or feeds. Red screens at night.</p></div>
+      <div class="point"><div class="dot" style="background:var(--navy)"></div><h3>Born on a boat</h3><p>Sail, the anchor watch and man overboard are at its heart.</p></div>
+      <div class="point"><div class="dot" style="background:var(--clay)"></div><h3>Private</h3><p>No account, no ads, no tracking.</p></div>
     </div>
   </div>
 </section>
 
-<section class="alt">
+<section class="alt" id="day">
   <div class="wrap">
     <h2>A mode for every part of the day</h2>
-    <div class="split">
-      <ul class="list">
-        <li>Ready-made: Home, Bedside, Travel, Tools, Work, Sail.</li>
-        <li>Or make your own: apps, cards, colour, name.</li>
-        <li>Your own settings come back when you leave a mode.</li>
-        <li>Touch lock against spray, sleeves and small hands.</li>
-      </ul>
-      <figure><div class="shot"><img src="img/editor.webp" srcset="img/editor-640.webp 640w, img/editor.webp 1280w" sizes="(max-width:820px) 100vw, 540px" width="1280" height="800" loading="lazy" alt="Mode editor with apps, cards, screen settings and automatic switching"></div><figcaption>The mode editor</figcaption></figure>
+    <p class="sub">Home, Work, Kitchen, Workout, Road trip, Travel, Bedside, Reading, Kids, Guest, Photo frame, Tools, Sail. Or make your own.</p>
+    <div class="gallery" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+      <figure><div class="shot"><img src="img/home-640.webp" width="640" height="400" loading="lazy" alt="Home mode: now playing with a speakers button, app tiles, the weather, cameras and a smart-home button"></div><figcaption>Home: music, speakers, cameras, smart home</figcaption></figure>
+      <figure><div class="shot"><img src="img/kitchen-640.webp" width="640" height="400" loading="lazy" alt="Kitchen mode: three timers, a converter, the shopping list and a recipe with ingredients and steps"></div><figcaption>Kitchen: timers and a recipe helper</figcaption></figure>
+      <figure><div class="shot"><img src="img/road-trip-640.webp" width="640" height="400" loading="lazy" alt="Road trip mode: time and distance, nearby fuel stops, next break, battery and a sleep timer"></div><figcaption>Road trip: nearby stops, next break</figcaption></figure>
+      <figure><div class="shot"><img src="img/bedside-640.webp" width="640" height="400" loading="lazy" alt="Bedside mode at night: large clock, next alarm, sunrise wake-up, tomorrow's weather and the moon"></div><figcaption>Bedside: clock, alarm, sunrise wake-up</figcaption></figure>
     </div>
-    <div class="gallery">
-      <figure><div class="shot"><img src="img/bedside-640.webp" width="640" height="400" loading="lazy" alt="Bedside mode at night in dim red, with clock, next alarm and tomorrow's weather"></div><figcaption>Bedside, at night</figcaption></figure>
-      <figure><div class="shot"><img src="img/travel-640.webp" width="640" height="400" loading="lazy" alt="Travel mode with films and series"></div><figcaption>Travel</figcaption></figure>
-      <figure><div class="shot"><img src="img/fields-640.webp" width="640" height="400" loading="lazy" alt="Start screen in the Colour fields look, each mode a tall block of colour"></div><figcaption>The start screen in Colour fields</figcaption></figure>
-    </div>
+    <ul class="list" style="margin-top:22px">
+      <li><b>Work:</b> a big calendar, meetings with Join buttons, new email.</li>
+      <li><b>Workout:</b> an interval timer that fills the screen, music.</li>
+      <li><b>Travel:</b> your film apps as large posters.</li>
+      <li><b>Photo frame:</b> your photos on the charger, clock and weather in a corner.</li>
+      <li>Every mode has + Add app and + Add widget.</li>
+    </ul>
   </div>
 </section>
 
 <section id="sail">
   <div class="wrap">
-    <h2>Sail mode</h2>
-    <p class="sub">The cockpit screen, built for life on board.</p>
+    <h2>Sail</h2>
+    <p class="sub">Only what the boat needs right now, in large type. Under way: speed and course. At anchor: the anchor watch. In harbour: Boat &amp; Berth.</p>
     <div class="split">
-      <figure><div class="shot"><img src="img/sail.webp" srcset="img/sail-640.webp 640w, img/sail.webp 1280w" sizes="(max-width:820px) 100vw, 540px" width="1280" height="800" loading="lazy" alt="Sail mode under way with wind, waves, tide, a water-level battery and a red man-overboard button"></div><figcaption>Under way</figcaption></figure>
+      <figure><div class="shot"><img src="img/sail.webp" srcset="img/sail-640.webp 640w, img/sail.webp 1280w" sizes="(max-width:820px) 100vw, 540px" width="1280" height="800" loading="lazy" alt="Sail mode under way: speed, course, wind, waves, tide, a 48-hour wind chart, a large battery and a red MOB button"></div><figcaption>Under way</figcaption></figure>
       <ul class="list">
-        <li>Wind, waves, tide, speed and course.</li>
-        <li>Changes with the boat: under way, in harbour, at anchor.</li>
-        <li>Anchor watch with a full-screen drag alarm, also on a paired phone.</li>
-        <li>Man overboard: position, distance and bearing back, VHF steps.</li>
-        <li>Red night view.</li>
-        <li>Works with Boat &amp; Berth's logbook. <span class="soon">Coming soon</span></li>
+        <li>Wind, waves and tide, with a 48-hour wind chart, wind by day and the tide table.</li>
+        <li>Anchoring in one step. A full-screen alarm if the boat drags or GPS is lost, on the tablet and a paired phone.</li>
+        <li>Man overboard: hold one button for distance and direction back, with the VHF steps.</li>
+        <li>Night watch rota and check-ins, and a red night view.</li>
+        <li>Records anchor, MOB and positions in Boat &amp; Berth's logbook. <span class="soon">Coming soon</span></li>
       </ul>
     </div>
     <div class="gallery" style="grid-template-columns:repeat(2,minmax(0,1fr))">
-      <figure><div class="shot"><img src="img/anchor-night-640.webp" width="640" height="400" loading="lazy" alt="Sail mode at anchor in red night view, with the anchor watch running"></div><figcaption>At anchor, at night</figcaption></figure>
-      <figure><div class="shot"><img src="img/mob-640.webp" width="640" height="400" loading="lazy" alt="Man-overboard screen showing 86 m, bearing 254 degrees, an arrow and the VHF steps"></div><figcaption>Man overboard</figcaption></figure>
+      <figure><div class="shot"><img src="img/anchor-setup-640.webp" width="640" height="400" loading="lazy" alt="At anchor: choose where the anchor is and the swing circle, then start the watch"></div><figcaption>Anchoring in one step</figcaption></figure>
+      <figure><div class="shot"><img src="img/anchor-night-640.webp" width="640" height="400" loading="lazy" alt="Sail at anchor at night in red, with the anchor watch running"></div><figcaption>At anchor, at night</figcaption></figure>
+      <figure><div class="shot"><img src="img/mob-640.webp" width="640" height="400" loading="lazy" alt="Man overboard: 84 m, bearing 212 degrees, an arrow and the VHF steps"></div><figcaption>Man overboard</figcaption></figure>
+      <figure><div class="shot"><img src="img/wind-640.webp" width="640" height="400" loading="lazy" alt="Wind by day: a chart and hour-by-hour wind for the chosen day"></div><figcaption>Wind by day</figcaption></figure>
     </div>
     <p class="safety">Modes is a convenience aid, not a substitute for proper navigation, anchoring practice, a VHF radio or safety equipment.</p>
   </div>
 </section>
 
-<section class="alt" id="look">
+<section class="alt" id="family">
   <div class="wrap">
-    <h2>Make it yours</h2>
-    <p class="sub">Three looks: Chart, Horizon and Colour fields.</p>
+    <h2>For the family</h2>
+    <p class="sub">Screen time with big buttons; when it runs out the screen locks, and only a grown-up with the PIN can leave. A warm, dim screen for bedtime stories. Touch lock against spray, sleeves and small hands.</p>
     <div class="gallery">
-      <figure><div class="shot"><img src="img/look-chart-640.webp" width="640" height="400" loading="lazy" alt="Start screen in the Chart look"></div><figcaption>Chart</figcaption></figure>
-      <figure><div class="shot"><img src="img/look-horizon-640.webp" width="640" height="400" loading="lazy" alt="Start screen in the Horizon look, an evening sky over the sea"></div><figcaption>Horizon</figcaption></figure>
-      <figure><div class="shot"><img src="img/fields-640.webp" width="640" height="400" loading="lazy" alt="Start screen in the Colour fields look"></div><figcaption>Colour fields</figcaption></figure>
+      <figure><div class="shot"><img src="img/kids-640.webp" width="640" height="400" loading="lazy" alt="Kids mode: screen time left, buttons from 15 minutes to 1 hour, and children's apps"></div><figcaption>Kids</figcaption></figure>
+      <figure><div class="shot"><img src="img/reading-640.webp" width="640" height="400" loading="lazy" alt="Reading mode: a bedtime story playing, sleep timer and the moon"></div><figcaption>Reading</figcaption></figure>
+      <figure><div class="shot"><img src="img/touch-lock-640.webp" width="640" height="400" loading="lazy" alt="Touch lock over a film: hold the lock half a second to unlock"></div><figcaption>Touch lock</figcaption></figure>
     </div>
   </div>
 </section>
 
-<section id="price">
+<section id="look">
+  <div class="wrap">
+    <h2>Make it yours</h2>
+    <p class="sub">Four looks, seven colour sets, your own icon and colour for every mode, and widgets from your other apps.</p>
+    <div class="gallery">
+      <figure><div class="shot"><img src="img/look-chart-640.webp" width="640" height="400" loading="lazy" alt="Start screen in the Chart look"></div><figcaption>Chart</figcaption></figure>
+      <figure><div class="shot"><img src="img/look-horizon-640.webp" width="640" height="400" loading="lazy" alt="Start screen in the Horizon look, a sky with the sun's path over the sea"></div><figcaption>Horizon</figcaption></figure>
+      <figure><div class="shot"><img src="img/fields-640.webp" width="640" height="400" loading="lazy" alt="Start screen in the Colour fields look, a bold colour per mode"></div><figcaption>Colour fields</figcaption></figure>
+    </div>
+    <div class="split" style="margin-top:26px">
+      <figure><div class="shot"><img src="img/settings-look.webp" srcset="img/settings-look-640.webp 640w, img/settings-look.webp 1280w" sizes="(max-width:820px) 100vw, 540px" width="1280" height="800" loading="lazy" alt="Settings: the four looks and the colour sets"></div><figcaption>Looks and colour sets</figcaption></figure>
+      <ul class="list">
+        <li>Looks: Classic, Chart, Horizon, Colour fields.</li>
+        <li>Colours: Sand, Sea, Olive, Slate, Rose, Graphite and High contrast.</li>
+        <li>Every mode's apps, settings and visibility on one card.</li>
+        <li>°C or °F, km or miles, week from Monday or Sunday.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="price">
   <div class="wrap">
     <div class="split">
       <div>
-        <h2>Private</h2>
+        <h2>Private and simple</h2>
         <ul class="list">
           <li>No account, no ads, no tracking.</li>
-          <li>Your data stays on the tablet.</li>
+          <li>What Modes reads stays on your tablet.</li>
           <li>Set-up saves to a file for a new tablet.</li>
         </ul>
         <p class="note">Read the <a href="privacy.html">Modes privacy policy</a>.</p>
@@ -175,8 +198,8 @@ footer .row{display:flex;flex-wrap:wrap;gap:10px 22px;margin-bottom:12px}
         <h2>Price</h2>
         <table>
           <tr><th>Download</th><td>Free, Google Play</td></tr>
-          <tr><th>Always free</th><td>Home, Bedside, Tools; anchor alarm and man overboard</td></tr>
-          <tr><th>Free trial</th><td>All other modes, 7 days</td></tr>
+          <tr><th>Always free</th><td>Start screen, Home, Bedside, Tools; the anchor alarm and man overboard are never locked</td></tr>
+          <tr><th>Free trial</th><td>All other modes, including Sail, 7 days</td></tr>
           <tr><th>Unlock</th><td>Once, for good: US$6.99 / €6.99</td></tr>
           <tr><th>Boat &amp; Berth members</th><td>Free with the Owner or Full plan <span class="soon">Coming soon</span></td></tr>
           <tr><th>Ads, account</th><td>None</td></tr>
@@ -191,10 +214,10 @@ footer .row{display:flex;flex-wrap:wrap;gap:10px 22px;margin-bottom:12px}
     <div class="row">
       <a href="privacy.html">Modes privacy policy</a>
       <a href="mailto:info@boatandberth.com?subject=Modes">Help, ideas and bug reports: info@boatandberth.com</a>
-      <a href="../modes-phone/privacy.html">Modes Phone (for phones)</a>
+      <a href="../modes-phone/">Modes Phone, for phones</a>
       <a href="../">Boat &amp; Berth</a>
     </div>
-    <p>Pictures show the app's design; app tiles show apps users add themselves. App names belong to their owners.</p>
+    <p>Pictures show the app's design. Shown with apps you already use; app names belong to their owners.</p>
     <p>Modes is published by Alison Weedall, trading as Green Sailing · © 2026</p>
   </div>
 </footer>
