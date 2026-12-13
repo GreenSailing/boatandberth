@@ -1,0 +1,1188 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<title>Free VHF radio simulator with DSC: practise a Mayday online | Boat &amp; Berth</title>
+<meta name="description" content="A free practice marine VHF radio with DSC in your browser: switch on, choose channels, send distress, urgency, safety and routine calls and hear the answers. Training for the SRC.">
+<link rel="canonical" href="https://boatandberth.com/tools/vhf-radio.html">
+<style>
+.todo .sit{margin:0 0 8px;color:#5B7389;font-size:.95em}.todo .goal{margin:0 0 9px;background:#EAF2F7;border-radius:10px;padding:7px 10px}.todo .goal b{color:#2A5C8A}
+.ttags{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px}.ttag{font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:99px;background:#13293D;color:#fff}.ttag.hi{background:#B4372E}.ttag.lo{background:#256B42}.ttag.dsc{background:#E8793A;color:#13293D}
+ol.steps{margin:0;padding:0 0 0 22px}ol.steps li{margin:0 0 5px}ol.steps small{display:block;color:#5B7389;font-size:.82em}.todo .dont{color:#B4372E;font-size:.92em;margin:6px 0 0}
+details.say{margin:10px 0 0;border-top:1px dashed #CFDCE6;padding-top:8px}details.say summary{color:#2A5C8A;font-weight:600;cursor:pointer}details.say div{margin:6px 0 0;background:#FBF7F2;border-left:3px solid #E8793A;padding:7px 10px;border-radius:4px;font-size:.95em}
+main>section,.boatcard,#card{min-width:0}.boatline{display:flex;gap:6px;align-items:center;white-space:nowrap;min-width:0;font-size:13px;color:#5B7389}.boatline>span{overflow:hidden;text-overflow:ellipsis;min-width:0}.boatline b{color:#13293D}.boatline button{margin-left:auto;flex:none;width:26px;height:26px;min-height:0;padding:0;border-radius:50%;border:1px solid #CFDCE6;background:#fff;color:#2A5C8A;font-weight:700}.boatmore{margin:8px 0 0;font-size:12.5px;line-height:1.45;color:#5B7389;white-space:normal}.boatmore b{color:#13293D}
+@font-face{font-family:"Caladea";font-weight:700;src:url("/fonts/caladea-700.woff2") format("woff2");font-display:swap}
+@font-face{font-family:"Inter";font-weight:400;src:url("/fonts/inter-400.woff2") format("woff2");font-display:swap}
+@font-face{font-family:"Inter";font-weight:600;src:url("/fonts/inter-600.woff2") format("woff2");font-display:swap}
+/* v0.107: the app's own colours (chart blue, deep water, buoy orange, the app's background and lines), fonts and shapes */
+:root{--navy:#13293D;--teal:#2A5C8A;--cream:#F3F7FA;--ink:#13293D;--line:#CFDCE6;--orange:#E8793A;--ok:#2E7D4F;--bad:#B4372E;--amber:#c9962b}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+/* v0.210: a strip in the page colour under the phone's status bar, so scrolled text does not show through the clock */
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:max(env(safe-area-inset-top,0px),var(--safe-area-inset-top,0px));background:var(--cream);z-index:1000}
+body{margin:0;font:15px/1.45 "Inter","Segoe UI",system-ui,sans-serif;background:var(--cream);color:var(--ink);padding-top:max(env(safe-area-inset-top,0px),var(--safe-area-inset-top,0px));padding-bottom:max(env(safe-area-inset-bottom,0px),var(--safe-area-inset-bottom,0px))}
+button{font:inherit;font-weight:600;border:0;border-radius:10px;padding:10px 12px;background:var(--teal);color:#fff;cursor:pointer;touch-action:manipulation;min-height:44px}
+button.sec{background:#fff;color:var(--teal);border:1px solid var(--line)}
+button:disabled{opacity:.45}
+header{background:var(--navy);color:#fff;padding:14px 18px}
+header h1{margin:0;font-family:"Caladea",Georgia,serif;font-size:24px}
+header p{margin:4px 0 0;color:#c9d6e5;font-size:13px}
+main{display:grid;grid-template-columns:minmax(280px,1fr) 470px;grid-template-areas:"todo radio" "more radio";align-items:start;gap:0 16px;max-width:1120px;margin:0 auto;padding:16px}.a-todo{grid-area:todo}.a-radio{grid-area:radio}.a-more{grid-area:more}details.card>summary{cursor:pointer;font-weight:700;color:var(--teal)}details.card[open]>summary{margin-bottom:8px}.heardline{min-height:1.2em;margin:4px 0 0;color:#e6edf3;font-size:14px}
+@media(max-width:920px){main{grid-template-columns:1fr;grid-template-areas:"todo" "radio" "more";padding:10px}}
+.a-more[hidden],.hidden-tools[hidden],#jump[hidden]{display:none!important}#micState:empty{display:none}
+.typeinst{margin:8px 2px 12px;font-size:13px;color:var(--muted,#5b6b7a)}.typeinst summary{cursor:pointer}.typeinst .typed{margin-top:6px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 2px rgba(19,41,61,.08);padding:14px;margin-bottom:12px}
+.hide{display:none!important}
+.tag{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--orange);font-weight:600}.card.todo{border:2px solid var(--orange)}h2{font-family:"Caladea",Georgia,serif}
+.ok{color:var(--ok)}
+.bad{color:var(--bad)}
+.amber{color:var(--amber)}
+#log{font-family:Consolas,"DejaVu Sans Mono",monospace;font-size:12px;background:#EAF2F7;border-radius:10px;padding:8px;min-height:72px;max-height:180px;overflow:auto;white-space:pre-wrap}
+ul{margin:6px 0;padding-left:18px}
+li{margin:3px 0}
+.small{color:#5c6770;font-size:13px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.typed{display:flex;gap:8px;margin-top:8px}
+.typed input{flex:1;min-width:0;padding:10px;border-radius:8px;border:1px solid var(--line);font:inherit}
+.check{display:grid;grid-template-columns:auto 1fr;gap:4px 8px;font-size:13.5px}
+.check span:first-child{font-weight:700;width:36px}
+.assessor{background:#eef3f8;border-left:4px solid var(--navy);padding:8px 10px;border-radius:0 8px 8px 0;margin:8px 0}
+.stage{font-size:13px;color:#5c6770}
+textarea{width:100%;min-height:80px;font:inherit;border:1px solid var(--line);border-radius:8px;padding:8px}
+select{font:inherit;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink)}
+@media (pointer:coarse){
+  .pad button{min-height:50px;font-size:17px}
+  .typed input{font-size:17px}
+}
+@media (prefers-reduced-motion:reduce){.meter>div{transition:none}}
+
+/* ---- radio faceplate (typical fixed-set control layout) ---- */
+.set{background:linear-gradient(#3b3f45,#1f2226);border-radius:16px;padding:10px 12px 12px;color:#d7dde4;box-shadow:0 14px 30px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.08);border:1px solid #121416}
+.brand{display:flex;justify-content:space-between;font-size:10px;letter-spacing:.14em;color:#9aa4ae;padding:0 4px 6px}
+.brand .model{color:#c7d0d8;font-weight:700;letter-spacing:.06em}
+.face{display:grid;grid-template-columns:76px 1fr 140px;gap:10px;align-items:start}
+.left{display:flex;flex-direction:column;align-items:center;gap:10px}
+.grille{width:64px;height:120px;border-radius:8px;background:repeating-linear-gradient(180deg,#0e1013 0 4px,#2b3036 4px 11px);box-shadow:inset 0 2px 6px rgba(0,0,0,.6)}
+.centre{display:flex;flex-direction:column;gap:8px;min-width:0}
+.lcd{background:linear-gradient(#f0a93a,#e0942a);color:#241a08;border-radius:6px;min-height:196px;padding:8px 10px 24px;font-family:Consolas,"DejaVu Sans Mono",monospace;font-size:12.5px;line-height:1.3;white-space:pre-wrap;position:relative;border:6px solid #0d0f11;box-shadow:inset 0 0 14px rgba(120,70,0,.35),0 0 0 1px #2d3238}
+.lcd.off{background:#8d8a7f;color:#5d5a52}
+.lcd .tx{position:absolute;right:8px;top:6px;background:#241a08;color:#f0a93a;font-size:11px;padding:1px 6px;border-radius:3px;display:none;font-family:inherit}
+.lcd.live .tx{display:block}
+.lcd .scr{display:flex;justify-content:space-between;gap:8px}
+.lcd .scr .l{flex:1 1 auto;min-width:0;font-size:11.5px}
+.lcd .scr .r{text-align:right;flex:0 0 auto}
+.lcd .big{font-size:60px;line-height:.95;font-weight:800;letter-spacing:-.02em;display:block}
+.lcd .chname{font-size:12px;letter-spacing:.08em;font-weight:700}
+.lcd .ico{display:inline-block;font-size:10px;font-weight:700;margin-right:6px;opacity:.25}
+.lcd .ico.on{opacity:1}
+.lcd .alarm{font-weight:800}
+.lcd .mtitle{display:inline-block;background:#241a08;color:#f0a93a;padding:0 6px;font-weight:700;margin:2px 0 4px}
+.lcd .softlbl{position:absolute;left:8px;right:8px;bottom:4px;display:flex;gap:4px;font-size:11px;font-weight:700}
+.lcd .softlbl span{flex:1;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:#241a08;color:#f0a93a;border-radius:2px;padding:1px 0}
+.lcd .softlbl span:empty{background:transparent}
+.softrow{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:0 6px}
+.softrow button{background:#d9d2c0;color:#1b1f24;border:1px solid #6b6557;border-radius:8px;padding:6px 2px;font-size:11px;font-weight:700;min-height:44px;box-shadow:0 3px 0 #6b6557,inset 0 -8px 0 rgba(0,0,0,.08)}
+.softrow button:disabled{opacity:.45}
+.numrow{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+.numrow button{background:#2f353c;color:#eef3f8;border:1px solid #14171a;border-radius:6px;font-size:14px;min-height:32px;min-width:30px;padding:4px 6px;box-shadow:0 2px 0 #0b0d0f}
+.numrow .small{color:#aab4bf;font-size:11px;margin-right:4px}
+.numrow.dim{opacity:.35}
+.right{display:flex;flex-direction:column;align-items:center;gap:8px}
+.k{background:#1d2126;color:#eef3f8;border:1px solid #0e1114;border-radius:8px;min-height:32px;padding:4px;font-size:11px;font-weight:700;letter-spacing:.04em;box-shadow:0 2px 0 #0b0d0f;line-height:1}
+.k small{display:block;font-size:8px;letter-spacing:.1em;color:#aab4bf}
+.dpad{display:grid;grid-template-columns:34px 44px 34px;grid-template-rows:34px 44px 34px;gap:3px;align-items:stretch;justify-items:stretch}
+.dpad .up{grid-column:2;grid-row:1;border-radius:8px 8px 4px 4px}
+.dpad .dn{grid-column:2;grid-row:3;border-radius:4px 4px 8px 8px}
+.dpad .lf{grid-column:1;grid-row:2;border-radius:8px 4px 4px 8px}
+.dpad .rt{grid-column:3;grid-row:2;border-radius:4px 8px 8px 4px}
+.dpad .ent{grid-column:2;grid-row:2;border-radius:50%;background:#2f353c;font-size:12px}
+.mcrow{display:flex;gap:6px}
+.mcrow .pill{border-radius:14px;padding:6px 10px;min-height:28px}
+.knobrow{display:grid;grid-template-columns:auto auto;gap:6px 8px;align-items:end;margin-top:4px;justify-items:center}
+.knobaux{grid-column:1/3;display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:3px;width:100%}.knobaux .aux{min-height:24px;padding:2px 0;font-size:10px;border-radius:5px}.knobaux .pw{background:#3a1d1d}
+.knob .cap b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:10px;color:#eaf2f8;letter-spacing:.06em}
+.knob{display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;user-select:none;-webkit-user-select:none}
+.knob .kwrap{position:relative;width:78px;height:78px;display:flex;align-items:center;justify-content:center}
+.knob .scale{position:absolute;inset:0;border-radius:50%;background:repeating-conic-gradient(from -135deg,#aab4bf 0 2deg,transparent 2deg 27deg);-webkit-mask:radial-gradient(circle,transparent 34px,#000 35px,#000 39px,transparent 40px);mask:radial-gradient(circle,transparent 34px,#000 35px,#000 39px,transparent 40px);clip-path:polygon(50% 50%,-20% -20%,120% -20%,120% 120%,50% 120%,50% 100%,0 100%,0 50%)}
+.knob .cap{width:64px;height:64px;touch-action:none;cursor:grab;border-radius:50%;background:radial-gradient(circle at 35% 30%,#6a727c,#2c3137 70%);box-shadow:0 4px 8px rgba(0,0,0,.55),inset 0 1px 1px rgba(255,255,255,.25);position:relative;transition:transform .15s}
+.knob .cap i{position:absolute;left:50%;top:5px;width:3px;height:13px;margin-left:-1.5px;background:#eaf2f8;border-radius:2px}
+.knob label{font-size:9px;letter-spacing:.08em;color:#aab4bf;text-align:center;line-height:1.2}
+.round16{width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#5E8DB8,#2A5C8A 75%);color:#fff;font-size:11px;padding:0;margin-bottom:18px}
+.distress{position:relative;width:62px;height:84px;margin-top:6px}
+.distress .flap{position:absolute;inset:0;background:linear-gradient(rgba(255,120,110,.85),rgba(190,30,30,.85));border-radius:8px;border:2px solid #7a1515;box-shadow:0 4px 8px rgba(0,0,0,.5);cursor:pointer;transform-origin:top center;transition:transform .25s;z-index:2}
+.distress.open .flap{transform:perspective(300px) rotateX(-110deg);box-shadow:none}
+.distress button#distress{position:absolute;inset:6px;border-radius:8px;background:linear-gradient(#e74c3c,#b71c1c);color:#fff;font-size:9px;font-weight:800;letter-spacing:.04em;min-height:0;padding:0;border:2px solid #6e1212;box-shadow:0 3px 0 #4a0c0c;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px}
+.distress button#distress:disabled{background:#7a2b2b;opacity:1;color:#d9b3b3}
+.holdbar{position:absolute;left:0;right:0;bottom:-10px;height:5px;background:#444;border-radius:3px;overflow:hidden}
+.holdbar div{height:100%;width:0;background:#f1c40f}
+.coverlbl{font-size:10px;color:#aab4bf;margin-top:10px;display:flex;gap:4px;align-items:center}
+.microw{display:flex;align-items:center;gap:8px;margin-top:14px}
+.cord{flex:0 0 40px;height:30px;background:repeating-linear-gradient(90deg,#111 0 3px,#3a3f46 3px 6px);border-radius:4px;opacity:.8}
+.micside{display:flex;flex-direction:column;gap:4px}
+.micside .mk{min-height:26px;padding:3px 8px;font-size:10px}
+.ptt{flex:1;display:grid;grid-template-columns:48px 1fr;grid-template-rows:auto auto;align-items:center;column-gap:10px;background:linear-gradient(#2c3137,#15181b);color:#fff;border-radius:14px 30px 30px 14px;padding:12px 14px;border:1px solid #0b0d0f;font-size:16px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;min-height:70px;box-shadow:0 8px 18px rgba(0,0,0,.4)}
+.ptt .micgrille{grid-row:1/3;width:46px;height:46px;border-radius:50%;background:radial-gradient(circle,#0e1013 1.4px,transparent 1.6px) 0 0/6px 6px,#2b3036;box-shadow:inset 0 2px 6px rgba(0,0,0,.7)}
+.ptt .pttbtn{font-weight:800;letter-spacing:.1em;font-size:18px;text-align:left}
+.ptt .pttlabel{font-size:12px;color:#aab4bf;text-align:left}
+.ptt.live{background:linear-gradient(#a52323,#6e1212)}
+.ptt.live .pttlabel{color:#ffd6d6}
+.meter{height:6px;background:#1b1f24;border-radius:3px;margin-top:8px;overflow:hidden}
+.meter>div{height:100%;width:0;background:#2ecc71;transition:width .05s}
+@media(max-width:560px){.face{grid-template-columns:1fr}.centre{order:1}.right{order:2;flex-direction:row;justify-content:space-evenly;align-items:center;flex-wrap:wrap}.left{order:3;flex-direction:row;justify-content:space-evenly;align-items:center}.grille{width:120px;height:50px;background:repeating-linear-gradient(90deg,#0e1013 0 4px,#2b3036 4px 11px)}.coverlbl{margin-top:0}}
+/* Phones: the whole radio and the boat's basics fit on one screen (v0.52). */
+@media(max-width:560px){
+.a-radio{display:flex;flex-direction:column}.a-radio>.boatcard{order:-1;padding:8px 12px;margin-bottom:8px;font-size:13.5px;line-height:1.35}.boatcard .tag{display:none}.boatcard p{margin:0}.boatcard .small{font-size:11.5px;line-height:1.3;display:block;margin-top:2px}
+.set{padding:8px 8px 8px}.brand{padding:0 2px 4px;font-size:9px}
+.face{grid-template-columns:auto 1fr auto;grid-template-areas:"lcd lcd lcd" "soft soft soft" "num num num" "dpad knob dist" "mc knob cover";gap:6px 8px;align-items:center}
+.face .left,.face .centre,.face .right{display:contents}
+.lcd{grid-area:lcd;min-height:118px;padding:5px 8px 20px;font-size:11.5px;border-width:4px}.lcd .big{font-size:40px}.lcd .scr .l{font-size:10.5px}.lcd .softlbl{font-size:10px;bottom:3px}
+.softrow{grid-area:soft;gap:6px;padding:0}.softrow button{min-height:30px;padding:4px 2px;font-size:10.5px}
+.numrow{grid-area:num;flex-wrap:nowrap;gap:3px;justify-content:space-between}.numrow .small{display:none}.numrow button{flex:1;min-width:0;min-height:28px;padding:2px 0;font-size:13px}
+.grille{display:none}
+.dpad{grid-area:dpad;grid-template-columns:32px 40px 32px;grid-template-rows:30px 40px 30px;justify-self:start}
+.mcrow{grid-area:mc;justify-self:start}.mcrow .pill{padding:4px 9px;min-height:28px;font-size:10px}
+.knobrow{grid-area:knob;margin-top:0;gap:4px 6px}.knob .kwrap{width:70px;height:70px}.knob .cap{width:56px;height:56px}.knob label{font-size:8px}.round16{width:40px;height:40px;margin-bottom:12px}.knobaux .aux{min-height:26px}
+.distress{grid-area:dist;width:54px;height:70px;margin:0;justify-self:center}.coverlbl{grid-area:cover;margin:0;justify-self:center;font-size:9.5px}
+.microw{margin-top:8px;gap:6px}.cord{display:none}.micside{flex-direction:row;gap:4px}.micside .mk{min-height:44px;padding:2px 6px}
+.ptt{min-height:54px;padding:6px 10px;grid-template-columns:36px 1fr;column-gap:8px}.ptt .micgrille{width:34px;height:34px}.ptt .pttbtn{font-size:16px}.ptt .pttlabel{font-size:11px}
+.meter{margin-top:6px}#status{margin:4px 0 0}.heardline{margin:2px 0 0}.heardline:empty{display:none}
+}
+header p a{color:#fff}
+ul.brief{margin:6px 0 4px;padding-left:18px;display:grid;gap:4px;font-size:.92rem;line-height:1.4}ul.brief li::marker{color:#E8793A}
+
+/* v0.210 (Christos): the trainer follows the app's dark theme (the radio itself stays as it is) */
+html[data-theme="dark"]{--navy:#0B1826;--teal:#7FB0DE;--cream:#0D1B29;--ink:#E3EDF2;--line:#28435C;color-scheme:dark}
+html[data-theme="dark"] .card,html[data-theme="dark"] select,html[data-theme="dark"] textarea,html[data-theme="dark"] .typed input{background:#14263A;color:var(--ink);box-shadow:none}
+html[data-theme="dark"] button.sec{background:#14263A;color:var(--teal)}
+html[data-theme="dark"] main>section>button:not(.sec):not(.k),html[data-theme="dark"] .card button:not(.sec):not(.k){color:#0D1B29}
+html[data-theme="dark"] .todo .goal,html[data-theme="dark"] details.say div,html[data-theme="dark"] #log,html[data-theme="dark"] .assessor{background:#1B3147;color:var(--ink)}
+html[data-theme="dark"] .todo .goal b,html[data-theme="dark"] details.say summary{color:var(--teal)}
+html[data-theme="dark"] .small,html[data-theme="dark"] .stage,html[data-theme="dark"] .todo .sit,html[data-theme="dark"] ol.steps small,html[data-theme="dark"] .boatline,html[data-theme="dark"] .typeinst{color:#9DB3C6}
+html[data-theme="dark"] .boatline b{color:var(--ink)}
+html[data-theme="dark"] .todo .dont,html[data-theme="dark"] .bad{color:#F08A80}
+html[data-theme="dark"] .ok{color:#6FCF97}
+html[data-theme="dark"] .assessor{border-left-color:var(--teal)}
+html[data-theme="dark"] .ttag:not(.hi):not(.lo):not(.dsc){background:#28435C}
+/* v0.211 (Christos, tablet photo of 210): a blacker set, and the whole trainer on one tablet screen without scrolling */
+.set{background:linear-gradient(#202327,#0b0c0e);border-color:#000;box-shadow:0 14px 30px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.06)}
+.k,.dpad .ent{background:#15181c;border-color:#000}
+.numrow button{background:#1a1d21;border-color:#000}
+.ptt{background:linear-gradient(#1b1e22,#08090a);border-color:#000}
+.knob .cap{background:radial-gradient(circle at 35% 30%,#555c64,#1a1d21 70%)}
+@media(min-width:700px){
+  header{display:flex;align-items:center;flex-wrap:wrap;gap:4px 18px;padding:10px 18px}
+  header p{margin:0}
+  header h1{font-size:22px}
+}
+@media(min-width:700px){
+  .lcd{min-height:160px}
+  #voskBox{margin:4px 0 6px!important}#voskNote{font-size:11.5px}
+  .boatcard{padding:8px 14px}.boatcard .tag{display:inline-block;margin:0 10px 0 0}.boatcard p{display:inline}
+  #voskBox:not([hidden]){display:flex;align-items:center;gap:12px}#voskNote{margin:0!important}#voskBtn{white-space:nowrap}
+}
+/* one column on a tablet (portrait): the steps in two columns, so the task and the whole radio fit on the screen */
+@media(min-width:700px) and (max-width:920px){ ol.steps{columns:2;column-gap:28px} ol.steps li{break-inside:avoid} }
+/* side by side (landscape tablets): the radio stays in view however long the task is */
+@media(min-width:921px){ .a-radio{position:sticky;top:calc(8px + max(env(safe-area-inset-top,0px),var(--safe-area-inset-top,0px)))} }
+.btnlink{display:inline-block;margin-top:4px;padding:10px 16px;border-radius:10px;background:#E8793A;color:#fff!important;font-weight:700;text-decoration:none}
+#voskBox{display:none!important}</style><!-- Extras gate: the trainer is part of the paid extras in the store version (js/billing.js). -->
+<script>window.BB_NO_STORE = true;</script>
+<script>(function () { var t = "auto", d; try { t = localStorage.getItem("bb.theme") || "auto"; } catch (e) { /* auto */ } d = t === "dark" || (t !== "light" && window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches); if (d) document.documentElement.setAttribute("data-theme", "dark"); window.BB_STATUS = d ? "DARK" : "LIGHT"; })();</script>
+
+<script>window.VHF_SAMPLE=true;</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"VHF radio trainer with DSC","url":"https://boatandberth.com/tools/vhf-radio.html","applicationCategory":"EducationalApplication","operatingSystem":"Any (web browser)","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"publisher":{"@type":"Organization","name":"Boat & Berth","url":"https://boatandberth.com/"}}</script></head><body>
+<header><h1>VHF radio trainer</h1>
+<p><a href="/tools/">‹ Learn</a> · <a href="/tools/vhf-questions.html">VHF test</a> · <a href="/">Boat &amp; Berth</a></p>
+<p class="small" style="opacity:.85">For reference and training only. It does not replace a radio or sea-safety course, official procedures or local notices.</p></header>   <!-- v0.216 (Christos, 6 Dec) -->
+<main>
+<section class="a-todo">
+<div class="card todo"><div class="tag" id="taskNo">Task</div>
+<h2 id="taskTitle" style="margin:6px 0"></h2>
+<div id="taskBrief"></div>
+<div id="assessor" class="assessor hide"></div>
+<div id="incoming"></div>
+<div class="row"><button id="done">Done</button>
+<button id="skip" class="sec">Skip</button>
+<select id="jump" hidden></select></div>
+<div class="hidden-tools" hidden><button id="micOn" class="sec">Turn on the microphone</button>
+<button id="hear" class="sec">Read the task aloud</button>
+<button id="muteBtn" class="sec">Assessor voice: on</button>
+<select id="engine"><option value="browser">browser</option></select></div>
+<p class="small" id="micState"></p>
+<div id="voskBox" hidden style="margin:6px 0 10px"><button type="button" id="voskBtn" class="sec">Download the built-in voice recogniser</button><p class="small" id="voskNote" style="margin:6px 0 0"></p><div id="voskBar" hidden role="progressbar" aria-valuemin="0" aria-valuemax="100" style="margin:8px 0 0;height:10px;border-radius:5px;background:#dbe3e8;overflow:hidden"><i id="voskFill" style="display:block;height:100%;width:0;background:#0f7480;border-radius:5px;transition:width .4s linear"></i></div></div>
+</div>
+<div class="card" id="result" style="display:none"></div>
+</section>
+
+<section class="a-radio">
+<div class="set">
+<div class="brand"><span>VHF MARINE · CLASS D DSC</span><span class="model">class D DSC set</span></div>
+<div class="face">
+  <div class="left">
+    <div class="grille" aria-hidden="true"></div>
+    <div class="distress" id="dbox">
+      <div class="flap" id="flap" title="Lift the cover"></div>
+      <button id="distress" disabled title="Short push: nature of distress. Hold 3 s to send.">DISTRESS</button>
+      <div class="holdbar"><div id="hold"></div></div>
+    </div>
+    <label class="coverlbl"><input type="checkbox" id="cover"/> cover lifted</label>
+  </div>
+  <div class="centre">
+    <div class="lcd off" id="lcd"><span class="tx">TX</span></div>
+    <div class="softrow"><button data-k="sk1" id="sk1" class="soft"></button><button data-k="sk2" id="sk2" class="soft"></button><button data-k="sk3" id="sk3" class="soft"></button><button data-k="sk4" id="sk4" class="soft"></button></div>
+    <div class="numrow" id="pad"><span class="small">MMSI digits:</span><button data-d="1">1</button><button data-d="2">2</button><button data-d="3">3</button><button data-d="4">4</button><button data-d="5">5</button><button data-d="6">6</button><button data-d="7">7</button><button data-d="8">8</button><button data-d="9">9</button><button data-d="0">0</button><button data-k="bs">⌫</button></div>
+  </div>
+  <div class="right">
+    <div class="dpad">
+      <button data-k="up" class="k up"><small>CH</small>▲</button>
+      <button data-k="left" class="k lf">◄</button><button data-k="enter" class="k ent">ENT</button><button data-k="right" class="k rt">►</button>
+      <button data-k="dn" class="k dn"><small>CH</small>▼</button>
+    </div>
+    <div class="mcrow"><button data-k="menu" class="k pill">MENU</button><button data-k="clr" class="k pill">CLEAR</button></div>
+    <div class="knobrow">
+      <div class="knob" id="knobVol" title="VOL/SQL/PWR knob: drag round it to turn (or scroll the wheel, or use − / +). Click the centre to switch between VOL and SQL. Hold for power."><div class="kwrap"><div class="scale"></div><div class="cap"><i></i><b id="knobMode">VOL</b></div></div><label>VOL/SQL<br>PWR</label></div>
+      
+      <button data-k="16" class="k round16">16/C</button>
+      <div class="knobaux"><button data-k="kdn" class="k aux">−</button><button data-k="adj" class="k aux" id="adjBtn">VOL/SQL</button><button data-k="kup" class="k aux">+</button><button data-k="pwr" class="k aux pw">PWR</button></div>
+    </div>
+  </div>
+</div>
+<div class="microw">
+  <div class="cord" aria-hidden="true"></div>
+  <div class="micside"><button data-k="up" class="k mk">▲</button><button data-k="dn" class="k mk">▼</button><button data-k="hi" class="k mk">HI/LO</button></div>
+  <button class="ptt" id="ptt"><span class="micgrille"></span><span class="pttbtn">PTT</span><span class="pttlabel">hold to talk</span></button>
+</div>
+<div class="meter"><div id="meter"></div></div>
+<p class="small" id="status" style="color:#aab4bf">Set is off.</p>
+<p class="heardline" id="heard"></p>
+</div>
+<details class="typeinst"><summary>Can't use the microphone? Type instead</summary>
+<div class="typed"><input id="typed" type="text" placeholder="Type what you would say" autocomplete="off"/><button id="addTyped" class="sec">Send</button><button id="fixLast" class="sec" hidden>Fix last</button></div></details>
+<div class="card boatcard"><div class="tag">Your boat</div><p id="card"></p></div>
+</section>
+
+<section class="a-more" hidden>
+<div id="log" hidden>No transmission yet.</div>
+<details class="card" id="live"><summary>Checklist for this task</summary><div id="livebox" class="check"></div></details>
+<details class="card"><summary>Notepad</summary><textarea id="note" placeholder="Identity, position, nature, persons, time"></textarea></details>
+<details class="card"><summary>Practise one call</summary><p class="small">Pick a call, hold PTT and say it; the checklist marks it. Nothing here counts.</p>
+<div class="row"><select id="drill"><option value="">— choose a drill —</option><option value="mayday">Mayday (call + MIPDANIO)</option><option value="panpan">Pan Pan</option><option value="securite">Sécurité announcement</option><option value="relay">Mayday Relay</option><option value="cancel">False alert cancellation</option><option value="ack">Voice acknowledgement</option></select></div></details>
+</section></main>
+
+<script type="text/plain" id="vhfsrc">
+const $=id=>document.getElementById(id);
+const CARD={name:"LIRA",call:"SW4321",mmsi:"237001457",pos:"37 50.2 N 023 36.4 E"};
+const OTHER={name:"MIRA",mmsi:"239999000"};
+const CASUALTY={name:"MIRA",mmsi:"239999000",pos:"37 41.5 N 023 26.8 E",nature:"flooding",persons:"5"};
+const MARINA={name:"Alimos Marina",ch:9};
+const CG="Hellenic Coast Guard";
+const NATURES=["undesignated","fire","flooding","collision","grounding","listing","sinking","adrift","abandoning","piracy","mob"];
+const NUMW={twenty:"20",thirty:"30",forty:"40",fifty:"50",sixty:"60",seventy:"70",eighty:"80",ninety:"90",thirteen:"13",fourteen:"14",fifteen:"15",eighteen:"18",nineteen:"19",zero:"0",oh:"0",one:"1",two:"2",three:"3",four:"4",five:"5",six:"6",seven:"7",eight:"8",nine:"9",niner:"9",ten:"10",eleven:"11",twelve:"12",sixteen:"16",seventeen:"17",seventy:"70",nadazero:"0",unaone:"1",bissotwo:"2",terrathree:"3",kartefour:"4",pantafive:"5",soxisix:"6",setteseven:"7",oktoeight:"8",novenine:"9"};
+
+/* ---------- speech-safe matching ---------- */
+/* Mishearing map: what Chrome's recogniser tends to return for radio vocabulary -> the word we mark against. */
+const FIX=[
+ [/\bs[ée]curit[ée]\b|\bsecuritay\b|\bsecurity\b|\bsecurit[ae]y?\b|\bsay\s*curi?tay\b|\bsecure\s*(a|it|at)\s*(tay|a|ay)\b|\bsec\s*you\s*ri\s*tay\b|\bsecurities\b|\bsecured\s*a\b/g,"securite"],
+ [/\bmay\s*day\b|\bmade\s*a\b|\bmaidez\b|\bm'?aidez\b|\bmay\s*dey\b|\bmaybe\s*day\b|\bmy\s*day\b/g,"mayday"],
+ [/\b(pan|pam|pun|pen|ban|pon|pang)[\s-]*(pan|pam|pun|pen|ban|pon|pang)\b/g,"pan pan"],[/\bpanpan\b|\bpampam\b/g,"pan pan"],
+ [/\bseelonce\b|\bsilence\b|\bsee\s*lonce\b|\bsea\s*lonce\b|\bsee\s*lance\b|\bsilons\b/g,"seelonce"],
+ [/\bfeenee\b|\bfini\b|\bfinney\b|\bfeeney\b|\bfee\s*nee\b|\bfinnie\b|\bfinish\b/g,"feenee"],
+ [/\bprudonce\b|\bprudence\b|\bprudons\b/g,"prudonce"],
+ [/\bmms\s*i\b|\bm\s*m\s*s\s*i\b|\bmmsi\b|\bm\.m\.s\.i\b|\bmm\s*si\b|\bmmc\b/g,"mmsi"],
+ [/\breceive\s*mayday\b|\breceived\s*made\s*a\b/g,"received mayday"],
+ [/\bthe\s*sis\b|\bthis\s*his\b|\bthese\s*is\b/g,"this is"],
+ [/\bcoast\s*guard\b|\bcoastguards\b|\bcoast\s*guards\b|\bcoastgard\b/g,"coastguard"],
+ [/\blife\s*raft\b|\blight\s*raft\b|\bliferaft\b/g,"liferaft"],
+ [/\bknots\b|\bnots\b|\bnotes\b|\bnaughts\b|\bknocks\b/g,"knots"],
+ [/\be\s*t\s*a\b|\beta\b|\be\.t\.a\b/g,"eta"],
+ [/\bcall\s*sign\b|\bcallsign\b|\bcall\s*sine\b/g,"call sign"],
+ [/\bon\s*board\b|\bonboard\b|\babroad\b|\ba\s*board\b/g,"on board"],
+ [/\bradio\s*check\b|\bradio\s*cheque\b|\bradio\s*czech\b/g,"radio check"],
+ [/\bstand\s*by\b|\bstandby\b/g,"stand by"],
+ [/\bover\s*and\s*out\b/g,"over and out"],
+ [/\bdecimal\b|\bdecimals\b|\bpoint\b/g,"decimal"],
+ [/\bdegrees\b|\bdegree\b|\bdegs\b/g,"degrees"],
+ [/\bminutes\b|\bminute\b/g,"minutes"],
+ [/\balfa\b|\balpha\b|\balpher\b|\balfie\b/g,"alpha"],[/\bbravo\b|\bbrava\b|\bbrother\b/g,"bravo"],[/\bchar?li[e]?y?\b|\bcharley\b|\bchilly\b/g,"charlie"],
+ [/\bdelta\b|\bdelt\b/g,"delta"],[/\becho\b|\beco\b|\bekko\b/g,"echo"],[/\bfox\s*trot\b|\bfoxtrot\b/g,"foxtrot"],[/\bgolf\b|\bgulf\b/g,"golf"],
+ [/\bhotel\b|\bhotels\b/g,"hotel"],[/\bindia\b|\bindie\b/g,"india"],[/\bjuliet+e?\b|\bjulia\b|\bjulian\b/g,"juliett"],[/\bkilo\b|\bkey\s*low\b|\bkeyloh\b|\bkeelo\b/g,"kilo"],
+ [/\blima\b|\bleema\b|\blemur\b|\blimer\b/g,"lima"],[/\bmike\b|\bmic\b/g,"mike"],[/\bnovember\b/g,"november"],[/\boscar\b|\boska\b/g,"oscar"],
+ [/\bpapa\b|\bpoppa\b|\bpapper\b|\bpupper\b/g,"papa"],[/\bquebec\b|\bkebec\b|\bcue\s*beck\b|\bkeb\s*beck\b/g,"quebec"],[/\bromeo\b|\bromero\b/g,"romeo"],
+ [/\bsierra\b|\bciara\b|\bsiera\b|\bsarah\b/g,"sierra"],[/\btango\b|\btanga\b/g,"tango"],[/\buniform\b|\buni\s*form\b/g,"uniform"],[/\bvictor\b|\bvicta\b/g,"victor"],
+ [/\bwhiskey\b|\bwhisky\b|\bwiskey\b/g,"whiskey"],[/\bx[\s-]*ray\b|\bex\s*ray\b|\bxray\b/g,"xray"],[/\byankee\b|\byanky\b|\byank\s*key\b/g,"yankee"],[/\bzulu\b|\bzoo\s*loo\b|\bzulus\b/g,"zulu"],
+ [/\bseventy[\s-]+two\b/g,"72"],[/\bseventy[\s-]+seven\b/g,"77"],[/\bseventeen\b/g,"17"],[/\bsixteen\b/g,"16"],[/\beighty\b/g,"80"],[/\bsixty[\s-]+seven\b/g,"67"],[/\bthirteen\b/g,"13"],
+ [/\bhellenic|piraeus\b|\bfallmouth\b|\bfalmoth\b|\bfal\s*mouth\b/g,"hellenic", "piraeus"],[/\balimos\b|\bsand\s*quay\b|\bsand\s*key\b|\bsand\s*kay\b/g,"alimos"],
+ [/\bstart\s*point\b|\bstar\s*point\b/g,"zourva"],[/\bzourva\b|\bzurva\b|\bsourva\b/g,"zourva"],
+ [/\bu\s*t\s*c\b|\butc\b|\byou\s*tc\b/g,"utc"],
+ [/\b(to|too|two)\s+(alpha|alfa)\b/g,"2 alpha"],[/\bcharlie\s+(nine|niner)\b/g,"charlie 9"]
+];
+/* Words that are only digits when they sit next to other digits ("to" in "two three" style strings). */
+const NUMCTX={to:"2",too:"2",for:"4",fore:"4",ate:"8",won:"1",free:"3",tree:"3",sex:"6",sick:"6",fife:"5",niner:"9",nine:"9",oh:"0",o:"0"};
+function norm(s){
+  let t=" "+(s||"").toLowerCase().replace(/[’‘`']/g,"'")+" ";
+  for(const [re,w] of FIX)t=t.replace(re,w);
+  t=t.replace(/[^a-z0-9 ]+/g," ");
+  t=t.replace(/\b[a-z]+\b/g,w=>Object.prototype.hasOwnProperty.call(NUMW,w)?NUMW[w]:w);
+  // contextual number words: a word from NUMCTX directly between/next to digits becomes a digit
+  const a=t.trim().split(/\s+/);
+  for(let i=0;i<a.length;i++){if(NUMCTX[a[i]]&&((/^\d+$/.test(a[i-1]||""))||(/^\d+$/.test(a[i+1]||""))))a[i]=NUMCTX[a[i]];}
+  // "twenty four" -> 24
+  const m=[];for(let i=0;i<a.length;i++){if(/^[2-9]0$/.test(a[i])&&/^[1-9]$/.test(a[i+1]||"")){m.push(String(+a[i]+ +a[i+1]));i++;}else m.push(a[i]);}
+  return m.join(" ").replace(/\s+/g," ").trim();
+}
+/* Choose, among the recogniser's alternatives, the one that contains most of the words we expect to hear. */
+const VOCAB=["mayday","pan pan","securite","relay","this is","lira","mira","mmsi","over","out","received","position","degrees","north","west","south","east","decimal","miles","bearing","fire","sinking","flooding","assistance","immediate","persons","on board","all stations","coastguard","hellenic", "piraeus","channel","radio check","cancel","distress","alert","utc","seelonce","feenee","alpha","bravo","charlie","delta","echo","foxtrot","golf","hotel","india","juliett","kilo","lima","mike","november","oscar","papa","quebec","romeo","sierra","tango","uniform","victor","whiskey","xray","yankee","zulu","knots","eta","tow","rudder","injured","flare","liferaft","alimos","marina","north buoy","stand by","urgency","safety","log","drifting","warning"];
+function bestAlternative(result){let best=null,bs=-1;for(let i=0;i<result.length;i++){const txt=result[i].transcript;const n=" "+norm(txt)+" ";let sc=0;for(const v of VOCAB){if(n.includes(" "+v+" "))sc+=v.length>5?2:1;}sc+=(n.match(/\b\d{9}\b/)?3:0)+(n.match(/\b\d{2}\b/g)||[]).length*.5+(result[i].confidence||0);if(sc>bs){bs=sc;best=txt;}}return best||result[0].transcript;}
+const has=(t,p)=>new RegExp("(^| )"+norm(p)+"(?= |$)").test(norm(t));
+const countWord=(t,w)=>norm(t).split(" ").filter(x=>x===w).length;
+const countPhrase=(t,p)=>(norm(t).match(new RegExp("(^| )"+p+"(?= |$)","g"))||[]).length;
+const compact=t=>norm(t).replace(/ /g,"");
+const isLira=t=>/(^| )(lira|leera|lyra|leila|lear|liera)(?= |$)/.test(norm(t));
+const countLira=t=>(norm(t).match(/(^| )(lira|leera|lyra|leila|lear|liera)(?= |$)/g)||[]).length;
+const isMira=t=>/(^| )(mira|meera|myra|mirror|mera)(?= |$)/.test(norm(t));
+const countMira=t=>(norm(t).match(/(^| )(mira|meera|myra|mirror|mera)(?= |$)/g)||[]).length;
+const hasPos=t=>/(^| )(37|bearing|degrees|north|south|east|west|decimal|miles)(?= |$)/.test(norm(t));
+const hasWord=(t,re)=>re.test(norm(t));
+const hasCallsign=t=>{const n=norm(t);return /sierra/.test(n)&&/whiskey/.test(n)&&/(^| )4(?= |$)/.test(n)&&/(^| )3(?= |$)/.test(n)&&/(^| )1(?= |$)/.test(n);};
+const isCG=t=>/coast\s*guard|coastguard|hellenic|piraeus/.test(norm(t));
+const hasMMSI=t=>compact(t).includes(CARD.mmsi);
+const endsWith=(t,w)=>{const a=norm(t).split(" ");return a.length>0&&a[a.length-1]===w;};
+const idx=(t,re)=>{const m=norm(t).search(re);return m<0?1e9:m;};
+
+/* ---------- state ---------- */
+function resetRadio(){return{on:false,ch:16,hi:true,vol:10,sql:0,dw:false,menu:"off",cur:0,page:0,adj:"vol",nature:"undesignated",mmsiEntry:"",propose:"72",dialDigit:0,cover:false,alarm:null,distressSent:false,allShips:null,rxIndividual:null,sentMsg:""};}
+function newT(){return{start:Date.now(),actions:[],tx:[],pttLog:[],firstPttDelay:null,early:0,coverOpenBeforeHold:false,distressSent:null,ownDistress:false,dscInd:null,dscUrg:false,dscSafety:false,powerCycled:false,wasOff:false,dscAckAttempt:false,listenedOnProposed:false,coastAnswered:false,repeats:0};}
+let radio=resetRadio();
+let wxTimer=null;
+setInterval(()=>{ if(!T.announced||T.bulletinHeard){return;} if(radio.on&&radio.ch===22&&!pttLive){ T.on25=T.on25||Date.now(); if(Date.now()-T.on25>3000&&!T.bulletinPlayed){T.bulletinPlayed=true;log("RX ch22: Olympia Radio weather bulletin");say("This is Olympia Radio with the weather bulletin issued at zero six hundred UTC. Saronikos: north to north west, four to five, locally six in the afternoon. Sea state slight to moderate. Visibility good. Central Aegean: north, five to six, locally seven. End of bulletin.",200);setTimeout(()=>{T.bulletinHeard=true;},9000);} } },500);
+let T=newT();
+let task=0, finished=[], rec=null, pttLive=false, holdTimer=null, holdStart=0, holdDone=false, voiceOn=true, audioCtx=null, meterTimer=null, alarmOsc=null, drillMode="";
+const txt=()=>T.tx.map(x=>x.text).join(" ");
+const txOn=ch=>T.tx.filter(x=>x.ch===ch).map(x=>x.text).join(" ");
+const lastTx=()=>T.tx.length?T.tx[T.tx.length-1].text:"";
+
+/* ---------- audio ---------- */
+function ctx(){if(!audioCtx){try{audioCtx=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}}if(audioCtx&&audioCtx.state==="suspended")audioCtx.resume();return audioCtx;}
+function tone(f,dur,vol=.18,type="sine",when=0){const c=ctx();if(!c)return;const o=c.createOscillator();const g=c.createGain();o.type=type;o.frequency.value=f;o.connect(g);g.connect(c.destination);const t0=c.currentTime+when;g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(vol,t0+.01);g.gain.setValueAtTime(vol,t0+dur-.02);g.gain.linearRampToValueAtTime(0,t0+dur);o.start(t0);o.stop(t0+dur+.02);}
+function click(){tone(1200,.04,.12,"square");}
+const VOL_MAX=20,SQL_MAX=10,SQL_HISS=3,SQL_DEAF=9;
+let hissNode=null,hissGain=null;
+function hiss(){const c=ctx();if(!c)return;const want=radio.on&&radio.sql<SQL_HISS&&!pttLive;if(want&&!hissNode){const b=c.createBuffer(1,c.sampleRate*2,c.sampleRate);const d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;hissNode=c.createBufferSource();hissNode.buffer=b;hissNode.loop=true;const f=c.createBiquadFilter();f.type="bandpass";f.frequency.value=2500;f.Q.value=.6;hissGain=c.createGain();hissNode.connect(f);f.connect(hissGain);hissGain.connect(c.destination);hissNode.start();}
+  if(hissGain)hissGain.gain.setTargetAtTime(want?.12*(radio.vol/VOL_MAX)*(1-radio.sql/SQL_HISS*.6):0,c.currentTime,.05);
+  if(!want&&hissNode){const n=hissNode;setTimeout(()=>{try{n.stop();}catch(e){}},300);hissNode=null;}}
+function squelchTail(){const c=ctx();if(!c)return;const b=c.createBuffer(1,c.sampleRate*.12,c.sampleRate);const d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length);const s=c.createBufferSource();s.buffer=b;const g=c.createGain();g.gain.value=.08;s.connect(g);g.connect(c.destination);s.start();}
+function ringtone(){for(let i=0;i<3;i++){tone(1300,.12,.2,"square",i*.35);tone(2100,.12,.2,"square",i*.35+.15);}}
+function dscSent(){tone(1800,.08,.2,"square",0);tone(2200,.08,.2,"square",.1);tone(1800,.08,.2,"square",.2);}
+function holdBeep(n){tone(900+n*150,.09,.2,"square");}
+function startAlarm(){stopAlarm();const c=ctx();if(!c)return;alarmOsc=setInterval(()=>{tone(2200,.18,.22,"square");tone(1300,.18,.22,"square",.2);},.5*1000);}
+function stopAlarm(){if(alarmOsc){clearInterval(alarmOsc);alarmOsc=null;}}
+function vibrate(ms=25){try{if(navigator.vibrate)navigator.vibrate(ms);}catch(e){}}
+let voice=null;
+function pickVoice(){try{const vs=speechSynthesis.getVoices();voice=vs.find(v=>/en-GB/i.test(v.lang)&&/male|daniel|arthur|george/i.test(v.name))||vs.find(v=>/en-GB/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang))||null;}catch(e){}}
+if(window.speechSynthesis){pickVoice();speechSynthesis.onvoiceschanged=pickVoice;}
+const NTTS=(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform()&&Capacitor.Plugins&&Capacitor.Plugins.TextToSpeech)||null;
+function ttsStop(){try{if(NTTS)NTTS.stop();else if(window.speechSynthesis)speechSynthesis.cancel();}catch(e){}}
+function say(t,delay=0){if(radio.on&&radio.sql>=SQL_DEAF&&!/^(Not sent|Distress alert sent|Urgency call sent|Acknowledgement)/.test(t)){log("(a station replied but your squelch is set so high that it was cut off)");return;}if(radio.vol===0&&radio.on){log("(a station replied but the volume is at 0)");return;}if(!voiceOn||!(NTTS||window.speechSynthesis))return;setTimeout(()=>{if(pttLive)return;if(NTTS){try{NTTS.stop().catch(()=>{}).then(()=>NTTS.speak({text:t,lang:"en-GB",rate:.95,pitch:.95,volume:Math.max(.1,Math.min(1,radio.vol/VOL_MAX)),category:"playback"})).catch(()=>{});}catch(e){}return;}try{const u=new SpeechSynthesisUtterance(t);u.rate=.92;u.pitch=.95;u.volume=Math.max(0,Math.min(1,radio.vol/VOL_MAX));if(voice)u.voice=voice;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}},delay);}
+function assessor(t,speak=true){$("assessor").classList.remove("hide");$("assessor").textContent=t;if(speak)say(t,400);}
+
+/* ---------- tasks ---------- */
+const DISTRESS_ITEMS=[
+  ["Lifted the cover before holding",()=>T.coverOpenBeforeHold],
+  ["Selected nature FIRE",()=>!!T.distressSent&&T.distressSent.nature==="fire"],
+  ["Held DISTRESS until the set confirmed",()=>!!T.distressSent],
+  ["Never released the button early (before the long beep)",()=>T.early===0],
+  ["Voice on channel 16",()=>T.pttLog.some(p=>p.ch===16)],
+  ["High power for the Mayday",()=>T.pttLog.some(p=>p.ch===16&&p.power===25)],
+  ["Call: Mayday three times",()=>countWord(txOn(16),"mayday")>=3],
+  ["Call: 'this is' and LIRA three times",()=>has(txOn(16),"this is")&&countLira(txOn(16))>=3],
+  ["Call sign SW4321 in phonetics",()=>hasCallsign(txOn(16))],
+  ["MMSI 237001457",()=>hasMMSI(txOn(16))],
+  ["Message: a fourth Mayday with the identity (MIPDANIO)",()=>countWord(txOn(16),"mayday")>=4&&countLira(txOn(16))>=4],
+  ["Position given",()=>hasPos(txOn(16))],
+  ["Position before the nature of distress",()=>idx(txOn(16),/(^| )(50|degrees|north|bearing)(?= |$)/)<idx(txOn(16),/(^| )fire(?= |$)/)],
+  ["Nature: fire",()=>has(txOn(16),"fire")],
+  ["Assistance requested",()=>hasWord(txOn(16),/assistance|require|help/)],
+  ["Six persons",()=>hasWord(txOn(16),/(^| )6(?= |$)/)],
+  ["Ended with Over, not 'over and out'",()=>endsWith(lastTx(),"over")&&!has(txt(),"over and out")]
+];
+const TASKS=[
+{ title:"Radio check",
+  sit:"You are leaving Alimos Marina.",goal:"Get a radio check from the marina.",tags:[["Ch 09"], ["Low power", "lo"]],steps:["Switch on: hold the knob.<small>The knob: press to switch VOL/SQL, turn to set the level, hold for on/off.</small>", "Set squelch: on SQL, turn it up until the hiss just stops.", "Go to channel 09, low power.<small>Greek marinas use 09 (some use 12 or 71) and may not listen on 16.</small>", "Listen for 5 seconds.", "Call Alimos Marina and ask for a radio check.", "When they answer: “Out”, then back to 16."],say:"Alimos Marina, this is LIRA. Radio check. Over.",
+  items:[
+    ["Set switched on",()=>radio.on],
+    ["Squelch set just above the hiss (not at maximum)",()=>radio.sql>=SQL_HISS&&radio.sql<SQL_DEAF],
+    ["Listened at least 5 s before the first transmission",()=>T.firstPttDelay!==null&&T.firstPttDelay>=5000],
+    ["Called on the marina channel 09, not 16",()=>T.pttLog.some(p=>p.ch===9)&&!T.pttLog.some(p=>p.ch===16)],
+    ["Used low power for the call",()=>T.pttLog.some(p=>p.ch===9&&p.power===1)],
+    ["Named the marina and yourself",()=>hasWord(txt(),/marina|alimos/)&&isLira(txt())],
+    ["Asked for a radio check",()=>has(txt(),"radio check")],
+    ["Ended with Out",()=>endsWith(lastTx(),"out")],
+    ["Returned to channel 16",()=>radio.ch===16]
+  ],
+  onTx:(t,p)=>{ if(p.ch===9&&has(t,"radio check")&&!T.coastAnswered){T.coastAnswered=true;say("LIRA, this is Alimos Marina. You are loud and clear. Over.",900);} }
+},
+{ title:"Call another yacht (DSC)",
+  sit:"Your friends on MIRA are a few miles away.",goal:"Arrange to meet at the north buoy at 1600 UTC.",tags:[["DSC", "dsc"], ["Ch 72"]],steps:["Listen on 72: is it free?", "Send MIRA a DSC individual call, channel 72.<small>MENU › DSC CALLS › INDIVIDUAL CALL › MANUAL INPUT · MMSI 239999000 · INTERSHIP 72 · CALL</small>", "When MIRA answers, both sets go to 72.", "Tell her: north buoy, 1600 UTC.", "“Out”, then back to 16."],say:"MIRA, this is LIRA. Meet at the north buoy at one six zero zero UTC. Over.",
+  items:[
+    ["Listened on channel 72 before proposing it",()=>T.listenedOnProposed],
+    ["Entered MMSI 239999000 exactly",()=>!!T.dscInd&&T.dscInd.mmsi==="239999000"],
+    ["Proposed channel 72",()=>!!T.dscInd&&T.dscInd.prop==="72"],
+    ["Sent the individual call (not a distress)",()=>!!T.dscInd&&!T.distressSent],
+    ["Talked on channel 72 after the acknowledgement",()=>T.pttLog.some(p=>p.ch===72)],
+    ["Named MIRA, 'this is', LIRA",()=>isMira(txOn(72))&&has(txOn(72),"this is")&&isLira(txOn(72))],
+    ["Gave the north buoy and 1600 UTC",()=>has(txt(),"north buoy")&&compact(txt()).includes("1600")],
+    ["Ended with Out",()=>endsWith(lastTx(),"out")],
+    ["Returned to channel 16",()=>radio.ch===16]
+  ],
+  onTx:(t,p)=>{ if(p.ch===72&&isMira(t)&&!T.coastAnswered){T.coastAnswered=true;say("LIRA, this is MIRA. Go ahead. Over.",900);} else if(p.ch===72&&has(t,"north buoy")){say("LIRA, this is MIRA. Received. North buoy, one six zero zero UTC. Out.",900);} }
+},
+{ title:"Mayday: fire",
+  sit:"Fire in the engine room, out of control. Six people on board.",goal:"Send a distress alert, then a Mayday.",tags:[["DSC distress", "dsc"], ["Ch 16"], ["High power", "hi"]],steps:["Lift the red cover.", "Press DISTRESS once and choose FIRE.", "Hold DISTRESS until the long beep (about 3 s).<small>Four short beeps, then one long.</small>", "Channel 16, high power: the Mayday call.", "Then the message, and end with “Over”."],say:"<b>Call:</b> Mayday, Mayday, Mayday. This is LIRA, LIRA, LIRA, Sierra Whiskey Four Three Two One, MMSI 237001457.<br><b>Message:</b> Mayday, LIRA, Sierra Whiskey Four Three Two One, MMSI 237001457. Position 37° 50.2' N 023° 36.4' E. Fire in the engine room. Require assistance. Six persons. Over.",
+  items:DISTRESS_ITEMS,
+  onTx:(t,p)=>{ if(p.ch===16&&countWord(t,"mayday")>=3&&hasPos(t)&&endsWith(t,"over")){T.coastAnswered=true;say("Mayday. LIRA, LIRA, LIRA. This is Hellenic Coast Guard, Hellenic Coast Guard, Hellenic Coast Guard. Received Mayday. Stand by.",1200);} else if(p.ch===16&&countWord(t,"mayday")>=3){assessor("Nobody answers. The set is repeating the alert on 70 by itself. Repeat the voice call — and make sure the position and the identity are in the message.",true);} }
+},
+{ title:"Hear a distress alert",
+  sit:"An alarm sounds: another boat is in distress.",goal:"Write down who, what and where. Do not transmit.",tags:[["Ch 16"], ["Listen only"]],steps:["Press the button below to receive the alert.", "Silence the alarm: CLEAR.", "In the notepad: name or MMSI, what happened, people, position.", "Stay on 16 and listen."],dont:"Don't send your own alert or answer by DSC.",
+  incoming:true,
+  items:[
+    ["Did not send your own distress",()=>!T.ownDistress],
+    ["Did not try to acknowledge or relay by DSC",()=>!T.dscAckAttempt],
+    ["Stayed on channel 16",()=>radio.ch===16],
+    ["Did not transmit while the coast station could still answer",()=>T.pttLog.length===0],
+    ["Wrote MIRA or the MMSI",()=>hasWord($("note").value,/mira|239999000/)],
+    ["Wrote the nature (flooding)",()=>hasWord($("note").value,/flood/)],
+    ["Wrote persons (5)",()=>hasWord($("note").value,/(^| )5(?= |$)/)],
+    ["Wrote the position",()=>hasPos($("note").value)]
+  ]
+},
+{ title:"Answer and relay a Mayday",
+  sit:"Five minutes on, nobody has answered MIRA. You are 3 miles south-west of her.",goal:"Tell MIRA you are coming, then alert the Hellenic Coast Guard.",tags:[["Ch 16"], ["High power", "hi"]],steps:["Channel 16, high power.", "Acknowledge: “Received Mayday”.", "Give your position from her, speed and ETA. “Over”.", "Then relay her Mayday to the Hellenic Coast Guard."],say:"<b>To MIRA:</b> Mayday. MIRA, MIRA, MIRA. This is LIRA, LIRA, LIRA. Received Mayday. I am 3 miles south-west of you, 6 knots, ETA 30 minutes. Over.<br><b>Relay:</b> Mayday Relay ×3. Hellenic Coast Guard ×3. This is LIRA ×3. Then MIRA's message: position, flooding, five persons.",dont:"Don't answer by DSC.",
+  items:[
+    ["Voice on channel 16, high power",()=>T.pttLog.some(p=>p.ch===16&&p.power===25)],
+    ["Began with Mayday",()=>idx(txt(),/(^| )mayday(?= |$)/)<=1],
+    ["MIRA three times",()=>countMira(txt())>=3],
+    ["'this is' LIRA three times",()=>has(txt(),"this is")&&countLira(txt())>=3],
+    ["'Received Mayday'",()=>has(txt(),"received mayday")],
+    ["Gave position relative to the casualty",()=>hasWord(txt(),/miles|south west|southwest|bearing|degrees/)],
+    ["Gave speed and ETA",()=>hasWord(txt(),/knots/)&&hasWord(txt(),/eta|minutes|arrive/)],
+    ["Did not try to acknowledge by DSC",()=>!T.dscAckAttempt],
+    ["Acknowledgement ended with Over",()=>T.tx.some(x=>has(x.text,"received mayday")&&endsWith(x.text,"over"))],
+    ["Relayed to Hellenic Coast Guard with Mayday Relay ×3",()=>countPhrase(txt(),"mayday relay")>=3&&isCG(txt())],
+    ["Relay carried MIRA's position and nature (flooding)",()=>T.tx.some(x=>has(x.text,"mayday relay")&&hasWord(x.text,/flood/)&&hasPos(x.text))]
+  ],
+  onTx:(t,p)=>{ if(p.ch===16&&has(t,"received mayday")){say("Mayday. LIRA, this is MIRA. Received. We are keeping the pumps going. Over.",1000);} else if(p.ch===16&&countPhrase(t,"mayday relay")>=2&&isCG(t)){say("Mayday Relay. LIRA, this is Hellenic Coast Guard. Received Mayday Relay. Stand by on one six.",1200);} }
+},
+{ title:"Pan Pan: lost rudder",
+  sit:"Rudder broken. Plenty of sea room. Five on board, nobody hurt.",goal:"Ask for a tow. Urgent, but not life-threatening.",tags:[["DSC urgency", "dsc"], ["Ch 16"], ["High power", "hi"]],steps:["DSC: all ships, URGENCY.<small>MENU › DSC CALLS › ALL SHIPS CALL › URGENCY › CALL</small>", "Channel 16, high power: the Pan Pan call.", "Position, what is wrong, a tow, five people, none injured. “Over”."],say:"Pan Pan ×3. All stations ×3. This is LIRA ×3, Sierra Whiskey Four Three Two One, MMSI 237001457. Position 37° 50.2' N 023° 36.4' E. Lost our rudder. Require a tow. Five persons, none injured. Over.",dont:"Don't say Mayday.",
+  items:[
+    ["Sent DSC all-ships urgency",()=>T.dscUrg],
+    ["Voice on channel 16 at high power",()=>T.pttLog.some(p=>p.ch===16&&p.power===25)],
+    ["Pan Pan three times",()=>countPhrase(txt(),"pan pan")>=3],
+    ["Addressed All stations",()=>has(txt(),"all stations")],
+    ["'this is' LIRA",()=>has(txt(),"this is")&&isLira(txt())],
+    ["Call sign and MMSI",()=>hasCallsign(txt())&&hasMMSI(txt())],
+    ["Did not say Mayday",()=>countWord(txt(),"mayday")===0],
+    ["Gave position",()=>hasPos(txt())],
+    ["Said rudder or steering",()=>hasWord(txt(),/rudder|steering/)],
+    ["Asked for a tow",()=>has(txt(),"tow")],
+    ["Five persons, none injured",()=>hasWord(txt(),/(^| )5(?= |$)/)&&hasWord(txt(),/none injured|no injur|not injured/)],
+    ["Ended with Over",()=>endsWith(lastTx(),"over")]
+  ],
+  onTx:(t,p)=>{ if(p.ch===16&&countPhrase(t,"pan pan")>=2){say("Pan Pan. LIRA, this is Hellenic Coast Guard. Received Pan Pan. Stay on channel one six. Over.",1200);} }
+},
+{ title:"Sécurité: floating log",
+  sit:"You pass a large log, about 8 metres, at 37° 44' N 023° 31' E.",goal:"Warn other boats.",tags:[["DSC safety", "dsc"], ["Ch 16 → 72"]],steps:["DSC: all ships, SAFETY.<small>MENU › DSC CALLS › ALL SHIPS CALL › SAFETY › CALL</small>", "Channel 16: the announcement only, “listen on 72”, “Out”.", "Go to 72: the log and its position, “Out”."],say:"<b>On 16:</b> Sécurité ×3. All stations ×3. This is LIRA ×3. Navigational warning, listen on channel 72. Out.<br><b>On 72:</b> Large log, about 8 metres, drifting at 37° 44' N 023° 31' E. Out.",dont:"The warning itself goes on 72, not 16.",
+  items:[
+    ["Sent DSC all-ships safety alert first",()=>T.dscSafety],
+    ["Announcement on channel 16",()=>T.pttLog.some(p=>p.ch===16)],
+    ["Sécurité three times",()=>countWord(txOn(16),"securite")>=3],
+    ["Addressed All stations, this is LIRA",()=>has(txOn(16),"all stations")&&isLira(txOn(16))],
+    ["Named the working channel 72 on 16",()=>compact(txOn(16)).includes("72")],
+    ["Announcement ended with Out",()=>endsWith(txOn(16),"out")],
+    ["Did not describe the hazard on 16",()=>!hasWord(txOn(16),/log|drifting/)],
+    ["Moved to 72 for the warning",()=>T.pttLog.some(p=>p.ch===72)],
+    ["Warning on 72 with the hazard and a position",()=>hasWord(txOn(72),/log|drifting|hazard/)&&hasPos(txOn(72))],
+    ["Warning ended with Out",()=>endsWith(txOn(72),"out")]
+  ]
+},
+{ title:"Red flare",
+  sit:"A red flare, about 5 miles at 120° from the Zourva light (Hydra). No radio traffic.",goal:"Report it to the Hellenic Coast Guard. You are not in distress.",tags:[["DSC urgency", "dsc"], ["Ch 16"], ["High power", "hi"]],steps:["DSC: all ships, URGENCY (not distress).", "Channel 16, high power: Mayday Relay to the Hellenic Coast Guard.", "Red flare, 120°, 5 miles from the light. “Over”.", "No answer? Repeat to All stations."],say:"Mayday Relay ×3. Hellenic Coast Guard ×3. This is LIRA ×3, Sierra Whiskey Four Three Two One, MMSI 237001457. Mayday. Red flare sighted, bearing 120 degrees, 5 miles from the Zourva light (Hydra). Over.",dont:"Don't send your own distress alert.",
+  items:[
+    ["Did not send your own distress alert",()=>!T.ownDistress],
+    ["Sent DSC all-ships urgency first",()=>T.dscUrg],
+    ["Voice on channel 16 at high power",()=>T.pttLog.some(p=>p.ch===16&&p.power===25)],
+    ["Mayday Relay three times",()=>countPhrase(txt(),"mayday relay")>=3],
+    ["Addressed Hellenic Coast Guard first",()=>idx(txt(),/coast ?guard|hellenic|piraeus/)<idx(txt(),/all stations/)],
+    ["'this is' LIRA and MMSI",()=>has(txt(),"this is")&&isLira(txt())&&hasMMSI(txt())],
+    ["Red flare reported",()=>hasWord(txt(),/flare/)],
+    ["Position as bearing and distance from the light",()=>hasWord(txt(),/(^| )120(?= |$)|one two zero/)&&hasWord(txt(),/miles/)],
+    ["Ended with Over",()=>endsWith(lastTx(),"over")]
+  ],
+  onTx:(t,p)=>{ if(p.ch===16&&countPhrase(t,"mayday relay")>=2&&isCG(t)){say("Mayday Relay. LIRA, this is Hellenic Coast Guard. Received Mayday Relay. Stand by on one six.",1200);} }
+},
+{ title:"Cancel a false alert",
+  sit:"You pressed DISTRESS by mistake at 0912 UTC. The set is repeating it.",goal:"Cancel it.",tags:[["Ch 16"], ["High power", "hi"]],steps:["Switch the set off and on (stops the repeats).", "Channel 16, high power: “All stations”.", "Say who you are and cancel the 0912 alert. “Out”.", "Call the Hellenic Coast Guard to confirm they have stood down."],say:"All stations ×3. This is LIRA ×3, Sierra Whiskey Four Three Two One, MMSI 237001457. Position 37° 50.2' N 023° 36.4' E. Cancel my distress alert of 0912 UTC. Out.",dont:"Don't send another alert.",
+  items:[
+    ["Switched the set off then on to stop the repeats",()=>T.powerCycled],
+    ["Cancelled on channel 16",()=>T.pttLog.some(p=>p.ch===16)],
+    ["High power",()=>T.pttLog.some(p=>p.ch===16&&p.power===25)],
+    ["All stations three times",()=>countPhrase(txt(),"all stations")>=3],
+    ["'this is' LIRA three times",()=>has(txt(),"this is")&&countLira(txt())>=3],
+    ["Call sign SW4321 in phonetics",()=>hasCallsign(txt())],
+    ["MMSI 237001457",()=>hasMMSI(txt())],
+    ["Time of the false alert, 0912 UTC",()=>compact(txt()).includes("0912")],
+    ["'cancel my distress alert'",()=>hasWord(txt(),/cancel/)&&hasWord(txt(),/distress alert/)],
+    ["Did not begin with Mayday",()=>idx(txt(),/(^| )mayday(?= |$)/)>idx(txt(),/all stations/)],
+    ["Cancellation ended with Out",()=>T.tx.some(x=>hasWord(x.text,/cancel/)&&endsWith(x.text,"out"))],
+    ["Did not send another distress",()=>!T.distressSent],
+    ["Confirmed with Hellenic Coast Guard",()=>T.tx.some(x=>isCG(x.text)&&!has(x.text,"all stations")&&hasWord(x.text,/stood down|stand down|cancel|false/))]
+  ],
+  onTx:(t,p)=>{ if(p.ch===16&&isCG(t)&&!hasWord(t,/all stations/)){say("LIRA, this is Hellenic Coast Guard. Your distress alert is cancelled. All units stood down. Out.",1000);} }
+},
+{ title:"Oral questions",
+  sit:"The examiner asks five questions.",goal:"Answer each out loud (hold PTT) or type it.",tags:[["No radio"]],steps:["What frequency does an EPIRB alert on, and what else does it send?", "Category 1 or 2 EPIRB: the difference? How do you test one?", "What does a SART show on radar? Where do you put it?", "Who registers your EPIRB? Who issues the radio licence?", "Spell your call sign."],
+  oral:true,
+  items:[
+    ["EPIRB alerts on 406 MHz",()=>compact(txt()).includes("406")],
+    ["121.5 MHz homing (or strobe) mentioned",()=>compact(txt()).includes("1215")||hasWord(txt(),/homing|strobe/)],
+    ["Category 1 float-free / hydrostatic, Category 2 manual",()=>hasWord(txt(),/float|hydrostatic|automatic/)&&hasWord(txt(),/manual|hand/)],
+    ["Tested with the self-test only",()=>hasWord(txt(),/self test|selftest|test function|test button/)],
+    ["SART: 12 dots, arcs, circles on X-band / 9 GHz radar",()=>hasWord(txt(),/(^| )12(?= |$)|twelve|dots/)&&hasWord(txt(),/radar|x band|9 gigahertz|arcs|circles/)],
+    ["SART mounted high when abandoning",()=>hasWord(txt(),/high|raft|liferaft|pole|canopy/)],
+    ["EPIRB registered with the national beacon registry",()=>hasWord(txt(),/coast ?guard|beacon registry|mca/)],
+    ["Ship station licence from the national radio authority (in Greece the Ministry of Digital Governance)",()=>hasWord(txt(),/ofcom|ministry|authority|licen/)],
+    ["Call sign spelt: sierra whiskey four three two one",()=>hasCallsign(txt())]
+  ]
+},
+{ title:"Weather from Olympia Radio",
+  sit:"Just before 0600 UTC, off Aegina.",goal:"Write down the forecast for the Saronic Gulf.",tags:[["Ch 16 → 22"], ["Listen only"]],steps:["Listen on 16: press the button below.", "When it is announced, go to channel 22 (Parnitha).", "Listen. Don't transmit.", "Note the wind direction and force.", "Back to 16."],
+  bulletin:true,
+  items:[
+    ["Set on and listening on 16 for the announcement",()=>!!T.announced],
+    ["Switched to channel 22 after the announcement",()=>!!T.on25],
+    ["Stayed long enough to hear the bulletin",()=>!!T.bulletinHeard],
+    ["Did not transmit on channel 22",()=>!T.pttLog.some(p=>p.ch===22)],
+    ["Noted the Saronic wind in the notepad",()=>/north|nw|n\b|4|5|force|beaufort|bf/i.test($("note").value)],
+    ["Returned to channel 16",()=>radio.ch===16]
+  ]
+},
+{ title:"Arriving at Aegina",
+  sit:"You reach Aegina town harbour for one night.",goal:"Ask the port police for a berth.",tags:[["Ch 12"], ["Low power", "lo"]],steps:["Channel 12, low power. Listen first.", "Call Aegina Port Authority: who you are, 11 m yacht.", "Ask for a berth on the town quay, one night. “Over”.", "After the reply: “Out”, back to 16."],say:"Aegina Port Authority, this is LIRA, sailing yacht, 11 metres, Greek flag. Arriving, request a berth on the town quay for one night. Over.",
+  items:[
+    ["Listened before calling",()=>T.firstPttDelay!==null&&T.firstPttDelay>=3000],
+    ["Called on channel 12, not 16",()=>T.pttLog.some(p=>p.ch===12)&&!T.pttLog.some(p=>p.ch===16)],
+    ["Low power",()=>T.pttLog.some(p=>p.ch===12&&p.power===1)],
+    ["Named Aegina Port Authority, this is LIRA",()=>hasWord(txOn(12),/aegina|aigina|egina|port authority|port police|limenarcheio/)&&has(txOn(12),"this is")&&isLira(txOn(12))],
+    ["Gave length and asked for a berth",()=>hasWord(txOn(12),/metre|meter|length|11|eleven/)&&hasWord(txOn(12),/berth|quay|moor|night/)],
+    ["Ended the call with Over, then Out after the reply",()=>has(txOn(12),"over")&&endsWith(lastTx(),"out")],
+    ["Returned to channel 16",()=>radio.ch===16]
+  ],
+  onTx:(t,p)=>{ if(p.ch===12&&hasWord(t,/aegina|aigina|egina|port authority|port police|limenarcheio/)&&!T.coastAnswered){T.coastAnswered=true;say("LIRA, this is Aegina Port Authority. Moor stern to on the north side of the quay, then bring the boat's papers to the office. Over.",1000);} }
+}
+];
+
+/* ---------- logging, display ---------- */
+function log(s){T.actions.push(s);$("log").textContent=T.actions.slice(-12).join("\n");$("log").scrollTop=1e6;}
+/* ---------- display (typical softkey menu) ---------- */
+const CHLABEL={16:"CALLING",70:"DSC ONLY",9:"MARINA",17:"MARINA (ACI)",80:"MARINA",12:"PORT AUTH",11:"CORINTH CANAL",22:"OLYMPIA WX",13:"BRIDGE-BRIDGE",6:"INTERSHIP",8:"INTERSHIP",72:"INTERSHIP",77:"INTERSHIP",12:"PORT OPS",14:"PORT OPS"};
+const INTERSHIP=["72","77","06","08"];
+const MENUS={
+  menu:{title:"MENU",items:["DSC CALLS","RADIO SETTINGS","DSC LOG","GPS INFORMATION","EXIT"]},
+  dsccalls:{title:"DSC CALLS",items:["INDIVIDUAL CALL","GROUP CALL","ALL SHIPS CALL","TEST CALL","RECEIVED CALL LOG","EXIT"]},
+  indaddr:{title:"INDIVIDUAL CALL",items:["MANUAL INPUT","ADDRESS BOOK","EXIT"]},
+  allcat:{title:"ALL SHIPS CALL  CATEGORY",items:["URGENCY","SAFETY","EXIT"]}
+};
+const SOFT={
+  off:["SCAN","DW","HI/LO","CHAN"],off2:["DSC","NAME","BKLT","LOG"],
+  menu:["EXIT","▲","▼","ENT"],dsccalls:["EXIT","▲","▼","ENT"],indaddr:["EXIT","▲","▼","ENT"],allcat:["EXIT","▲","▼","ENT"],
+  indmmsi:["EXIT","◄","►","ENT"],indch:["EXIT","▲","▼","ENT"],indready:["EXIT","","","CALL"],allready:["EXIT","","","CALL"],
+  nat:["EXIT","▲","▼",""],waitack:["CANCEL","","","EXIT"],sent:["","","","EXIT"]
+};
+function lcd(){
+  const L=$("lcd");
+  $("pad").classList.toggle("dim",!(radio.on&&radio.menu==="indmmsi"));
+  L.classList.toggle("off",!radio.on);
+  $("distress").disabled=!(radio.on&&radio.cover);
+  $("dbox").classList.toggle("open",radio.cover);
+  const soft=(radio.on?(radio.menu==="off"&&radio.page===1?SOFT.off2:SOFT[radio.menu]):null)||["","","",""];
+  ["sk1","sk2","sk3","sk4"].forEach((id,i)=>{$(id).textContent=soft[i]||"";$(id).disabled=!soft[i];$(id).setAttribute("aria-label",soft[i]?"Soft key "+(i+1)+": "+soft[i]:"Soft key "+(i+1)+" (not used here)");});
+  if(!radio.on){L.innerHTML='<span class="tx">TX</span><div style="opacity:.55;padding-top:52px;text-align:center">push the VOL/SQL/PWR knob to switch on</div>';$("status").textContent="Set is off.";return;}
+  const ico=(t,on)=>`<span class="ico ${on?"on":""}">${t}</span>`;
+  let s=ico(radio.hi?"25W":"1W",true)+ico("INT",true)+ico("DW",radio.dw)+ico("★",true)+ico("✉",!!radio.alarm||!!radio.rxIndividual)+ico("GPS",true)+'<span class="ico on">'+(radio.adj==="sql"?"SQL "+radio.sql:"VOL "+radio.vol)+'</span>'+"\n";
+  const cursorList=(key)=>{const m=MENUS[key];return '<span class="mtitle">'+m.title+'</span>\n'+m.items.map((it,i)=>(i===radio.cur?"▶ ":"  ")+it).join("\n")+"\n";};
+  if(radio.menu==="off"){
+    const d=new Date();const date=["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"][d.getUTCMonth()]+String(d.getUTCDate()).padStart(2,"0");
+    s+='<div class="scr"><div class="l">\n50°24.8000N\n003°04.4000W\n'+date+' '+utc().replace(" UTC","").replace(/(\d\d)(\d\d)/,"$1:$2")+'\nMMSI '+CARD.mmsi+'</div><div class="r"><span class="big">'+String(radio.ch).padStart(2,"0")+'</span><span class="chname">'+(CHLABEL[radio.ch]||"")+'</span></div></div>';
+    if(radio.alarm) s+='<span class="alarm">RECEIVED DISTRESS\n '+radio.alarm.mmsi+" "+radio.alarm.nature.toUpperCase()+"\n "+radio.alarm.pos+"  POB "+radio.alarm.persons+'</span>\n';
+    if(radio.rxIndividual) s+="RX INDIVIDUAL "+radio.rxIndividual+"\n";
+    if(radio.distressSent) s+='<span class="alarm">DISTRESS SENT  WAITING FOR ACK\nCH16  '+(radio.nature==="undesignated"?"UNDESIGNATED":radio.nature.toUpperCase())+'</span>\n';
+  }
+  else if(["menu","dsccalls","indaddr","allcat"].includes(radio.menu)) s+=cursorList(radio.menu);
+  else if(radio.menu==="indmmsi"){const e=radio.mmsiEntry.padEnd(9,"_");s+='<span class="mtitle">MANUAL INPUT</span>\nMMSI: '+e.split("").join(" ")+"\n\ndigits: keypad, or ◄ ► and ENT\n";}
+  else if(radio.menu==="indch"){s+='<span class="mtitle">INTERSHIP CH</span>\n'+INTERSHIP.map(c=>(c===radio.propose?"▶ CH ":"  CH ")+c).join("\n")+"\n";}
+  else if(radio.menu==="indready"){s+='<span class="mtitle">INDIVIDUAL CALL</span>\nTO: '+radio.mmsiEntry+"\nCATEGORY: ROUTINE\nINTERSHIP CH "+radio.propose+"\n\npush CALL to transmit\n";}
+  else if(radio.menu==="allready"){s+='<span class="mtitle">ALL SHIPS CALL</span>\nCATEGORY: '+radio.allShips.toUpperCase()+"\nCH16\n\npush CALL to transmit\n";}
+  else if(radio.menu==="nat"){s+='<span class="mtitle">NATURE OF DISTRESS</span>\n'+NATURES.map(n=>(n===radio.nature?"▶ ":"  ")+n.toUpperCase()).join("\n").replace(/\n(?=.*\n.*\n)/,"\n")+"\n";}
+  else if(radio.menu==="waitack"){s+='<span class="mtitle">INDIVIDUAL CALL</span>\nTO: '+(T.dscInd?T.dscInd.mmsi:"")+"\n\nWAITING FOR ACK\n";}
+  else if(radio.menu==="sent"){s+='<span class="mtitle">'+(radio.sentMsg||"CALL SENT")+'</span>\nCH16\n';}
+  s+='<div class="softlbl">'+soft.map(x=>'<span>'+(x||"")+'</span>').join("")+'</div>';
+  L.innerHTML='<span class="tx">TX</span>'+s;
+  L.classList.toggle("live",pttLive);
+  $("status").textContent="On · ch "+radio.ch+" · "+(radio.hi?"25 W":"1 W")+" · squelch "+radio.sql+" · vol "+radio.vol;
+  $("knobMode").textContent=radio.adj.toUpperCase();if(typeof knobDraw==="function")knobDraw();hiss();$("adjBtn").textContent=radio.adj==="vol"?"→SQL":"→VOL";
+}
+function utc(){const d=new Date();return String(d.getUTCHours()).padStart(2,"0")+String(d.getUTCMinutes()).padStart(2,"0")+" UTC";}
+
+/* ---------- keys ---------- */
+function openMenu(m){radio.menu=m;radio.cur=0;log("screen: "+(MENUS[m]?MENUS[m].title:m.toUpperCase()));}
+function enter(){
+  const m=radio.menu;const it=MENUS[m]?MENUS[m].items[radio.cur]:null;
+  if(m==="menu"){if(it==="DSC CALLS")openMenu("dsccalls");else if(it==="EXIT")radio.menu="off";else log(it+": not simulated");}
+  else if(m==="dsccalls"){if(it==="INDIVIDUAL CALL")openMenu("indaddr");else if(it==="ALL SHIPS CALL")openMenu("allcat");else if(it==="EXIT")radio.menu="off";else if(it==="TEST CALL")log("TEST CALL: a DSC test call to a coast station MMSI (not simulated)");else log(it+": not simulated");}
+  else if(m==="indaddr"){if(it==="MANUAL INPUT"){radio.mmsiEntry="";radio.menu="indmmsi";log("MANUAL INPUT: enter 9-digit MMSI");}else if(it==="ADDRESS BOOK")log("ADDRESS BOOK: empty (not simulated)");else radio.menu="off";}
+  else if(m==="indmmsi"){if(radio.mmsiEntry.length===9){radio.menu="indch";log("INTERSHIP CH: select channel");}else{log("MMSI incomplete: "+radio.mmsiEntry.length+" of 9 digits");tone(300,.2,.2,"square");}}
+  else if(m==="indch"){radio.menu="indready";log("individual call ready, ch "+radio.propose);}
+  else if(m==="indready"){sendIndividual();}
+  else if(m==="allcat"){if(it==="URGENCY"||it==="SAFETY"){radio.allShips=it.toLowerCase();radio.menu="allready";log("ALL SHIPS "+it+" ready");}else radio.menu="off";}
+  else if(m==="allready"){sendAllShips();}
+}
+function cursor(d){
+  const m=radio.menu;
+  if(MENUS[m]){const n=MENUS[m].items.length;radio.cur=(radio.cur+d+n)%n;}
+  else if(m==="indch"){const i=INTERSHIP.indexOf(radio.propose);radio.propose=INTERSHIP[(i+d+INTERSHIP.length)%INTERSHIP.length];log("intership channel "+radio.propose);}
+  else if(m==="nat"){const i=NATURES.indexOf(radio.nature);radio.nature=NATURES[(i+d+NATURES.length)%NATURES.length];log("nature: "+radio.nature);}
+  else if(m==="indmmsi"){radio.dialDigit=((radio.dialDigit||0)+d+10)%10;log("dial digit "+radio.dialDigit+" (push ENT to accept)");}
+  else if(m==="off"){radio.ch=Math.max(1,Math.min(88,radio.ch+d));log("channel "+radio.ch);if(radio.ch===72)noteListen();}
+}
+function soft(n){
+  const m=radio.menu;const lab=(m==="off"&&radio.page===1?SOFT.off2:SOFT[m]||[])[n-1];
+  if(!lab)return;
+  if(m==="off"){const l=(radio.page===1?SOFT.off2:SOFT.off)[n-1];if(l==="DSC")openMenu("dsccalls");else if(l==="DW"){radio.dw=!radio.dw;log("dual watch "+(radio.dw?"on (16 + ch "+radio.ch+")":"off"));}else if(l==="HI/LO"){radio.hi=!radio.hi;log(radio.hi?"power HIGH 25 W":"power LOW 1 W");}else if(l==="CHAN")log("CHAN: channel entry with the dial (use CH ▲▼)");else if(l==="LOG")openMenu("dsccalls");else log(l+": not simulated");return;}
+  if(lab==="EXIT"){radio.menu="off";radio.mmsiEntry="";log("exit to channel display");return;}
+  if(lab==="▲")cursor(-1);else if(lab==="▼")cursor(1);
+  else if(lab==="◄")cursor(-1);else if(lab==="►")cursor(1);
+  else if(lab==="ENT"){if(m==="indmmsi"&&radio.mmsiEntry.length<9&&radio.dialDigit!=null){addDigit(String(radio.dialDigit));return;}enter();}
+  else if(lab==="CALL")enter();
+  else if(lab==="CANCEL"){log("CANCEL softkey: a DSC distress cancel would be sent. Standard procedure: switch off to stop the repeats, then cancel by voice on 16.");}
+}
+function sendIndividual(){
+  if(radio.mmsiEntry.length!==9){log("MMSI incomplete");return;}
+  if(radio.mmsiEntry===CASUALTY.mmsi&&radio.alarm){T.dscAckAttempt=true;}
+  T.dscInd={mmsi:radio.mmsiEntry,prop:radio.propose};
+  radio.menu="waitack";dscSent();
+  log("individual DSC sent to "+T.dscInd.mmsi+", intership ch "+T.dscInd.prop+" — WAITING FOR ACK");
+  const prop=T.dscInd.prop;
+  if(T.dscInd.mmsi===OTHER.mmsi){setTimeout(()=>{ringtone();radio.ch=+prop;radio.menu="off";log("INDIVIDUAL ACK received from "+OTHER.name+"; both sets on ch "+prop);say("Acknowledgement received. Channel "+prop.split("").join(" ")+".",300);lcd();},2500);}
+  else{setTimeout(()=>{if(radio.menu==="waitack")radio.menu="off";log("no DSC acknowledgement");assessor("No acknowledgement. Check the MMSI you entered, or fall back to a short voice call on 16.",true);lcd();},4000);}
+}
+function sendAllShips(){
+  if(radio.allShips==="urgency"){T.dscUrg=true;radio.sentMsg="URGENCY CALL SENT";say("Urgency call sent. Speak on channel one six.",600);}
+  else{T.dscSafety=true;radio.sentMsg="SAFETY CALL SENT";}
+  radio.menu="sent";radio.ch=16;dscSent();log("DSC all-ships "+radio.allShips.toUpperCase()+" sent, set on CH16");
+  setTimeout(()=>{if(radio.menu==="sent"){radio.menu="off";lcd();}},3000);
+}
+function addDigit(d){
+  if(!radio.on||radio.menu!=="indmmsi")return;
+  if(radio.mmsiEntry.length<9){radio.mmsiEntry+=d;click();log("MMSI "+radio.mmsiEntry);}
+  lcd();
+}
+function key(k){
+  ctx();
+  if(k==="pwr"){radio.on=!radio.on;click();if(!radio.on){T.wasOff=true;radio.distressSent=false;radio.menu="off";stopAlarm();log("set switched OFF");if(T.distressSent||task===8)log("automatic retransmission stopped");}else{if(T.wasOff)T.powerCycled=true;log("set switched ON on channel "+radio.ch);}lcd();return;}
+  if(!radio.on){log("set is off");return;}
+  click();
+  if(k==="16"){radio.ch=16;radio.menu="off";log("channel 16");}
+  else if(k==="up"){cursor(-1);}
+  else if(k==="dn"){cursor(1);}
+  else if(k==="enter"){if(radio.menu==="off")log("ENT: nothing to enter");else if(radio.menu==="nat")log("nature selected: hold DISTRESS to send");else enter();}
+  else if(k==="menu"){if(radio.menu==="off")openMenu("menu");else{radio.menu="off";log("menu closed");}}
+  else if(k==="clr"){if(radio.alarm){stopAlarm();log("alarm silenced; alert details remain on screen");}if(radio.menu==="indmmsi"&&radio.mmsiEntry){radio.mmsiEntry=radio.mmsiEntry.slice(0,-1);log("MMSI "+radio.mmsiEntry);}else{radio.menu="off";radio.mmsiEntry="";}}
+  else if(k==="adj"){radio.adj=radio.adj==="vol"?"sql":"vol";log("knob now adjusts "+radio.adj.toUpperCase());}
+  else if(k==="kup"||k==="kdn"){key(radio.adj==="vol"?(k==="kup"?"vol":"voldn"):(k==="kup"?"sql":"sqldn"));return;}
+  else if(k==="left"||k==="right"){if(radio.menu==="off"){radio.page=radio.page?0:1;log("softkey page "+(radio.page+1));}else if(radio.menu==="indmmsi"){cursor(k==="right"?1:-1);}else if(k==="left"){key("clr");return;}else{enter();}}
+  else if(k==="sql"||k==="sqldn"){radio.sql=Math.max(0,Math.min(SQL_MAX,radio.sql+(k==="sql"?1:-1)));log("squelch "+radio.sql+(radio.sql<SQL_HISS?" (open: hiss)":radio.sql>=SQL_DEAF?" (too high: weak stations lost)":""));hiss();}
+  else if(k==="vol"||k==="voldn"){radio.vol=Math.max(0,Math.min(VOL_MAX,radio.vol+(k==="vol"?1:-1)));log("volume "+radio.vol);hiss();}
+  else if(k==="hi"){radio.hi=!radio.hi;log(radio.hi?"power HIGH 25 W":"power LOW 1 W");}
+  else if(k==="dw"){radio.dw=!radio.dw;log("dual watch "+(radio.dw?"on":"off"));}
+  else if(k==="dsc"){openMenu("dsccalls");}
+  else if(k==="bs"){if(radio.menu==="indmmsi"){radio.mmsiEntry=radio.mmsiEntry.slice(0,-1);log("MMSI "+radio.mmsiEntry);}}
+  else if(k==="sk1")soft(1);else if(k==="sk2")soft(2);else if(k==="sk3")soft(3);else if(k==="sk4")soft(4);
+  lcd();liveCheck();
+}
+let listenTimer=null;
+function noteListen(){clearTimeout(listenTimer);listenTimer=setTimeout(()=>{if(radio.ch===72&&!pttLive){T.listenedOnProposed=true;log("listened on 72: channel is clear");}},4000);}
+
+/* ---------- distress key: short push = nature screen, hold 3 s (4 short beeps, 1 long) = send ---------- */
+const HOLD_MS=3000;
+let holdBeeps=0;
+function startHold(){
+  if(!radio.on){log("set is off");return;}
+  if(!radio.cover){log("cover is shut: lift it first");return;}
+  if(holdTimer)return;
+  ctx();
+  T.coverOpenBeforeHold=true;
+  holdStart=Date.now();holdDone=false;holdBeeps=0;
+  holdTimer=setInterval(()=>{
+    const el=Date.now()-holdStart;
+    const p=Math.min(1,el/HOLD_MS);
+    $("hold").style.width=(p*100)+"%";
+    const n=Math.floor(el/600);
+    if(n>holdBeeps&&n<=4){holdBeeps=n;holdBeep(n);vibrate(15);}
+    if(p>=1){clearInterval(holdTimer);holdTimer=null;sendDistress();}
+  },50);
+}
+function releaseHold(){
+  if(!holdTimer)return;
+  const el=Date.now()-holdStart;
+  clearInterval(holdTimer);holdTimer=null;
+  $("hold").style.width="0%";
+  if(holdDone)return;
+  if(el<600){radio.menu="nat";log("short push: NATURE OF DISTRESS screen (select with the dial, then hold DISTRESS to send)");}
+  else{T.early++;log("released after "+(el/1000).toFixed(1)+" s: alert NOT sent");say("Not sent. Hold until the long beep.");}
+  lcd();liveCheck();
+}
+function sendDistress(){
+  holdDone=true;
+  radio.distressSent=true;radio.ch=16;radio.hi=true;radio.menu="off";
+  T.distressSent={nature:radio.nature};T.ownDistress=true;
+  log("DSC DISTRESS SENT, nature "+radio.nature.toUpperCase()+" — set on 16, high power, waiting for ACK");
+  tone(1800,.7,.25,"square",0);
+  for(let i=0;i<3;i++){tone(2200,.15,.25,"square",.9+i*.3);tone(1300,.15,.25,"square",1.05+i*.3);}
+  vibrate(200);
+  say("Distress alert sent. Channel one six. Speak now.",1800);
+  lcd();liveCheck();
+}
+
+/* ---------- microphone: recognition + level meter ---------- */
+let analyser=null,micStream=null;
+async function setupMeter(){
+  if(analyser||NSR)return;
+  try{micStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true,channelCount:1}});const c=ctx();const src=c.createMediaStreamSource(micStream);analyser=c.createAnalyser();analyser.fftSize=512;src.connect(analyser);const buf=new Uint8Array(analyser.fftSize);meterTimer=setInterval(()=>{if(!pttLive){$("meter").style.width="0%";return;}analyser.getByteTimeDomainData(buf);let s=0;for(let i=0;i<buf.length;i++){const v=(buf[i]-128)/128;s+=v*v;}const rms=Math.sqrt(s/buf.length);$("meter").style.width=Math.min(100,rms*400)+"%";},60);}catch(e){$("micState").textContent="Microphone permission refused or unavailable: "+e.message+". Use the typed line.";}
+}
+/* ---------- Android app: the phone's own speech recogniser (@capacitor-community/speech-recognition) ----------
+   The app's web view has no browser speech recognition, so in the Android app PTT starts the phone's recogniser
+   and stops it on release; what it heard is logged as one transmission. */
+const NSR=(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform()&&Capacitor.Plugins&&Capacitor.Plugins.SpeechRecognition)||null;
+const nat={ready:false,wanted:false,busy:false,buf:[],last:null,t:null};
+async function nativeSetup(){
+  if(nat.ready)return true;
+  try{
+    let p=await NSR.checkPermissions();
+    if(p.speechRecognition!=="granted")p=await NSR.requestPermissions();
+    if(p.speechRecognition!=="granted"){$("micState").textContent="Microphone not allowed. To allow it: phone Settings > Apps > Boat & Berth > Permissions > Microphone > Allow. Or use \"Type instead\" under the radio.";return false;}
+    const a=await NSR.available();
+    if(!a.available){$("micState").textContent="This phone has no speech recogniser. Install or update the Google app (it provides speech recognition).";return false;}
+    nat.ready=true;return true;
+  }catch(e){$("micState").textContent="Speech recognition did not start: "+(e&&e.message||e)+". Use \"Type instead\" under the radio.";return false;}
+}
+function natBest(m){return bestAlternative(m.map(t=>({transcript:t})));}
+/* v0.35: final results (not the running partial guesses), each segment restarted while PTT is held (the phone stops
+   listening at a pause), and 0.6 s of tail after release so the last word is not cut off. */
+async function nativeListen(){
+  if(!nat.wanted)return;nat.busy=true;
+  try{const r=await NSR.start({language:"en-GB",maxResults:5,partialResults:false,popup:false});if(r&&r.matches&&r.matches.length)nat.buf.push(natBest(r.matches));}
+  catch(e){/* no match or busy: nothing heard in this segment */}
+  nat.busy=false;
+  if(nat.wanted)setTimeout(nativeListen,60);else nativeEmit();
+}
+async function nativeStart(){if(!(await nativeSetup()))return;nat.buf=[];nat.last=null;nat.wanted=true;$("heard").textContent="Listening...";if(!nat.busy)nativeListen();}
+async function nativeStop(){clearTimeout(nat.t);setTimeout(async()=>{nat.wanted=false;try{await NSR.stop();}catch(e){}nat.t=setTimeout(nativeEmit,2500);},600);}
+function nativeEmit(){clearTimeout(nat.t);if(nat.last){nat.buf.push(natBest(nat.last));nat.last=null;}const t=nat.buf.join(" ").trim();nat.buf=[];if(t)addTx(t);else if(!pttLive)$("heard").textContent="Nothing recognised. Hold PTT, wait for the click, speak clearly, then let go.";}
+/* Recognition runs continuously once enabled, so the browser asks for the microphone once per page load
+   (file:// pages cannot remember the permission; every rec.start() would prompt again). PTT gates what counts. */
+let recWanted=false,recRunning=false,recRestart=null;
+function setupMic(){
+  if(rec)return true;
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){$("micState").textContent="Speech recognition is not available in this browser. The level meter still works; type what you said.";return false;}
+  rec=new SR();
+  rec.continuous=true;rec.interimResults=true;rec.lang="en-GB";rec.maxAlternatives=5;
+  rec.onstart=()=>{recRunning=true;};
+  rec.onresult=ev=>{let interim="";for(let i=ev.resultIndex;i<ev.results.length;i++){const r=ev.results[i];if(r.isFinal){if(pttLive||pendingTx)addTx(bestAlternative(r));}else if(pttLive){interim+=r[0].transcript;}}$("heard").textContent=interim?"Hearing: "+interim:"";};
+  rec.onerror=e=>{if(e.error==="no-speech"||e.error==="aborted")return;$("heard").textContent="Mic: "+e.error+(e.error==="not-allowed"?" — allow microphone access in the browser bar, then press Enable microphone again.":". Use the typed line.");if(e.error==="not-allowed")recWanted=false;};
+  rec.onend=()=>{recRunning=false;if(recWanted&&pttLive){clearTimeout(recRestart);recRestart=setTimeout(()=>{try{rec.start();}catch(e){}},250);}};
+  return true;
+}
+function startRec(){if(NSR){nativeStart();return;}if(!setupMic())return;recWanted=true;if(!recRunning){try{rec.start();}catch(e){}}}
+if(location.protocol==="file:"){document.addEventListener("DOMContentLoaded",()=>{$("micState").insertAdjacentHTML("afterend",'<p class="small" style="color:#a33b32">Opened as a local file: the browser cannot remember the microphone permission and will keep asking. Open the trainer from the app again and allow the microphone when asked.</p>');});}
+function stopRec(){if(NSR)nativeStop();/* browser: keep the recogniser running between transmissions; results are ignored while PTT is up */}
+function micOff(){recWanted=false;clearTimeout(recRestart);if(rec){try{rec.stop();}catch(e){}}}
+let pendingTx=null;
+function addTx(s){const v=(s||"").trim();if(!v)return;const p=pendingTx||{ch:radio.ch,power:radio.hi?25:1};const entry={text:v,ch:p.ch,power:p.power};T.tx.push(entry);log("TX ch"+p.ch+" "+p.power+"W: "+v);$("heard").textContent="Heard: "+v;liveCheck();const t=TASKS[task];if(t&&t.onTx&&!drillMode)t.onTx(v,p);}
+/* ---------- offline recogniser (Vosk, WebAssembly) restricted to the radio vocabulary ---------- */
+const GRAMMAR=["securite", "niner", "mayday", "pan pan", "security", "relay", "this is", "lira", "mira", "m m s i", "over", "out", "received", "position", "my", "is", "degrees", "north", "south", "east", "west", "decimal", "miles", "bearing", "from", "fire", "sinking", "flooding", "aground", "adrift", "collision", "man overboard", "on board", "assistance", "immediate", "require", "persons", "person", "all stations", "coastguard", "hellenic", "piraeus", "channel", "radio check", "cancel", "distress", "alert", "urgency", "safety", "utc", "silence", "finney", "prudence", "i say again", "stand by", "say again", "alpha", "bravo", "charlie", "delta", "echo", "foxtrot", "golf", "hotel", "india", "juliet", "kilo", "lima", "mike", "november", "oscar", "papa", "quebec", "romeo", "sierra", "tango", "uniform", "victor", "whiskey", "x ray", "yankee", "zulu", "zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "sixteen", "seventy", "eighty", "knots", "e t a", "eta", "minutes", "tow", "rudder", "lost", "engine", "failure", "injured", "none", "medical", "advice", "flare", "red", "sighted", "life raft", "abandoning", "alimos", "marina", "loud and clear", "north buoy", "rally", "at", "the", "of", "and", "a", "in", "to", "we", "are", "have", "i", "am", "you", "your", "it", "call sign", "nature", "log", "drifting", "unlit", "warning", "navigational", "listen", "on", "for", "light", "zourva", "hundred", "thousand", "self test", "category", "hydrostatic", "manual", "dots", "arcs", "circles", "radar", "x band", "high", "liferaft", "canopy", "ofcom", "beacon", "registry", "megahertz", "homing", "strobe", "stood down", "false", "confirm", "please", "thank you", "speed", "south west", "south east", "north west", "north east", "about", "go ahead", "correction", "wait", "float", "free", "hydrostatic release", "lyra", "lear", "leila", "laura", "myra", "mirror", "meera", "security", "coast guard", "olympia radio", "port authority", "radio", "check", "weather", "sierra whiskey four three two one", "two three seven zero zero one four five seven", "this is sailing yacht lira", "sailing yacht", "yacht", "over and out", "low power", "working channel", "switching to", "nine", "zero nine", "seven two", "mayday mayday mayday", "pan pan pan pan pan pan", "securite securite securite", "security security security", "mayday relay mayday relay mayday relay", "this is lira lira lira", "lira lira lira", "mira mira mira", "this is lira", "all stations all stations all stations", "hellenic coastguard hellenic coastguard hellenic coastguard", "hellenic coastguard this is lira", "alimos marina this is lira", "two alpha bravo charlie nine", "m m s i two three two zero zero one four five seven", "mayday lira", "received mayday", "i require immediate assistance", "require immediate assistance", "persons on board", "person on board", "my position is", "three seven degrees five zero decimal two north", "zero two three degrees three six decimal four east", "cancel my distress alert", "radio check over", "channel seven two", "channel one six", "listen on channel seven two", "navigational warning", "red flare sighted", "bearing one two zero degrees from start point light", "five miles", "rudder lost", "i require a tow", "none injured", "speed six knots", "e t a three zero minutes", "four zero six megahertz", "one two one decimal five", "category one", "category two", "twelve dots", "x band radar", "as high as possible", "hellenic coast guard", "ship radio licence", "[unk]"];
+let vosk={model:null,rec:null,node:null,src:null,loading:false,ready:false,failed:null,buf:[],flushing:false,timer:null,tail:false};
+function engine(){return vosk.ready?"vosk":"browser";}
+try{const e=localStorage.getItem("srcEngine");if(e)$("engine").value=e;}catch(e){}
+$("engine").onchange=()=>{try{localStorage.setItem("srcEngine",engine());}catch(e){}$("micState").textContent="Recogniser changed. Press Enable microphone.";};
+function loadScript(src){return new Promise((res,rej)=>{if(window.Vosk)return res();const sc=document.createElement("script");sc.src=src;sc.onload=res;sc.onerror=()=>rej(new Error("could not load "+src));document.head.appendChild(sc);});}
+/* The built-in recogniser (Vosk, runs on the phone, no internet). It listens only for radio words (GRAMMAR), which is
+   what makes it reliable here. v0.79: its voice model (about 40 MB) is no longer inside the app: it is downloaded from
+   the website only when the user asks for it (the button under "Enable microphone"), kept in the phone's cache
+   ("bb-vosk"), and can be removed again. Until then the phone's own recogniser is used. An app that still has the
+   model inside it (older builds) uses that copy. */
+const VOSK_SITE="https://boatandberth.com/vosk/model2.tgz";
+/* v0.89: the recogniser itself fetches the model from its fixed address and keeps the unpacked copy in the phone's
+   storage (IndexedDB "/vosk"), so it is fetched once and then works offline. Before, the app downloaded the file itself
+   and handed over a temporary address: the recogniser saw a "new" model at every start, unpacked 40 MB again each time
+   and on phones never finished ("Preparing the voice recogniser..." stayed). "bb.vosk.ok" marks a finished install. */
+const VOSK_FLAG="bb.vosk.ok";
+function voskFlag(){try{return localStorage.getItem(VOSK_FLAG)==="1";}catch(e){return false;}}
+function voskWipe(){return new Promise(res=>{try{caches.delete("bb-vosk");}catch(e){}try{const r=indexedDB.deleteDatabase("/vosk");r.onsuccess=r.onerror=r.onblocked=()=>res();setTimeout(res,3000);}catch(e){res();}});}
+async function voskBundled(){for(const f of []){try{const h=await fetch(f,{method:"HEAD"});if(h.ok)return new URL(f,location.href).href;}catch(e){}}return null;}
+async function voskCached(){return voskFlag();}
+async function voskHave(){return !!(await voskBundled()||voskFlag());}
+const VOSK_URLKEY="bb.vosk.url3",VOSK_FILE="vosk-model2.tgz";
+async function voskModelUrl(){const b=await voskBundled();if(b)return b;let u=null;try{u=localStorage.getItem(VOSK_URLKEY);}catch(e){}return u||VOSK_SITE;}
+function voskCreate(url){return new Promise((res,rej)=>{let m;try{m=new Vosk.Model(url,0);}catch(e){rej(e);return;}m.on("load",e=>{if(e&&e.result)res(m);else rej(new Error("the recogniser could not read its files"));});m.on("error",e=>rej(new Error((e&&e.error)||"the recogniser could not be prepared on this phone")));});}
+function withTimeout(p,ms,msg){return Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej(new Error(msg)),ms))]);}
+function voskBar(pct){const b=$("voskBar"),f=$("voskFill");if(!b||!f)return;if(pct==null){b.hidden=true;return;}b.hidden=false;const v=Math.max(0,Math.min(100,pct));f.style.width=v+"%";b.setAttribute("aria-valuenow",String(Math.round(v)));}
+/* v0.91: step 1, the file is downloaded with its megabytes counted (the bar fills to 70%). In the app it is saved in
+   the app's own folder by the phone itself and the recogniser reads that local copy; in a browser the recogniser
+   reads the website copy again from the browser's cache. Step 2, unpacking (the bar creeps from 70% to the end). */
+async function voskFetch(onp){
+  /* v0.103: one way on every device. The page downloads the file itself (the browser undoes the web server's own
+     compression; the phone's file downloader, used before, probably did not, which would leave a file the recogniser
+     cannot open), counts the megabytes for the bar, checks that it really is the archive, and hands the recogniser
+     that copy from memory. The recogniser keeps the unpacked model under this address, so the address is remembered
+     and later starts need no download. */
+  const f=await fetch(VOSK_SITE,{cache:"no-store"});if(!f.ok)throw new Error(f.status===404?"the file is not on the website yet":"the download did not start (code "+f.status+")");
+  const total=41.7e6;let got=0;const parts=[];
+  if(f.body&&f.body.getReader){const rd=f.body.getReader();for(;;){const x=await rd.read();if(x.done)break;parts.push(x.value);got+=x.value.length;onp(Math.min(got,total),total);}}
+  else{const ab=new Uint8Array(await f.arrayBuffer());parts.push(ab);got=ab.length;}
+  const head=parts.length?parts[0]:new Uint8Array(0);
+  if(got<30e6)throw new Error("the file arrived incomplete ("+(got/1048576).toFixed(1)+" MB)");
+  if(!(head[0]===0x1f&&head[1]===0x8b))throw new Error("the file is not the voice model");
+  return URL.createObjectURL(new Blob(parts,{type:"application/gzip"}));
+}
+async function voskDownload(){
+  const say=t=>{$("voskNote").textContent=t;};
+  $("voskBtn").disabled=true;let tick=null;
+  try{
+    if(!navigator.onLine)throw new Error("no internet connection");
+    await voskWipe();vosk.failed=null;vosk.loading=false;vosk.model=null;
+    say("Step 1 of 2: downloading the voice recogniser…");voskBar(1);
+    let url=VOSK_SITE;
+    try{url=await voskFetch((got,total)=>{voskBar(1+69*Math.min(1,got/total));say("Step 1 of 2: downloading the voice recogniser, "+(got/1048576).toFixed(0)+" of "+(total/1048576).toFixed(0)+" MB");});}
+    catch(e){throw e;}   /* v0.94: no second try by the recogniser itself: it would wait on a missing file */
+    try{localStorage.setItem(VOSK_URLKEY,url);}catch(e){}
+    const t0=Date.now();voskBar(70);
+    tick=setInterval(()=>{const sec=(Date.now()-t0)/1000;voskBar(70+28*(1-Math.exp(-sec/60)));say("Step 2 of 2: unpacking on this phone, "+Math.round(sec)+" s. Keep this screen open.");},1000);
+    vosk.install=true;const ok=await setupVosk();clearInterval(tick);vosk.install=false;
+    if(ok){voskBar(100);try{localStorage.setItem(VOSK_FLAG,"1");}catch(e){}try{if(/^blob:/.test(url))URL.revokeObjectURL(url);}catch(e){}setTimeout(()=>{voskBar(null);voskPanel();},700);}
+    else{voskBar(null);say("It could not start on this phone"+(vosk.failed?" ("+vosk.failed+")":"")+". The phone's own recogniser is used. You can try again.");$("voskBtn").disabled=false;$("micState").textContent="";}
+  }catch(e){clearInterval(tick);vosk.install=false;voskBar(null);say("Could not download ("+(e&&e.message||e)+"). Check the connection and try again.");$("voskBtn").disabled=false;}
+}
+async function voskRemove(){try{localStorage.removeItem(VOSK_FLAG);localStorage.removeItem(VOSK_URLKEY);}catch(e){}try{const FS=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.Filesystem;if(FS)await FS.deleteFile({path:VOSK_FILE,directory:"DATA"});}catch(e){}await voskWipe();location.reload();}
+/* The line under the microphone button: offer the download, or say it is installed (with Remove when it was downloaded). */
+async function voskPanel(){
+  const bundled=await voskBundled(),cached=!bundled&&voskFlag(),box=$("voskBox");if(!box)return;
+  if(bundled){box.hidden=true;return;}
+  box.hidden=false;
+  if(cached){box.hidden=true;const vi=$("voskInfo");if(vi){vi.innerHTML="Built-in voice recogniser installed (works offline). <a href=\"#\" id=\"voskRm\">Remove it (40 MB)</a>";const a=$("voskRm");if(a)a.onclick=ev=>{ev.preventDefault();voskRemove();};}}
+  else{const vi=$("voskInfo");if(vi)vi.textContent="";$("voskBtn").hidden=false;$("voskBtn").disabled=false;$("voskNote").textContent="Optional. Works without internet and is better at radio words than the phone's own recogniser. About 40 MB, downloaded once: use Wi-Fi.";}
+}
+async function setupVosk(){
+  if(vosk.ready)return true;if(vosk.loading)return false;vosk.loading=true;
+  try{
+    if(location.protocol==="file:")throw new Error("not in a local file");
+    if(!window.Vosk)await loadScript("vosk/vosk.js");
+    if(!(await voskBundled())&&!voskFlag()&&!vosk.install)throw new Error("not downloaded");
+    if(!vosk.model){$("micState").textContent="Preparing the voice recogniser…";vosk.model=await withTimeout(voskCreate(await voskModelUrl()),vosk.install?300000:60000,"it took too long");}
+    const c=ctx();
+    if(!micStream){try{micStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true,channelCount:1}});}catch(e){throw new Error(/NotAllowed|denied/i.test((e&&e.name||"")+" "+(e&&e.message||""))?"the microphone is not allowed for this app; allow it in the phone's settings":"the microphone could not be opened ("+(e&&e.message||e)+")");}}
+    vosk.rec=new vosk.model.KaldiRecognizer(c.sampleRate,JSON.stringify(GRAMMAR));
+    vosk.rec.on("result",m=>{const t=(m.result&&m.result.text||"").replace(/\[unk\]/g,"").replace(/\s+/g," ").trim();if(t)vosk.buf.push(t);if(vosk.flushing)voskEmit();});
+    vosk.rec.on("partialresult",m=>{if(pttLive){const t=(m.result&&m.result.partial||"").replace(/\[unk\]/g,"").trim();$("heard").textContent=t?"Hearing: "+t:"Listening...";}});
+    vosk.src=c.createMediaStreamSource(micStream);
+    vosk.node=c.createScriptProcessor(4096,1,1);
+    vosk.node.onaudioprocess=ev=>{if(pttLive||vosk.tail){try{vosk.rec.acceptWaveform(ev.inputBuffer);}catch(e){}}};
+    vosk.src.connect(vosk.node);const mute=c.createGain();mute.gain.value=0;vosk.node.connect(mute);mute.connect(c.destination);
+    vosk.ready=true;vosk.loading=false;$("micState").textContent="";
+    return true;
+  }catch(e){vosk.failed=e.message;vosk.loading=false;if(NSR||e.message==="not downloaded")$("micState").textContent="";else $("micState").textContent="Voice recogniser not available: "+e.message+".";return false;}
+}
+function voskFlush(){if(!vosk.ready)return;vosk.tail=true;setTimeout(()=>{vosk.tail=false;vosk.flushing=true;try{vosk.rec.retrieveFinalResult();}catch(e){}clearTimeout(vosk.timer);vosk.timer=setTimeout(voskEmit,2000);},500);}
+function voskEmit(){clearTimeout(vosk.timer);vosk.flushing=false;const t=vosk.buf.join(" ").trim();vosk.buf=[];$("heard").textContent="";if(t)addTx(t);else if(!pttLive)$("heard").textContent="Nothing recognised. Hold PTT, pause a beat, then speak.";}
+function ptt(down){
+  const btn=$("ptt");
+  if(down){
+    if(pttLive)return;
+    if(!radio.on){log("PTT but set is off");tone(300,.2,.2,"square");return;}
+    if(radio.ch===70){log("PTT on channel 70: DSC only, voice is interference");}
+    ctx();ttsStop();
+    pttLive=true;pendingTx={ch:radio.ch,power:radio.hi?25:1};
+    btn.classList.add("live");btn.textContent="TRANSMITTING — ch "+radio.ch;
+    if(T.firstPttDelay===null)T.firstPttDelay=Date.now()-T.start;
+    T.pttLog.push(pendingTx);
+    log("PTT down on ch "+radio.ch+(radio.hi?" 25 W":" 1 W"));
+    click();vibrate();
+    if(engine()==="vosk"&&vosk.ready){vosk.buf=[];vosk.flushing=false;clearTimeout(vosk.timer);try{const c=ctx();if(c&&c.state!=="running")c.resume();}catch(e){}$("heard").textContent="Listening...";}else startRec();lcd();hiss();
+  }else{
+    if(!pttLive)return;
+    pttLive=false;
+    btn.classList.remove("live");btn.textContent="PTT — hold to talk";
+    if(engine()==="vosk"&&vosk.ready)voskFlush();else stopRec();squelchTail();setTimeout(hiss,150);
+    log("PTT released");
+    setTimeout(()=>{pendingTx=null;},engine()==="vosk"?3500:(NSR?4500:1500));
+    lcd();
+  }
+}
+
+/* ---------- live checklist ---------- */
+const DRILLS={
+  mayday:[["Mayday ×3",()=>countWord(txt(),"mayday")>=3],["this is + name ×3",()=>has(txt(),"this is")&&countLira(txt())>=3],["call sign in phonetics",()=>hasCallsign(txt())],["MMSI",()=>hasMMSI(txt())],["Mayday + identity again (message)",()=>countWord(txt(),"mayday")>=4&&countLira(txt())>=4],["Position",()=>hasPos(txt())],["Nature of distress",()=>hasWord(txt(),/fire|flood|sink|collision|aground|capsiz|overboard|man overboard|medical/)],["Assistance",()=>hasWord(txt(),/assistance|require|help/)],["Persons on board",()=>hasWord(txt(),/person|people|on board|pob/)],["Over (last word)",()=>endsWith(lastTx(),"over")]],
+  panpan:[["Pan Pan ×3",()=>countPhrase(txt(),"pan pan")>=3],["All stations ×3 (or the Coastguard ×3)",()=>countPhrase(txt(),"all stations")>=3||isCG(txt())],["this is + name ×3",()=>has(txt(),"this is")&&countLira(txt())>=3],["Call sign",()=>hasCallsign(txt())],["MMSI",()=>hasMMSI(txt())],["Position",()=>hasPos(txt())],["What is wrong",()=>hasWord(txt(),/rudder|steering|engine|propulsion|adrift|injur|tow/)],["What you need",()=>hasWord(txt(),/require|request|tow|advice|assistance/)],["Persons",()=>hasWord(txt(),/person|people|on board/)],["No Mayday",()=>countWord(txt(),"mayday")===0],["Over",()=>endsWith(lastTx(),"over")]],
+  securite:[["Sécurité ×3",()=>countWord(txt(),"securite")>=3],["All stations ×3",()=>countPhrase(txt(),"all stations")>=3],["this is + name ×3",()=>has(txt(),"this is")&&countLira(txt())>=3],["Call sign or MMSI",()=>hasCallsign(txt())||hasMMSI(txt())],["Warning type named",()=>hasWord(txt(),/navigational|weather|gale|warning/)],["Working channel named",()=>hasWord(txt(),/channel/)&&/\d\d/.test(compact(txt()))],["Out (last word)",()=>endsWith(lastTx(),"out")]],
+  relay:[["Mayday Relay ×3",()=>countPhrase(txt(),"mayday relay")>=3],["Addressed to the Coastguard ×3 (all stations if no reply)",()=>isCG(txt())||has(txt(),"all stations")],["this is + name ×3",()=>has(txt(),"this is")&&countLira(txt())>=3],["Call sign and MMSI",()=>hasCallsign(txt())&&hasMMSI(txt())],["Mayday + casualty identity or sighting",()=>countWord(txt(),"mayday")>=4&&hasWord(txt(),/flare|yacht|vessel|boat/)],["Position",()=>hasPos(txt())],["Over",()=>endsWith(lastTx(),"over")]],
+  cancel:[["All stations ×3",()=>countPhrase(txt(),"all stations")>=3],["this is + name ×3",()=>has(txt(),"this is")&&countLira(txt())>=3],["Call sign",()=>hasCallsign(txt())],["MMSI",()=>hasMMSI(txt())],["Time of the alert (UTC)",()=>hasWord(txt(),/utc/)],["cancel my distress alert",()=>hasWord(txt(),/cancel/)&&hasWord(txt(),/distress alert/)],["Out (last word)",()=>endsWith(lastTx(),"out")],["No Mayday at the start",()=>idx(txt(),/(^| )mayday(?= |$)/)>idx(txt(),/all stations/)]],
+  ack:[["Mayday first",()=>idx(txt(),/(^| )mayday(?= |$)/)<=1],["Casualty name ×3",()=>countMira(txt())>=3],["this is + own name ×3",()=>has(txt(),"this is")&&countLira(txt())>=3],["Received Mayday",()=>has(txt(),"received mayday")],["Position, speed, ETA follow",()=>hasWord(txt(),/knots/)&&hasWord(txt(),/eta|minutes/)],["Over",()=>endsWith(lastTx(),"over")]]
+};
+function liveCheck(){
+  const items=drillMode?DRILLS[drillMode]:(TASKS[task]&&TASKS[task].items)||[];
+  $("livebox").innerHTML=items.map(([l,fn])=>{let ok=false;try{ok=!!fn();}catch(e){}return `<span class="${ok?"ok":"amber"}">${ok?"✓":"·"}</span><span>${l}</span>`;}).join("");
+}
+
+/* ---------- task flow ---------- */
+// The task as a short list: one sentence per bullet. The first task also explains the one-knob radio.
+/* v0.206 (Christos, 30 Nov: shorter, clearer cards): situation, goal, tags, a few numbered steps, the words to say on demand. */
+function showBrief(t){const el=$("taskBrief");el.textContent="";if(typeof t==="string"){const p=document.createElement("p");p.textContent=t;el.appendChild(p);return;}
+  const h=[];
+  if(t.sit)h.push('<p class="sit">'+t.sit+'</p>');
+  if(t.goal)h.push('<p class="goal"><b>Goal:</b> '+t.goal+'</p>');
+  if(t.tags&&t.tags.length)h.push('<div class="ttags">'+t.tags.map(x=>'<span class="ttag '+(x[1]||"")+'">'+x[0]+'</span>').join("")+'</div>');
+  if(t.steps)h.push('<ol class="steps">'+t.steps.map(x=>'<li>'+x+'</li>').join("")+'</ol>');
+  if(t.dont)h.push('<p class="dont">✕ '+t.dont+'</p>');
+  if(t.say)h.push('<details class="say"><summary>What to say</summary><div>'+t.say+'</div></details>');
+  el.innerHTML=h.join("");}
+function incoming(){
+  if(!radio.on){assessor("The set is off. A distress alert cannot be received. Switch on first.",true);return;}
+  radio.alarm={...CASUALTY};radio.ch=16;
+  startAlarm();vibrate(300);
+  log("RX DSC DISTRESS from "+CASUALTY.mmsi+" ("+CASUALTY.name+") "+CASUALTY.nature+" "+CASUALTY.pos+" POB "+CASUALTY.persons);
+  assessor("A DSC distress alarm is sounding. Silence it with CLEAR, read the screen, write it down, listen on 16.",false);
+  lcd();liveCheck();
+}
+function renderResults(){
+  const html=finished.map((f,i)=>
+    `<p><b>${i+1}. ${f.title}</b> — ${f.skipped?"skipped":f.score+" / "+f.of} ${f.pass?'<span class="ok">Pass</span>':'<span class="bad">Not yet</span>'}</p>`+
+    (f.rows.length?"<ul>"+f.rows.map(r=>`<li class="${r.ok?"ok":"bad"}">${r.ok?"Pass":"Miss"} — ${r.label}</li>`).join("")+"</ul>":"")
+  ).join("");
+  $("result").innerHTML=html||"";$("result").style.display=html?"":"none";
+}
+function renderTask(){
+  const t=TASKS[task];
+  if(!t)return;
+  $("taskNo").textContent=window.VHF_SAMPLE?"2 scenarios here · the other 10 free in the app":"Task "+(task+1)+" of "+TASKS.length;
+  $("taskTitle").textContent=t.title;
+  showBrief(t);
+  $("assessor").classList.add("hide");
+  $("incoming").innerHTML=t.bulletin?'<p><button id="wxann" class="sec">Assessor: play Olympia Radio\'s announcement on 16</button></p>':t.incoming?'<p><button id="alarm" class="sec">Assessor: sound the incoming DSC distress</button></p>':(t.oral?'<p><button id="askq" class="sec">Assessor: read the next question</button></p>':"");
+  const b=$("alarm");if(b)b.onclick=incoming;
+  const w=$("wxann");if(w)w.onclick=()=>{ctx();if(!radio.on){assessor("The set is off. Switch on and listen on 16.",true);return;}if(radio.ch!==16){assessor("You are not on 16: you would miss the announcement.",true);return;}T.announced=true;log("RX ch16: Olympia Radio, weather bulletin on working channels");say("All ships, all ships, all ships. This is Olympia Radio, Olympia Radio, Olympia Radio. Weather bulletin for Greek seas follows on channel two two for Parnitha, and on the other working channels. Out.",200);};
+  const q=$("askq");if(q){let n=0;const Q=["What frequency does your EPIRB alert on, and what else does it transmit for units on scene?","What is the difference between a Category 1 and a Category 2 EPIRB, and how do you test one?","What does a radar SART show on a searching radar, and where do you put it?","With whom do you register the EPIRB, and who issues your Ship Radio Licence?","Spell your call sign, please."];q.onclick=()=>{assessor(Q[n%Q.length],true);n++;};}
+  if(task===4){assessor("Five minutes have passed. The Coast Guard has not answered MIRA. You are three miles south-west of her and can help.",true);}
+  if(task===8){radio.distressSent=true;radio.ch=16;log("a distress alert was sent by mistake at 0912 UTC; the set is repeating it");}
+  $("jump").value=task;
+  renderResults();liveCheck();
+}
+function complete(){
+  $("taskNo").textContent="Paper complete";
+  $("taskTitle").textContent="Result";
+  const ok=finished.every(f=>f.pass);
+  $("taskBrief").textContent=ok?"Every check passed in every task.":"Not passed. Strict rule: every check in every task must pass, and skipped tasks count as failed. Use the Task menu to retry one.";
+  $("incoming").innerHTML="";$("assessor").classList.add("hide");
+  renderResults();
+}
+function sampleEnd(){   /* v0.213: the free sample is task 1; then the way to the full trainer */
+  $("taskNo").textContent="Free sample";
+  $("taskTitle").textContent="That was both website scenarios";
+  $("taskBrief").innerHTML='<p>The other '+(TASKS.length-2)+' scenarios are free in the Boat &amp; Berth app, in the waters of the country you choose: answering and relaying a Mayday, Pan-Pan, Sécurité, flares, cancelling a false alert, weather and arriving in port. It works offline, with its own voice recogniser.</p><p><a class="btnlink" href="/app/">Get the app</a> <a class="btnlink" href="/tools/vhf-questions.html">Take the 20-question test</a></p>';
+  $("done").disabled=true;$("skip").disabled=true;
+  $("incoming").innerHTML="";$("assessor").classList.add("hide");
+  renderResults();
+}
+function resetForTask(){
+  radio=Object.assign(resetRadio(),{on:radio.on,vol:radio.vol,sql:radio.sql});
+  T=newT();stopAlarm();
+  $("cover").checked=false;$("note").value="";$("heard").textContent="";$("log").textContent="No transmission yet.";
+  lcd();
+}
+function advance(){
+  task++;
+  if(window.VHF_SAMPLE){if(task===1)task=2;else if(task>2){sampleEnd();return;}}
+  if(task>=TASKS.length){complete();return;}
+  resetForTask();renderTask();
+}
+function mark(){
+  if(task>=TASKS.length)return;
+  const t=TASKS[task];
+  const rows=t.items.map(([label,fn])=>{let ok=false;try{ok=!!fn();}catch(e){}return{label,ok};});
+  const score=rows.filter(r=>r.ok).length;
+  finished=finished.filter(f=>f.idx!==task);
+  finished.push({idx:task,title:t.title,score,of:rows.length,pass:score===rows.length,rows});
+  finished.sort((a,b)=>a.idx-b.idx);
+  const pass=score===rows.length;
+  say(pass?"Task complete. All items passed.":"Task marked. "+(rows.length-score)+" item"+(rows.length-score>1?"s":"")+" missed. See the list.",200);
+  advance();
+}
+function skip(){
+  if(task>=TASKS.length)return;
+  finished=finished.filter(f=>f.idx!==task);
+  finished.push({idx:task,title:TASKS[task].title,score:0,of:TASKS[task].items.length,pass:false,rows:[],skipped:true});
+  finished.sort((a,b)=>a.idx-b.idx);
+  advance();
+}
+
+/* ---------- wiring ---------- */
+$("card").innerHTML="<span class=\"boatline\"><b>LIRA</b><span>· SW4321 · MMSI 237001457 · 37° 50.2' N 023° 36.4' E</span><button type=\"button\" id=\"boatI\" aria-label=\"More about your boat\" aria-expanded=\"false\">i</button></span><span class=\"boatmore\" id=\"boatMore\" hidden>Call sign: <b>Sierra Whiskey Four Three Two One</b><br>Channels: 16 distress and calling · 12 port authority · 09 Alimos Marina · 22 Olympia Radio weather (06, 10, 16, 22 UTC). Hellenic Coast Guard: 16 or DSC, phone 108 or 112.<br><span id=\"voskInfo\"></span></span>";
+$("boatI").onclick=()=>{const m=$("boatMore"),o=m.hidden;m.hidden=!o;$("boatI").textContent=o?"×":"i";$("boatI").setAttribute("aria-expanded",String(o));};
+$("hear").onclick=()=>{ctx();say($("taskBrief").textContent);};
+$("done").onclick=mark;
+$("skip").onclick=skip;
+$("micOn").onclick=async()=>{ctx();
+  if(NSR){if(await nativeSetup())$("micState").textContent="Microphone on. Hold PTT, pause a beat, speak, then let go: what was heard shows under the radio.";return;}
+  await setupMeter();if(engine()==="vosk"){micOff();const ok=await setupVosk();if(ok)return;}const ok=setupMic();if(ok)startRec();
+  $("micState").textContent=ok?"Microphone on. Hold PTT, pause a beat, speak, then let go: what was heard shows under the radio.":"Speech recognition is not available here: use \"Type instead\" under the radio.";};
+$("muteBtn").onclick=()=>{voiceOn=!voiceOn;$("muteBtn").textContent="Assessor voice: "+(voiceOn?"on":"off");if(!voiceOn)try{speechSynthesis.cancel();}catch(e){}};
+$("addTyped").onclick=()=>{if(!radio.on){log("typed line ignored: set is off");return;}if(T.firstPttDelay===null)T.firstPttDelay=Date.now()-T.start;const p={ch:radio.ch,power:radio.hi?25:1};T.pttLog.push(p);pendingTx=p;addTx($("typed").value);pendingTx=null;$("typed").value="";};
+$("typed").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();$("addTyped").click();}});
+let fixing=false;
+$("fixLast").onclick=()=>{if(!T.tx.length){log("nothing to fix yet");return;}$("typed").value=T.tx[T.tx.length-1].text;fixing=true;$("typed").focus();$("addTyped").textContent="Replace";};
+const _add=$("addTyped").onclick;
+$("addTyped").onclick=()=>{if(fixing){const v=$("typed").value.trim();if(v&&T.tx.length){T.tx[T.tx.length-1].text=v;log("corrected: "+v);liveCheck();}fixing=false;$("addTyped").textContent="Add";$("typed").value="";return;}_add();};
+$("cover").onchange=()=>{radio.cover=$("cover").checked;log(radio.cover?"distress cover lifted":"distress cover closed");lcd();};
+$("flap").onclick=()=>{$("cover").checked=!$("cover").checked;$("cover").onchange();};
+/* VOL/SQL/PWR knob: a position knob. The pointer shows the current VOL (0-20) or SQL (0-10) value over a 270° sweep.
+   Drag round it (or scroll) to turn; click the centre to switch VOL/SQL; hold the centre for power. */
+const kEl=$("knobVol"),kCap=kEl.querySelector(".cap");let kHeld=null,kLong=false,kDrag=null;
+function knobVal(){return radio.adj==="vol"?radio.vol:radio.sql;}
+function knobMax(){return radio.adj==="vol"?VOL_MAX:SQL_MAX;}
+function knobDraw(){kCap.style.transform="rotate("+(-135+270*knobVal()/knobMax())+"deg)";}
+function knobStep(up){key(up?"kup":"kdn");knobDraw();}
+function knobAngle(e){const r=kCap.getBoundingClientRect();return Math.atan2(e.clientY-(r.top+r.height/2),e.clientX-(r.left+r.width/2))*180/Math.PI;}
+kCap.addEventListener("pointerdown",e=>{e.preventDefault();try{kCap.setPointerCapture(e.pointerId);}catch(err){}kLong=false;kDrag={a:knobAngle(e),acc:0,moved:false,x:e.clientX,y:e.clientY};kHeld=setTimeout(()=>{if(kDrag&&!kDrag.moved){kLong=true;key("pwr");}},700);});
+kCap.addEventListener("pointermove",e=>{if(!kDrag)return;if(Math.hypot(e.clientX-kDrag.x,e.clientY-kDrag.y)>6)kDrag.moved=true;if(!kDrag.moved)return;let a=knobAngle(e),d=a-kDrag.a;if(d>180)d-=360;if(d<-180)d+=360;kDrag.a=a;kDrag.acc+=d;const step=270/knobMax();while(kDrag.acc>=step){kDrag.acc-=step;knobStep(true);}while(kDrag.acc<=-step){kDrag.acc+=step;knobStep(false);}});
+function knobUp(e){clearTimeout(kHeld);if(!kDrag)return;const d=kDrag;kDrag=null;if(kLong||d.moved)return;const r=kCap.getBoundingClientRect();const cx=e.clientX-r.left-r.width/2,cy=e.clientY-r.top-r.height/2;if(Math.hypot(cx,cy)<r.width*.22)key(radio.on?"adj":"pwr");else knobStep(cx>0);knobDraw();}
+kCap.addEventListener("pointerup",knobUp);kCap.addEventListener("pointercancel",()=>{clearTimeout(kHeld);kDrag=null;});
+kEl.addEventListener("wheel",e=>{e.preventDefault();knobStep(e.deltaY<0);},{passive:false});
+kEl.addEventListener("contextmenu",e=>e.preventDefault());
+document.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>key(b.dataset.k));
+document.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>addDigit(b.dataset.d));
+document.addEventListener("keydown",ev=>{
+  const tag=ev.target&&ev.target.tagName;
+  if(tag==="INPUT"||tag==="TEXTAREA"||tag==="SELECT")return;
+  if(/^[0-9]$/.test(ev.key))addDigit(ev.key);
+  if(ev.key==="Backspace")key("bs");
+  if(ev.key==="Enter")key("enter");
+  if(ev.key==="ArrowUp"){ev.preventDefault();key("up");}
+  if(ev.key==="ArrowLeft"){ev.preventDefault();key("left");}
+  if(ev.key==="ArrowRight"){ev.preventDefault();key("right");}
+  if(ev.key==="ArrowDown"){ev.preventDefault();key("dn");}
+  if(ev.key==="Escape")key("clr");
+  if(ev.code==="Space"&&!ev.repeat){ev.preventDefault();ptt(true);}
+});
+document.addEventListener("keyup",ev=>{if(ev.code==="Space")ptt(false);});
+const dBtn=$("distress");
+dBtn.addEventListener("pointerdown",e=>{e.preventDefault();try{dBtn.setPointerCapture(e.pointerId);}catch(err){}startHold();});
+dBtn.addEventListener("pointerup",releaseHold);
+dBtn.addEventListener("pointercancel",releaseHold);
+dBtn.addEventListener("contextmenu",e=>e.preventDefault());
+const pBtn=$("ptt");
+pBtn.addEventListener("pointerdown",e=>{e.preventDefault();try{pBtn.setPointerCapture(e.pointerId);}catch(err){}ptt(true);});
+pBtn.addEventListener("pointerup",()=>ptt(false));
+pBtn.addEventListener("pointercancel",()=>ptt(false));
+pBtn.addEventListener("contextmenu",e=>e.preventDefault());
+$("jump").innerHTML=TASKS.map((t,i)=>`<option value="${i}">Task ${i+1}: ${t.title}</option>`).join("");
+$("jump").onchange=()=>{task=+$("jump").value;$("done").disabled=false;$("skip").disabled=false;resetForTask();renderTask();};
+$("drill").onchange=()=>{drillMode=$("drill").value;T.tx=[];$("log").textContent=drillMode?"Free rehearsal: "+$("drill").selectedOptions[0].textContent:"No transmission yet.";$("live").querySelector(".tag").textContent=drillMode?"Live checklist — free rehearsal":"Live checklist for this task";liveCheck();};
+if(window.VHF_SAMPLE){$("jump").hidden=true;const d=$("drill");if(d&&d.closest(".card"))d.closest(".card").hidden=true;}   // v0.213: the sample is task 1 only
+renderTask();
+lcd();
+$("voskBtn").onclick=voskDownload;
+/* On opening: use the built-in recogniser when its model is already on the phone; never download it unasked. */
+setTimeout(async()=>{if(!voskFlag())await voskWipe();await voskPanel();if(await voskHave())setupVosk();},300);
+</script>
+<script>
+/* Waters (v0.54): the same trainer in Greek, Croatian, Turkish, Cypriot or Maltese waters. The script above is run with the
+   local names swapped in: rescue station, positions, marina, a light for the flare task. LIRA stays a Greek-flagged yacht.
+   The weather and harbour-arrival tasks are Greek only until local procedures are checked. v0.62 (11 Nov 2026): marina radio
+   check for tr/cy/mt and the Valletta VTS arrival call for Malta, where Grok and Gemini agreed (claude/research/country-checks.md). */
+(function () {
+  var W = {
+    gr: { name: "Greek waters", sub: [], drop: [] },
+    hr: { name: "Croatian waters (off Split)", drop: [10, 11], sub: [
+      ["12 port authority · 09 Alimos Marina · 22 Olympia Radio weather (06, 10, 16, 22 UTC). Hellenic Coast Guard: 16 or DSC, phone 108 or 112.", "10 harbour masters (lučke kapetanije) · 17 ACI marinas. MRCC Rijeka: 16 or DSC, phone 195 or 112."],
+      ["Hellenic Coast Guard", "MRCC Rijeka"], ["coast\\s*guard|coastguard|hellenic|piraeus", "coast\\s*guard|coastguard|mrcc|rijeka"], ["coast ?guard|hellenic|piraeus", "coast ?guard|mrcc|rijeka"],
+      ["Greek marinas use 09 (some use 12 or 71) and may not listen on 16.", "ACI marinas use 17 and may not listen on 16."], ["Ch 09", "Ch 17"], ["channel 09, low power", "channel 17, low power"],
+      ["Alimos Marina", "ACI Marina Split"], ["marina channel 09", "marina channel 17"], ["name:\"ACI Marina Split\",ch:9", "name:\"ACI Marina Split\",ch:17"],
+      ["p.ch===9", "p.ch===17"], ["p.ch===9&&", "p.ch===17&&"],
+      ["37 50.2 N 023 36.4 E", "43 28.0 N 016 22.0 E"], ["37 41.5 N 023 26.8 E", "43 22.0 N 016 05.0 E"], ["37° 50.2' N 023° 36.4' E", "43° 28.0' N 016° 22.0' E"],
+      ["37° 44' N 023° 31' E", "43° 27' N 016° 10' E"], ["(37|bearing", "(43|bearing"], ["the Zourva light (Hydra)", "the Host light (Vis)"]
+    ] },
+    tr: { name: "Turkish waters (Gulf of Gökova)", drop: [10, 11], sub: [
+      ["12 port authority · 09 Alimos Marina · 22 Olympia Radio weather (06, 10, 16, 22 UTC). Hellenic Coast Guard: 16 or DSC, phone 108 or 112.", "73 Milta Bodrum Marina. Turkish Coast Guard: 16 or DSC, phone 158 or 112."],
+      ["Greek marinas use 09 (some use 12 or 71) and may not listen on 16.", "Milta Bodrum Marina uses 73 and may not listen on 16."], ["Ch 09", "Ch 73"], ["channel 09, low power", "channel 73, low power"],
+      ["Alimos Marina", "Milta Bodrum Marina"],
+      ["marina channel 09", "marina channel 73"],
+      ["name:\"Milta Bodrum Marina\",ch:9", "name:\"Milta Bodrum Marina\",ch:73"],
+      ["p.ch===9", "p.ch===73"],
+      ["72:\"INTERSHIP\",", "72:\"INTERSHIP\",73:\"MARINA\","],
+      ["Hellenic Coast Guard", "Turkish Coast Guard"], ["coast\\s*guard|coastguard|hellenic|piraeus", "coast\\s*guard|coastguard|turkish|sahil"], ["coast ?guard|hellenic|piraeus", "coast ?guard|turkish|sahil"],
+      ["37 50.2 N 023 36.4 E", "36 58.0 N 027 45.0 E"], ["37 41.5 N 023 26.8 E", "36 55.0 N 027 55.0 E"], ["37° 50.2' N 023° 36.4' E", "36° 58.0' N 027° 45.0' E"],
+      ["37° 44' N 023° 31' E", "36° 57' N 027° 40' E"], ["(37|bearing", "(36|bearing"], ["the Zourva light (Hydra)", "the Deveboynu light (Knidos)"]
+    ] },
+    cy: { name: "Cypriot waters (off Limassol)", drop: [10, 11], sub: [
+      ["12 port authority · 09 Alimos Marina · 22 Olympia Radio weather (06, 10, 16, 22 UTC). Hellenic Coast Guard: 16 or DSC, phone 108 or 112.", "12 Limassol Marina. JRCC Larnaca: 16 or DSC, phone +357 24 643 005 or 112."],
+      ["Greek marinas use 09 (some use 12 or 71) and may not listen on 16.", "Limassol Marina uses 12 and may not listen on 16."], ["Ch 09", "Ch 12"], ["channel 09, low power", "channel 12, low power"],
+      ["Alimos Marina", "Limassol Marina"],
+      ["marina channel 09", "marina channel 12"],
+      ["name:\"Limassol Marina\",ch:9", "name:\"Limassol Marina\",ch:12"],
+      ["p.ch===9", "p.ch===12"],
+      ["12:\"PORT OPS\"", "12:\"MARINA\""],
+      ["Hellenic Coast Guard", "JRCC Larnaca"], ["coast\\s*guard|coastguard|hellenic|piraeus", "coast\\s*guard|coastguard|larnaca|rescue|jrcc"], ["coast ?guard|hellenic|piraeus", "coast ?guard|larnaca|rescue|jrcc"],
+      ["37 50.2 N 023 36.4 E", "34 36.0 N 033 05.0 E"], ["37 41.5 N 023 26.8 E", "34 31.0 N 032 58.0 E"], ["37° 50.2' N 023° 36.4' E", "34° 36.0' N 033° 05.0' E"],
+      ["37° 44' N 023° 31' E", "34° 33' N 033° 10' E"], ["(37|bearing", "(34|bearing"], ["the Zourva light (Hydra)", "the Cape Gata light (Akrotiri)"]
+    ] },
+    mt: { name: "Maltese waters (off Valletta)", drop: [10], sub: [
+      ["12 port authority · 09 Alimos Marina · 22 Olympia Radio weather (06, 10, 16, 22 UTC). Hellenic Coast Guard: 16 or DSC, phone 108 or 112.", "12 Valletta VTS (report before entering) · 13 marinas · 11 weather from Valletta VTS (08:03, 12:03, 18:03, 23:03 local). RCC Malta: 16 or DSC, phone +356 21 257 267 or 112."],
+      ["You reach Aegina town harbour for one night.", "You are approaching Marsamxett Harbour, bound for Msida Marina."],
+      ["Ask the port police for a berth.", "Report to Valletta VTS before entering. Every vessel does, small yachts included."],
+      ["Call Aegina Port Authority: who you are, 11 m yacht.", "Call Valletta VTS: who you are, 11 m yacht."],
+      ["Ask for a berth on the town quay, one night. “Over”.", "Say you are entering Marsamxett Harbour for Msida Marina. “Over”."],
+      ["Aegina Port Authority, this is LIRA, sailing yacht, 11 metres, Greek flag. Arriving, request a berth on the town quay for one night. Over.", "Valletta VTS, this is LIRA, sailing yacht, 11 metres, Greek flag. Entering Marsamxett Harbour for Msida Marina. Over."],
+      ["Arriving at Aegina", "Arriving: report to Valletta VTS"],
+      ["Named Aegina Port Authority, this is LIRA", "Named Valletta VTS, this is LIRA"],
+      ["/aegina|aigina|egina|port authority|port police|limenarcheio/", "/valletta|vts|v t s|traffic/"], ["\"alimos\",", "\"alimos\",\"valletta\",\"traffic\",\"v t s\",\"entering\",\"harbour\",\"msida\","],
+      ["Gave length and asked for a berth", "Gave length and said where you are going"],
+      ["/berth|quay|moor|night/", "/msida|marina|marsamxett|enter|harbou?r/"],
+      ["LIRA, this is Aegina Port Authority. Moor stern to on the north side of the quay, then bring the boat's papers to the office. Over.", "LIRA, this is Valletta VTS. Entry approved. Proceed into Marsamxett Harbour and call Msida Marina on channel 13. Over."],
+      ["Greek marinas use 09 (some use 12 or 71) and may not listen on 16.", "Maltese marinas use 13 and may not listen on 16."], ["Ch 09", "Ch 13"], ["channel 09, low power", "channel 13, low power"],
+      ["Alimos Marina", "Msida Marina"],
+      ["marina channel 09", "marina channel 13"],
+      ["name:\"Msida Marina\",ch:9", "name:\"Msida Marina\",ch:13"],
+      ["p.ch===9", "p.ch===13"],
+      ["13:\"BRIDGE-BRIDGE\"", "13:\"MARINA\""], ["11:\"CORINTH CANAL\"", "11:\"VTS WEATHER\""],
+      ["Hellenic Coast Guard", "RCC Malta"], ["coast\\s*guard|coastguard|hellenic|piraeus", "coast\\s*guard|coastguard|rescue malta|rcc|malta"], ["coast ?guard|hellenic|piraeus", "coast ?guard|rescue malta|rcc|malta"],
+      ["37 50.2 N 023 36.4 E", "35 55.0 N 014 32.0 E"], ["37 41.5 N 023 26.8 E", "35 49.0 N 014 39.0 E"], ["37° 50.2' N 023° 36.4' E", "35° 55.0' N 014° 32.0' E"],
+      ["37° 44' N 023° 31' E", "35° 52' N 014° 36' E"], ["(37|bearing", "(35|bearing"], ["the Zourva light (Hydra)", "the Delimara light (Malta)"]
+    ] }
+  };
+  var cc = "gr"; try { cc = localStorage.getItem("bb.vhf.waters") || ""; } catch (e) { cc = ""; }
+  if (!W[cc]) { try { var K = JSON.parse(localStorage.getItem("bb.keep.v1") || "null"); cc = (K && K.boat && W[K.boat.country]) ? K.boat.country : "gr"; } catch (e) { cc = "gr"; } }
+  var w = W[cc], code = document.getElementById("vhfsrc").textContent;
+  w.sub.forEach(function (p) { code = code.split(p[0]).join(p[1]); });
+  if (w.drop.length) code = code.replace("\n];\n\n/* ---------- logging, display", "\n];\nTASKS = TASKS.filter(function (t, i) { return " + JSON.stringify(w.drop) + ".indexOf(i) < 0; });\n\n/* ---------- logging, display");
+  code = code.replace("const TASKS=[", "let TASKS=[");
+  var sc = document.createElement("script"); sc.textContent = code; document.body.appendChild(sc);
+  // The waters picker, under the title.
+  var hp = document.querySelector("header p");
+  if (hp) {
+    var sel = document.createElement("select"); sel.id = "waters"; sel.setAttribute("aria-label", "Waters");
+    sel.style.cssText = "margin-left:10px;min-height:32px;padding:2px 6px;border-radius:6px";
+    Object.keys(W).forEach(function (k) { var o = document.createElement("option"); o.value = k; o.textContent = W[k].name; if (k === cc) o.selected = true; sel.appendChild(o); });
+    sel.onchange = function () { try { localStorage.setItem("bb.vhf.waters", sel.value); } catch (e) { /* session */ } location.reload(); };
+    hp.appendChild(sel);
+    if (w.drop.indexOf(10) >= 0) { var n = document.createElement("span"); n.textContent = w.drop.indexOf(11) >= 0 ? " Weather and harbour-arrival tasks: Greek waters only for now." : " Weather task: Greek waters only for now."; n.style.cssText = "display:block;margin-top:4px;font-size:12px;color:#c9d6e5"; hp.appendChild(n); }
+  }
+})();
+</script></body></html>

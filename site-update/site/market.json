@@ -1,0 +1,9221 @@
+{
+ "made": "2026-12-13T12:28:22.581Z",
+ "dataDate": "2026-12-13",
+ "trackingSince": "2026-11-12",
+ "rules": {
+  "minMedian": 15,
+  "minShare": 30,
+  "prices": "asking prices incl. VAT: not paid or not stated -> standard rate of the country where the boat lies (Turkey: 20% if not paid, nothing if not stated), as the app; rounded to €1,000"
+ },
+ "snapshot": {
+  "active": 6179,
+  "mono": 5228,
+  "multi": 951,
+  "median": 163000,
+  "medianMono": 134000,
+  "medianMulti": 545000,
+  "new7": 204,
+  "new30": 733,
+  "removed7": 58,
+  "removed30": 375,
+  "cutShare30": 8.1,
+  "cutBoats30": 499,
+  "avgCut": 7.2,
+  "vatPaid": 53.1,
+  "vatNotPaid": 34.2
+ },
+ "countries": [
+  {
+   "code": "fr",
+   "name": "France",
+   "n": 1707,
+   "all": {
+    "n": 1707,
+    "median": 99000,
+    "p25": 55000,
+    "p75": 189000
+   },
+   "mono": {
+    "n": 1581,
+    "median": 90000,
+    "p25": 52000,
+    "p75": 168000
+   },
+   "multi": {
+    "n": 126,
+    "median": 397000,
+    "p25": 223000,
+    "p75": 704000
+   },
+   "new30": 248,
+   "removed30": 124,
+   "cutShare30": 7.3,
+   "medianYear": 2006
+  },
+  {
+   "code": "hr",
+   "name": "Croatia",
+   "n": 1338,
+   "all": {
+    "n": 1338,
+    "median": 231000,
+    "p25": 138000,
+    "p75": 406000
+   },
+   "mono": {
+    "n": 1042,
+    "median": 186000,
+    "p25": 119000,
+    "p75": 288000
+   },
+   "multi": {
+    "n": 296,
+    "median": 535000,
+    "p25": 394000,
+    "p75": 811000
+   },
+   "new30": 102,
+   "removed30": 27,
+   "cutShare30": 11.3,
+   "medianYear": 2018
+  },
+  {
+   "code": "gr",
+   "name": "Greece",
+   "n": 1171,
+   "all": {
+    "n": 1171,
+    "median": 178000,
+    "p25": 90000,
+    "p75": 350000
+   },
+   "mono": {
+    "n": 936,
+    "median": 135000,
+    "p25": 80000,
+    "p75": 236000
+   },
+   "multi": {
+    "n": 235,
+    "median": 558000,
+    "p25": 386000,
+    "p75": 929000
+   },
+   "new30": 177,
+   "removed30": 96,
+   "cutShare30": 8.7,
+   "medianYear": 2010
+  },
+  {
+   "code": "it",
+   "name": "Italy",
+   "n": 992,
+   "all": {
+    "n": 992,
+    "median": 165000,
+    "p25": 83000,
+    "p75": 330000
+   },
+   "mono": {
+    "n": 877,
+    "median": 140000,
+    "p25": 79000,
+    "p75": 264000
+   },
+   "multi": {
+    "n": 115,
+    "median": 451000,
+    "p25": 342000,
+    "p75": 750000
+   },
+   "new30": 85,
+   "removed30": 69,
+   "cutShare30": 6.3,
+   "medianYear": 2007
+  },
+  {
+   "code": "es",
+   "name": "Spain",
+   "n": 743,
+   "all": {
+    "n": 743,
+    "median": 179000,
+    "p25": 88000,
+    "p75": 423000
+   },
+   "mono": {
+    "n": 617,
+    "median": 146000,
+    "p25": 76000,
+    "p75": 295000
+   },
+   "multi": {
+    "n": 126,
+    "median": 647000,
+    "p25": 423000,
+    "p75": 944000
+   },
+   "new30": 72,
+   "removed30": 51,
+   "cutShare30": 5.8,
+   "medianYear": 2007
+  },
+  {
+   "code": "tr",
+   "name": "Turkey",
+   "n": 202,
+   "all": {
+    "n": 202,
+    "median": 240000,
+    "p25": 120000,
+    "p75": 456000
+   },
+   "mono": {
+    "n": 153,
+    "median": 179000,
+    "p25": 99000,
+    "p75": 295000
+   },
+   "multi": {
+    "n": 49,
+    "median": 612000,
+    "p25": 450000,
+    "p75": 876000
+   },
+   "new30": 22,
+   "removed30": 7,
+   "cutShare30": 7.4,
+   "medianYear": 2012
+  },
+  {
+   "code": "mt",
+   "name": "Malta",
+   "n": 18,
+   "all": {
+    "n": 18,
+    "median": 163000,
+    "p25": 90000,
+    "p75": 274000
+   },
+   "mono": {
+    "n": 16,
+    "median": 130000,
+    "p25": 68000,
+    "p75": 240000
+   },
+   "multi": {
+    "n": 2,
+    "median": null
+   },
+   "new30": 9,
+   "removed30": 0,
+   "cutShare30": null,
+   "medianYear": 2012
+  },
+  {
+   "code": "cy",
+   "name": "Cyprus",
+   "n": 8,
+   "all": {
+    "n": 8,
+    "median": null
+   },
+   "mono": {
+    "n": 6,
+    "median": null
+   },
+   "multi": {
+    "n": 2,
+    "median": null
+   },
+   "new30": 3,
+   "removed30": 1,
+   "cutShare30": null,
+   "medianYear": null
+  }
+ ],
+ "lengths": [
+  {
+   "band": "under 30 ft",
+   "all": {
+    "n": 273,
+    "median": 26000,
+    "p25": 15000,
+    "p75": 44000
+   },
+   "byCountry": {
+    "it": {
+     "n": 30,
+     "median": 27000,
+     "p25": 14000,
+     "p75": 53000
+    },
+    "es": {
+     "n": 42,
+     "median": 22000,
+     "p25": 14000,
+     "p75": 30000
+    },
+    "fr": {
+     "n": 187,
+     "median": 26000,
+     "p25": 15000,
+     "p75": 44000
+    }
+   }
+  },
+  {
+   "band": "30–35 ft",
+   "all": {
+    "n": 920,
+    "median": 63000,
+    "p25": 40000,
+    "p75": 97000
+   },
+   "byCountry": {
+    "gr": {
+     "n": 100,
+     "median": 47000,
+     "p25": 35000,
+     "p75": 65000
+    },
+    "hr": {
+     "n": 138,
+     "median": 89000,
+     "p25": 74000,
+     "p75": 113000
+    },
+    "tr": {
+     "n": 15,
+     "median": 60000,
+     "p25": 48000,
+     "p75": 119000
+    },
+    "it": {
+     "n": 134,
+     "median": 59000,
+     "p25": 43000,
+     "p75": 96000
+    },
+    "es": {
+     "n": 77,
+     "median": 50000,
+     "p25": 30000,
+     "p75": 74000
+    },
+    "fr": {
+     "n": 454,
+     "median": 59000,
+     "p25": 38000,
+     "p75": 100000
+    }
+   }
+  },
+  {
+   "band": "36–40 ft",
+   "all": {
+    "n": 1187,
+    "median": 100000,
+    "p25": 69000,
+    "p75": 155000
+   },
+   "byCountry": {
+    "gr": {
+     "n": 240,
+     "median": 87000,
+     "p25": 67000,
+     "p75": 126000
+    },
+    "hr": {
+     "n": 223,
+     "median": 134000,
+     "p25": 99000,
+     "p75": 194000
+    },
+    "tr": {
+     "n": 32,
+     "median": 83000,
+     "p25": 61000,
+     "p75": 120000
+    },
+    "it": {
+     "n": 169,
+     "median": 85000,
+     "p25": 70000,
+     "p75": 149000
+    },
+    "es": {
+     "n": 141,
+     "median": 104000,
+     "p25": 72000,
+     "p75": 160000
+    },
+    "fr": {
+     "n": 378,
+     "median": 91000,
+     "p25": 65000,
+     "p75": 135000
+    }
+   }
+  },
+  {
+   "band": "41–45 ft",
+   "all": {
+    "n": 1098,
+    "median": 143000,
+    "p25": 98000,
+    "p75": 226000
+   },
+   "byCountry": {
+    "gr": {
+     "n": 230,
+     "median": 134000,
+     "p25": 95000,
+     "p75": 210000
+    },
+    "hr": {
+     "n": 241,
+     "median": 188000,
+     "p25": 139000,
+     "p75": 275000
+    },
+    "tr": {
+     "n": 39,
+     "median": 174000,
+     "p25": 123000,
+     "p75": 255000
+    },
+    "it": {
+     "n": 202,
+     "median": 128000,
+     "p25": 87000,
+     "p75": 223000
+    },
+    "es": {
+     "n": 109,
+     "median": 145000,
+     "p25": 100000,
+     "p75": 241000
+    },
+    "fr": {
+     "n": 275,
+     "median": 119000,
+     "p25": 83000,
+     "p75": 175000
+    }
+   }
+  },
+  {
+   "band": "46–50 ft",
+   "all": {
+    "n": 934,
+    "median": 210000,
+    "p25": 145000,
+    "p75": 299000
+   },
+   "byCountry": {
+    "gr": {
+     "n": 198,
+     "median": 190000,
+     "p25": 136000,
+     "p75": 260000
+    },
+    "hr": {
+     "n": 269,
+     "median": 225000,
+     "p25": 169000,
+     "p75": 353000
+    },
+    "tr": {
+     "n": 36,
+     "median": 218000,
+     "p25": 174000,
+     "p75": 351000
+    },
+    "it": {
+     "n": 159,
+     "median": 210000,
+     "p25": 124000,
+     "p75": 280000
+    },
+    "es": {
+     "n": 110,
+     "median": 186000,
+     "p25": 141000,
+     "p75": 320000
+    },
+    "fr": {
+     "n": 157,
+     "median": 189000,
+     "p25": 135000,
+     "p75": 290000
+    }
+   }
+  },
+  {
+   "band": "51 ft and over",
+   "all": {
+    "n": 799,
+    "median": 384000,
+    "p25": 240000,
+    "p75": 603000
+   },
+   "byCountry": {
+    "gr": {
+     "n": 153,
+     "median": 350000,
+     "p25": 229000,
+     "p75": 477000
+    },
+    "hr": {
+     "n": 165,
+     "median": 349000,
+     "p25": 225000,
+     "p75": 544000
+    },
+    "tr": {
+     "n": 31,
+     "median": 300000,
+     "p25": 208000,
+     "p75": 540000
+    },
+    "it": {
+     "n": 183,
+     "median": 425000,
+     "p25": 253000,
+     "p75": 716000
+    },
+    "es": {
+     "n": 137,
+     "median": 425000,
+     "p25": 285000,
+     "p75": 790000
+    },
+    "fr": {
+     "n": 128,
+     "median": 423000,
+     "p25": 240000,
+     "p75": 660000
+    }
+   }
+  }
+ ],
+ "decades": [
+  {
+   "decade": "before 1980",
+   "mono": {
+    "n": 236,
+    "median": 40000,
+    "p25": 23000,
+    "p75": 84000
+   },
+   "multi": {
+    "n": 3,
+    "median": null
+   }
+  },
+  {
+   "decade": "1980s",
+   "mono": {
+    "n": 468,
+    "median": 50000,
+    "p25": 30000,
+    "p75": 88000
+   },
+   "multi": {
+    "n": 8,
+    "median": null
+   }
+  },
+  {
+   "decade": "1990s",
+   "mono": {
+    "n": 562,
+    "median": 75000,
+    "p25": 51000,
+    "p75": 119000
+   },
+   "multi": {
+    "n": 19,
+    "median": 135000,
+    "p25": 108000,
+    "p75": 175000
+   }
+  },
+  {
+   "decade": "2000s",
+   "mono": {
+    "n": 1524,
+    "median": 100000,
+    "p25": 70000,
+    "p75": 150000
+   },
+   "multi": {
+    "n": 74,
+    "median": 251000,
+    "p25": 198000,
+    "p75": 399000
+   }
+  },
+  {
+   "decade": "2010s",
+   "mono": {
+    "n": 1548,
+    "median": 177000,
+    "p25": 123000,
+    "p75": 248000
+   },
+   "multi": {
+    "n": 372,
+    "median": 434000,
+    "p25": 313000,
+    "p75": 689000
+   }
+  },
+  {
+   "decade": "2020s",
+   "mono": {
+    "n": 865,
+    "median": 299000,
+    "p25": 219000,
+    "p75": 431000
+   },
+   "multi": {
+    "n": 465,
+    "median": 710000,
+    "p25": 525000,
+    "p75": 968000
+   }
+  }
+ ],
+ "weeks": [
+  {
+   "week": "2026-11-19",
+   "active": 6033,
+   "medianMono": 131000,
+   "new": 239,
+   "removed": 97,
+   "cuts": 129,
+   "provisional": false
+  },
+  {
+   "week": "2026-11-26",
+   "active": 5959,
+   "medianMono": 135000,
+   "new": 203,
+   "removed": 145,
+   "cuts": 109,
+   "provisional": false
+  },
+  {
+   "week": "2026-12-03",
+   "active": 6062,
+   "medianMono": 135000,
+   "new": 285,
+   "removed": 127,
+   "cuts": 168,
+   "provisional": true
+  },
+  {
+   "week": "2026-12-10",
+   "active": 6137,
+   "medianMono": 135000,
+   "new": 184,
+   "removed": 58,
+   "cuts": 137,
+   "provisional": true
+  }
+ ],
+ "models": [
+  {
+   "slug": "bavaria-cruiser-46",
+   "mk": "bavaria|46 cruiser",
+   "make": "Bavaria",
+   "model": "Cruiser 46",
+   "name": "Bavaria Cruiser 46",
+   "multi": false,
+   "n": 94,
+   "median": 167000,
+   "p25": 130000,
+   "p75": 205000,
+   "yearFrom": 2004,
+   "yearTo": 2024,
+   "len": 47,
+   "byYear": [
+    {
+     "years": "2004–2009",
+     "n": 24,
+     "median": 117000,
+     "p25": 99000,
+     "p75": 124000
+    },
+    {
+     "years": "2014–2016",
+     "n": 25,
+     "median": 179000,
+     "p25": 149000,
+     "p75": 190000
+    },
+    {
+     "years": "2017–2018",
+     "n": 26,
+     "median": 176000,
+     "p25": 154000,
+     "p75": 198000
+    },
+    {
+     "years": "2019–2024",
+     "n": 19,
+     "median": 293000,
+     "p25": 202000,
+     "p75": 335000
+    }
+   ],
+   "countries": [
+    {
+     "code": "hr",
+     "name": "Croatia",
+     "n": 47
+    },
+    {
+     "code": "gr",
+     "name": "Greece",
+     "n": 27
+    },
+    {
+     "code": "it",
+     "name": "Italy",
+     "n": 8
+    },
+    {
+     "code": "tr",
+     "name": "Turkey",
+     "n": 7
+    },
+    {
+     "code": "es",
+     "name": "Spain",
+     "n": 3
+    },
+    {
+     "code": "fr",
+     "name": "France",
+     "n": 2
+    }
+   ],
+   "cutShare": 11.7,
+   "removedSinceStart": 1,
+   "vatPaid": 25.5,
+   "hist": [
+    {
+     "lo": 75000,
+     "hi": 100000,
+     "n": 8
+    },
+    {
+     "lo": 100000,
+     "hi": 125000,
+     "n": 13
+    },
+    {
+     "lo": 125000,
+     "hi": 150000,
+     "n": 14
+    },
+    {
+     "lo": 150000,
+     "hi": 175000,
+     "n": 16
+    },
+    {
+     "lo": 175000,
+     "hi": 200000,
+     "n": 18
+    },
+    {
+     "lo": 200000,
+     "hi": 225000,
+     "n": 11
+    },
+    {
+     "lo": 225000,
+     "hi": 250000,
+     "n": 2
+    },
+    {
+     "lo": 250000,
+     "hi": 275000,
+     "n": 0
+    },
+    {
+     "lo": 275000,
+     "hi": 300000,
+     "n": 4
+    },
+    {
+     "lo": 300000,
+     "hi": 325000,
+     "n": 2
+    },
+    {
+     "lo": 325000,
+     "hi": 350000,
+     "n": 6
+    }
+   ],
+   "perFoot": 3550
+  },
+  {
+   "slug": "lagoon-42",
+   "mk": "lagoon|42",
+   "make": "Lagoon",
+   "model": "42",
+   "name": "Lagoon 42",
+   "multi": true,
+   "n": 91,
+   "median": 464000,
+   "p25": 391000,
+   "p75": 562000,
+   "yearFrom": 2016,
+   "yearTo": 2026,
+   "len": 42,
+   "byYear": [
+    {
+     "years": "2016–2018",
+     "n": 26,
+     "median": 385000,
+     "p25": 351000,
+     "p75": 446000
+    },
+    {
+     "years": "2019–2020",
+     "n": 32,
+     "median": 437000,
+     "p25": 384000,
+     "p75": 469000
+    },
+    {
+     "years": "2021–2026",
+     "n": 33,
+     "median": 594000,
+     "p25": 558000,
+     "p75": 635000
+    }
+   ],
+   "countries": [
+    {
+     "code": "hr",
+     "name": "Croatia",
+     "n": 37
+    },
+    {
+     "code": "gr",
+     "name": "Greece",
+     "n": 24
+    },
+    {
+     "code": "es",
+     "name": "Spain",
+     "n": 9
+    },
+    {
+     "code": "it",
+     "name": "Italy",
+     "n": 9
+    },
+    {
+     "code": "fr",
+     "name": "France",
+     "n": 8
+    },
+    {
+     "code": "tr",
+     "name": "Turkey",
+     "n": 4
+    }
+   ],
+   "cutShare": 11,
+   "removedSinceStart": 6,
+   "vatPaid": 17.6,
+   "hist": [
+    {
+     "lo": 200000,
+     "hi": 300000,
+     "n": 6
+    },
+    {
+     "lo": 300000,
+     "hi": 400000,
+     "n": 19
+    },
+    {
+     "lo": 400000,
+     "hi": 500000,
+     "n": 27
+    },
+    {
+     "lo": 500000,
+     "hi": 600000,
+     "n": 22
+    },
+    {
+     "lo": 600000,
+     "hi": 700000,
+     "n": 10
+    },
+    {
+     "lo": 700000,
+     "hi": 800000,
+     "n": 7
+    }
+   ],
+   "perFoot": 11050
+  },
+  {
+   "slug": "beneteau-oceanis-46-1",
+   "mk": "beneteau|46.1 oceanis",
+   "make": "Beneteau",
+   "model": "Oceanis 46.1",
+   "name": "Beneteau Oceanis 46.1",
+   "multi": false,
+   "n": 61,
+   "median": 341000,
+   "p25": 254000,
+   "p75": 394000,
+   "yearFrom": 2019,
+   "yearTo": 2026,
+   "len": 48,
+   "byYear": [
+    {
+     "years": "2019",
+     "n": 19,
+     "median": 244000,
+     "p25": 218000,
+     "p75": 244000
+    },
+    {
+     "years": "2020–2021",
+     "n": 24,
+     "median": 344000,
+     "p25": 299000,
+     "p75": 370000
+    },
+    {
+     "years": "2022–2026",
+     "n": 18,
+     "median": 396000,
+     "p25": 374000,
+     "p75": 421000
+    }
+   ],
+   "countries": [
+    {
+     "code": "hr",
+     "name": "Croatia",
+     "n": 24
+    },
+    {
+     "code": "gr",
+     "name": "Greece",
+     "n": 13
+    },
+    {
+     "code": "it",
+     "name": "Italy",
+     "n": 12
+    },
+    {
+     "code": "fr",
+     "name": "France",
+     "n": 7
+    },
+    {
+     "code": "es",
+     "name": "Spain",
+     "n": 4
+    },
+    {
+     "code": "tr",
+     "name": "Turkey",
+     "n": 1
+    }
+   ],
+   "cutShare": 11.5,
+   "removedSinceStart": 1,
+   "vatPaid": 21.3,
+   "hist": [
+    {
+     "lo": 200000,
+     "hi": 250000,
+     "n": 15
+    },
+    {
+     "lo": 250000,
+     "hi": 300000,
+     "n": 11
+    },
+    {
+     "lo": 300000,
+     "hi": 350000,
+     "n": 9
+    },
+    {
+     "lo": 350000,
+     "hi": 400000,
+     "n": 14
+    },
+    {
+     "lo": 400000,
+     "hi": 450000,
+     "n": 12
+    }
+   ],
+   "perFoot": 7100
+  },
+  {
+   "slug": "bavaria-37-cruiser",
+   "mk": "bavaria|37 cruiser",
+   "make": "Bavaria",
+   "model": "37 Cruiser",
+   "name": "Bavaria 37 Cruiser",
+   "multi": false,
+   "n": 54,
+   "median": 109000,
+   "p25": 82000,
+   "p75": 149000,
+   "yearFrom": 2002,
+   "yearTo": 2025,
+   "len": 37,
+   "byYear": [
+    {
+     "years": "2002–2014",
+     "n": 22,
+     "median": 80000,
+     "p25": 69000,
+     "p75": 88000
+    },
+    {
+     "years": "2015–2025",
+     "n": 32,
+     "median": 141000,
+     "p25": 111000,
+     "p75": 164000
+    }
+   ],
+   "countries": [
+    {
+     "code": "hr",
+     "name": "Croatia",
+     "n": 28
+    },
+    {
+     "code": "gr",
+     "name": "Greece",
+     "n": 11
+    },
+    {
+     "code": "fr",
+     "name": "France",
+     "n": 10
+    },
+    {
+     "code": "es",
+     "name": "Spain",
+     "n": 4
+    },
+    {
+     "code": "tr",
+     "name": "Turkey",
+     "n": 1
+    }
+   ],
+   "cutShare": 9.3,
+   "removedSinceStart": 3,
+   "vatPaid": 31.5,
+   "hist": [
+    {
+     "lo": 60000,
+     "hi": 80000,
+     "n": 11
+    },
+    {
+     "lo": 80000,
+     "hi": 100000,
+     "n": 13
+    },
+    {
+     "lo": 100000,
+     "hi": 120000,
+     "n": 9
+    },
+    {
+     "lo": 120000,
+     "hi": 140000,
+     "n": 5
+    },
+    {
+     "lo": 140000,
+     "hi": 160000,
+     "n": 7
+    },
+    {
+     "lo": 160000,
+     "hi": 180000,
+     "n": 3
+    },
+    {
+     "lo": 180000,
+     "hi": 200000,
+     "n": 1
+    },
+    {
+     "lo": 200000,
+     "hi": 220000,
+     "n": 5
+    }
+   ],
+   "perFoot": 2950
+  },
+  {
+   "slug": "jeanneau-sun-odyssey-440",
+   "mk": "jeanneau|440 odyssey sun",
+   "make": "Jeanneau",
+   "model": "Sun Odyssey 440",
+   "name": "Jeanneau Sun Odyssey 440",
+   "multi": false,
+   "n": 53,
+   "median": 249000,
+   "p25": 225000,
+   "p75": 298000,
+   "yearFrom": 2018,
+   "yearTo": 2026,
+   "len": 43,
+   "byYear": [
+    {
+     "years": "2018–2019",
+     "n": 18,
+     "median": 224000,
+     "p25": 192000,
+     "p75": 246000
+    },
+    {
+     "years": "2020–2026",
+     "n": 35,
+     "median": 274000,
+     "p25": 244000,
+     "p75": 316000
+    }
+   ],
+   "countries": [
+    {
+     "code": "hr",
+     "name": "Croatia",
+     "n": 28
+    },
+    {
+     "code": "it",
+     "name": "Italy",
+     "n": 13
+    },
+    {
+     "code": "gr",
+     "name": "Greece",
+     "n": 9
+    },
+    {
+     "code": "tr",
+     "name": "Turkey",
+     "n": 2
+    },
+    {
+     "code": "es",
+     "name": "Spain",
+     "n": 1
+    }
+   ],
+   "cutShare": 15.1,
+   "removedSinceStart": 5,
+   "vatPaid": 22.6,
+   "hist": [
+    {
+     "lo": 150000,
+     "hi": 200000,
+     "n": 10
+    },
+    {
+     "lo": 200000,
+     "hi": 250000,
+     "n": 17
+    },
+    {
+     "lo": 250000,
+     "hi": 300000,
+     "n": 14
+    },
+    {
+     "lo": 300000,
+     "hi": 350000,
+     "n": 5
+    },
+    {
+     "lo": 350000,
+     "hi": 400000,
+     "n": 7
+    }
+   ],
+   "perFoot": 5790
+  },
+  {
+   "slug": "lagoon-46",
+   "mk": "lagoon|46",
+   "make": "Lagoon",
+   "model": "46",
+   "name": "Lagoon 46",
+   "multi": true,
+   "n": 52,
+   "median": 784000,
+   "p25": 685000,
+   "p75": 873000,
+   "yearFrom": 2020,
+   "yearTo": 2026,
+   "len": 46,
+   "byYear": [
+    {
+     "years": "2020–2021",
+     "n": 20,
+     "median": 684000,
+     "p25": 624000,
+     "p75": 830000
+    },
+    {
+     "years": "2022–2026",
+     "n": 32,
+     "median": 832000,
+     "p25": 739000,
+     "p75": 932000
+    }
+   ],
+   "countries": [
+    {
+     "code": "hr",
+     "name": "Croatia",
+     "n": 19
+    },
+    {
+     "code": "es",
+     "name": "Spain",
+     "n": 14
+    },
+    {
+     "code": "gr",
+     "name": "Greece",
+     "n": 7
+    },
+    {
+     "code": "fr",
+     "name": "France",
+     "n": 5
+    },
+    {
+     "code": "tr",
+     "name": "Turkey",
+     "n": 4
+    },
+    {
+     "code": "it",
+     "name": "Italy",
+     "n": 3
+    }
+   ],
+   "cutShare": 13.5,
+   "removedSinceStart": 4,
+   "vatPaid": 11.5,
+   "hist": [
+    {
+     "lo": 500000,
+     "hi": 600000,
+     "n": 8
+    },
+    {
+     "lo": 600000,
+     "hi": 700000,
+     "n": 9
+    },
+    {
+     "lo": 700000,
+     "hi": 800000,
+     "n": 12
+    },
+    {
+     "lo": 800000,
+     "hi": 900000,
+     "n": 13
+    },
+    {
+     "lo": 900000,
+     "hi": 1000000,
+     "n": 5
+    },
+    {
+     "lo": 1000000,
+     "hi": 1100000,
+     "n": 5
+    }
+   ],
+   "perFoot": 17040
+  },
+  {
+   "slug": "lagoon-450-f",
+   "mk": "lagoon|450 f",
+   "make": "Lagoon",
+   "model": "450 F",
+   "name": "Lagoon 450 F",
+   "multi": true,
+   "n": 45,
+   "median": 478000,
+   "p25": 415000,
+   "p75": 527000,
+   "yearFrom": 2011,
+   "yearTo": 2020,
+   "len": 46,
+   "byYear": [
+    {
+     "years": "2011–2015",
+     "n": 17,
+     "median": 400000,
+     "p25": 380000,
+     "p75": 469000
+    },
+    {
+     "years": "2016–2020",
+     "n": 28,
+     "median": 525000,
+     "p25": 434000,
+     "p75": 559000
+    }
+   ],
+   "countries": [
+    {
+     "code": "hr",
+     "name": "Croatia",
+     "n": 20
+    },
+    {
+     "code": "gr",
+     "name": "Greece",
+     "n": 12
+    },
+    {
+     "code": "it",
+     "name": "Italy",
+     "n": 4
+    },
+    {
+     "code": "fr",
+     "name": "France",
+     "n": 3
+    },
+    {
+     "code": "tr",
+     "name": "Turkey",
+     "n": 3
+    },
+    {
+     "code": "es",
+     "name": "Spain",
+     "n": 2
+    },
+    {
+     "code": "cy",
+     "name": "Cyprus",
+     "n": 1
+    }
+   ],
+   "cutShare": 8.9,
+   "removedSinceStart": 3,
+   "vatPaid": 20,
+   "hist": [
+    {
+     "lo": 350000,
+     "hi": 400000,
+     "n": 11
+    },
+    {
+     "lo": 400000,
+     "hi": 450000,
+     "n": 8
+    },
+    {
+     "lo": 450000,
+     "hi": 500000,
+     "n": 7
+    },
+    {
+     "lo": 500000,
+     "hi": 550000,
+     "n": 10
+    },
+    {
+     "lo": 550000,
+     "hi": 600000,
+     "n": 6
+    },
+    {
+     "lo": 600000,
+     "hi": 650000,
+     "n": 3
+    }
+   ],
+   "perFoot": 10390
+  },
+  {
+   "slug": "jeanneau-sun-odyssey-410",
+   "mk": "jeanneau|410 odyssey sun",
+   "make": "Jeanneau",
+   "model": "Sun Odyssey 410",
+   "name": "Jeanneau Sun Odyssey 410",
+   "multi": false,
+   "n": 45,
+   "median": 261000,
+   "p25": 232000,
+   "p75": 270000,
+   "yearFrom": 2019,
+   "yearTo": 2025,
+   "len": 41,
+   "byYear": [
+    {
+     "years": "2019–2021",
+     "n": 21,
+     "median": 242000,
+     "p25": 217000,
+     "p75": 256000
+    },
+    {
+     "years": "2022–2025",
+     "n": 24,
+     "median": 270000,
+     "p25": 261000,
+     "p75": 292000
+    }
+   ],
+   "countries": [
+    {
+     "code": "fr",
+     "name": "France",
+     "n": 15
+    },
+    {
+     "code": "hr",
+     "name": "Croatia",
+     "n": 13
+    },
+    {
+     "code": "it",
+     "name": "Italy",
+     "n": 8
+    },
+    {
+     "code": "gr",
+     "name": "Greece",
+     "n": 6
+    },
+    {
+     "code": "es",
+     "name": "Spain",
+     "n": 2
+    },
+    {
+     "code": "tr",
+     "name": "Turkey",
+     "n": 1
+    }
+   ],
+   "cutShare": 8.9,
+   "removedSinceStart": 4,
+   "vatPaid": 44.4,
+   "hist": [
+    {
+     "lo": 175000,
+     "hi": 200000,
+     "n": 5
+    },
+    {
+     "lo": 200000,
+     "hi": 225000,
+     "n": 3
+    },
+    {
+     "lo": 225000,
+     "hi": 250000,
+     "n": 9
+    },
+    {
+     "lo": 250000,
+     "hi": 275000,
+     "n": 18
+    },
+    {
+     "lo": 275000,
+     "hi": 300000,
+     "n": 4
+    },
+    {
+     "lo": 300000,
+     "hi": 325000,
+     "n": 3
+    },
+    {
+     "lo": 325000,
+     "hi": 350000,
+     "n": 3
+    }
+   ],
+   "perFoot": 6370
+  },
+  {
+   "slug": "beneteau-oceanis-51-1",
+   "mk": "beneteau|51.1 oceanis",
+   "make": "Beneteau",
+   "model": "Oceanis 51.1",
+   "name": "Beneteau Oceanis 51.1",
+   "multi": false,
+   "n": 41,
+   "median": 467000,
+   "p25": 369000,
+   "p75": 496000,
+   "yearFrom": 2018,
+   "yearTo": 2025,
+   "len": 52,
+   "byYear": [
+    {
+     "years": "2018–2020",
+     "n": 22,
+     "median": 370000,
+     "p25": 325000,
+     "p75": 463000
+    },
+    {
+     "years": "2021–2025",
+     "n": 19,
+     "median": 486000,
+     "p25": 469000,
+     "p75": 522000
+    }
+   ],
+   "countries": [
+    {
+     "code": "gr",
+     "name": "Greece",
+     "n": 15
+    },
+    {
+     "code": "hr",
+     "name": "Croatia",
+     "n": 9
+    },
+    {
+     "code": "es",
+     "name": "Spain",
+     "n": 7
+    },
+    {
+     "code": "fr",
+     "name": "France",
+     "n": 5
+    },
+    {
+     "code": "it",
+     "name": "Italy",
+     "n": 5
+    }
+   ],
+   "cutShare": 4.9,
+   "removedSinceStart": 0,
+   "vatPaid": 14.6,
+   "hist": [
+    {
+     "lo": 250000,
+     "hi": 300000,
+     "n": 5
+    },
+    {
+     "lo": 300000,
+     "hi": 350000,
+     "n": 2
+    },
+    {
+     "lo": 350000,
+     "hi": 400000,
+     "n": 8
+    },
+    {
+     "lo": 400000,
+     "hi": 450000,
+     "n": 2
+    },
+    {
+     "lo": 450000,
+     "hi": 500000,
+     "n": 15
+    },
+    {
+     "lo": 500000,
+     "hi": 550000,
+     "n": 6
+    },
+    {
+     "lo": 550000,
+     "hi": 600000,
+     "n": 0
+    },
+    {
+     "lo": 600000,
+     "hi": 650000,
+     "n": 3
+    }
+   ],
+   "perFoot": 8980
+  },
+  {
+   "slug": "dufour-460-grand-large",
+   "mk": "dufour|460 grand large",
+   "make": "Dufour",
+   "model": "460 Grand Large",
+   "name": "Dufour 460 Grand Large",
+   "multi": false,
+   "n": 41,
+   "median": 219000,
+   "p25": 179000,
+   "p75": 268000,
+   "yearFrom": 2016,
+   "yearTo": 2021,
+   "len": 46,
+   "byYear": [
+    {
+     "years": "2016–2018",
+     "n": 23,
+     "median": 204000,
+     "p25": 169000,
+     "p75": 256000
+    },
+    {
+     "years": "2019–2021",
+     "n": 18,
+     "median": 255000,
+     "p25": 219000,
+     "p75": 270000
+    }
+   ],
+   "countries": [
+    {
+     "code": "hr",
+     "name": "Croatia",
+     "n": 20
+    },
+    {
+     "code": "it",
+     "name": "Italy",
+     "n": 8
+    },
+    {
+     "code": "fr",
+     "name": "France",
+     "n": 6
+    },
+    {
+     "code": "gr",
+     "name": "Greece",
+     "n": 4
+    },
+    {
+     "code": "es",
+     "name": "Spain",
+     "n": 3
+    }
+   ],
+   "cutShare": 7.3,
+   "removedSinceStart": 1,
+   "vatPaid": 24.4,
+   "hist": [
+    {
+     "lo": 140000,
+     "hi": 160000,
+     "n": 7
+    },
+    {
+     "lo": 160000,
+     "hi": 180000,
+     "n": 4
+    },
+    {
+     "lo": 180000,
+     "hi": 200000,
+     "n": 3
+    },
+    {
+     "lo": 200000,
+     "hi": 220000,
+     "n": 7
+    },
+    {
+     "lo": 220000,
+     "hi": 240000,
+     "n": 1
+    },
+    {
+     "lo": 240000,
+     "hi": 260000,
+     "n": 5
+    },
+    {
+     "lo": 260000,
+     "hi": 280000,
+     "n": 14
+    }
+   ],
+   "perFoot": 4760
+  },
+  {
+   "slug": "bavaria-34-cruiser",
+   "mk": "bavaria|34 cruiser",
+   "make": "Bavaria",
+   "model": "34 Cruiser",
+   "name": "Bavaria 34 Cruiser",
+   "multi": false,
+   "n": 40,
+   "median": 93000,
+   "p25": 72000,
+   "p75": 122000,
+   "yearFrom": 2000,
+   "yearTo": 2026,
+   "len": 33,
+   "byYear": [
+    {
+     "years": "2000–2026",
+     "n": 40,
+     "median": 93000,
+     "p25": 72000,
+     "p75": 122000
+    }
+   ],
+   "countries": [
+    {
+     "code": "hr",
+     "name": "Croatia",
+     "n": 25
+    },
+    {
+     "code": "es",
+     "name": "Spain",
+     "n": 6
+    },
+    {
+     "code": "it",
+     "name": "Italy",
+     "n": 4
+    },
+    {
+     "code": "fr",
+     "name": "France",
+     "n": 3
+    },
+    {
+     "code": "gr",
+     "name": "Greece",
+     "n": 2
+    }
+   ],
+   "cutShare": 20,
+   "removedSinceStart": 0,
+   "vatPaid": 35,
+   "hist": [
+    {
+     "lo": 40000,
+     "hi": 60000,
+     "n": 3
+    },
+    {
+     "lo": 60000,
+     "hi": 80000,
+     "n": 11
+    },
+    {
+     "lo": 80000,
+     "hi": 100000,
+     "n": 10
+    },
+    {
+     "lo": 100000,
+     "hi": 120000,
+     "n": 6
+    },
+    {
+     "lo": 120000,
+     "hi": 140000,
+     "n": 4
+    },
+    {
+     "lo": 140000,
+     "hi": 160000,
+     "n": 3
+    },
+    {
+     "lo": 160000,
+     "hi": 180000,
+     "n": 3
+    }
+   ],
+   "perFoot": 2820
+  },
+  {
+   "slug": "lagoon-40",
+   "mk": "lagoon|40",
+   "make": "Lagoon",
+   "model": "40",
+   "name": "Lagoon 40",
+   "multi": true,
+   "n": 40,
+   "median": 385000,
+   "p25": 323000,
+   "p75": 439000,
+   "yearFrom": 2015,
+   "yearTo": 2024,
+   "len": 39,
+   "byYear": [
+    {
+     "years": "2015–2019",
+     "n": 21,
+     "median": 342000,
+     "p25": 296000,
+     "p75": 409000
+    },
+    {
+     "years": "2020–2024",
+     "n": 18,
+     "median": 419000,
+     "p25": 361000,
+     "p75": 462000
+    }
+   ],
+   "countries": [
+    {
+     "code": "hr",
+     "name": "Croatia",
+     "n": 21
+    },
+    {
+     "code": "it",
+     "name": "Italy",
+     "n": 7
+    },
+    {
+     "code": "es",
+     "name": "Spain",
+     "n": 5
+    },
+    {
+     "code": "gr",
+     "name": "Greece",
+     "n": 4
+    },
+    {
+     "code": "tr",
+     "name": "Turkey",
+     "n": 2
+    },
+    {
+     "code": "fr",
+     "name": "France",
+     "n": 1
+    }
+   ],
+   "cutShare": 10,
+   "removedSinceStart": 3,
+   "vatPaid": 12.5,
+   "hist": [
+    {
+     "lo": 250000,
+     "hi": 300000,
+     "n": 9
+    },
+    {
+     "lo": 300000,
+     "hi": 350000,
+     "n": 5
+    },
+    {
+     "lo": 350000,
+     "hi": 400000,
+     "n": 7
+    },
+    {
+     "lo": 400000,
+     "hi": 450000,
+     "n": 11
+    },
+    {
+     "lo": 450000,
+     "hi": 500000,
+     "n": 5
+    },
+    {
+     "lo": 500000,
+     "hi": 550000,
+     "n": 3
+    }
+   ],
+   "perFoot": 9870
+  },
+  {
+   "slug": "jeanneau-sun-odyssey-490",
+   "mk": "jeanneau|490 odyssey sun",
+   "make": "Jeanneau",
+   "model": "Sun Odyssey 490",
+   "name": "Jeanneau Sun Odyssey 490",
+   "multi": false,
+   "n": 39,
+   "median": 335000,
+   "p25": 268000,
+   "p75": 372000,
+   "yearFrom": 2019,
+   "yearTo": 2026,
+   "len": 47,
+   "byYear": [
+    {
+     "years": "2019–2026",
+     "n": 39,
+     "median": 335000,
+     "p25": 268000,
+     "p75": 372000
+    }
+   ],
+   "countries": [
+    {
+     "code": "hr",
+     "name": "Croatia",
+     "n": 13
+    },
+    {
+     "code": "gr",
+     "name": "Greece",
+     "n": 11
+    },
+    {
+     "code": "fr",
+     "name": "France",
+     "n": 8
+    },
+    {
+     "code": "it",
+     "name": "Italy",
+     "n": 4
+    },
+    {
+     "code": "tr",
+     "name": "Turkey",
+     "n": 2
+    },
+    {
+     "code": "cy",
+     "name": "Cyprus",
+     "n": 1
+    }
+   ],
+   "cutShare": 10.3,
+   "removedSinceStart": 4,
+   "vatPaid": 25.6,
+   "hist": [
+    {
+     "lo": 200000,
+     "hi": 250000,
+     "n": 8
+    },
+    {
+     "lo": 250000,
+     "hi": 300000,
+     "n": 8
+    },
+    {
+     "lo": 300000,
+     "hi": 350000,
+     "n": 9
+    },
+    {
+     "lo": 350000,
+     "hi": 400000,
+     "n": 8
+    },
+    {
+     "lo": 400000,
+     "hi": 450000,
+     "n": 3
+    },
+    {
+     "lo": 450000,
+     "hi": 500000,
+     "n": 3
+    }
+   ],
+   "perFoot": 7130
+  },
+  {
+   "slug": "bavaria-50-cruiser",
+   "mk": "bavaria|50 cruiser",
+   "make": "Bavaria",
+   "model": "50 Cruiser",
+   "name": "Bavaria 50 Cruiser",
+   "multi": false,
+   "n": 36,
+   "median": 124000,
+   "p25": 107000,
+   "p75": 146000,
+   "yearFrom": 2002,
+   "yearTo": 2023,
+   "len": 51,
+   "byYear": [
+    {
+     "years": "2002–2023",
+     "n": 36,
+     "median": 124000,
+     "p25": 107000,
+     "p75": 146000
+    }
+   ],
+   "countries": [
+    {
+     "code": "hr",
+     "name": "Croatia",
+     "n": 11
+    },
+    {
+     "code": "gr",
+     "name": "Greece",
+     "n": 10
+    },
+    {
+     "code": "it",
+     "name": "Italy",
+     "n": 7
+    },
+    {
+     "code": "es",
+     "name": "Spain",
+     "n": 5
+    },
+    {
+     "code": "fr",
+     "name": "France",
+     "n": 3
+    }
+   ],
+   "cutShare": 13.9,
+   "removedSinceStart": 1,
+   "vatPaid": 33.3,
+   "hist": [
+    {
+     "lo": 80000,
+     "hi": 100000,
+     "n": 6
+    },
+    {
+     "lo": 100000,
+     "hi": 120000,
+     "n": 10
+    },
+    {
+     "lo": 120000,
+     "hi": 140000,
+     "n": 10
+    },
+    {
+     "lo": 140000,
+     "hi": 160000,
+     "n": 3
+    },
+    {
+     "lo": 160000,
+     "hi": 180000,
+     "n": 1
+    },
+    {
+     "lo": 180000,
+     "hi": 200000,
+     "n": 3
+    },
+    {
+     "lo": 200000,
+     "hi": 220000,
+     "n": 0
+    },
+    {
+     "lo": 220000,
+     "hi": 240000,
+     "n": 0
+    },
+    {
+     "lo": 240000,
+     "hi": 260000,
+     "n": 1
+    },
+    {
+     "lo": 260000,
+     "hi": 280000,
+     "n": 2
+    }
+   ],
+   "perFoot": 2430
+  },
+  {
+   "slug": "lagoon-50",
+   "mk": "lagoon|50",
+   "make": "Lagoon",
+   "model": "50",
+   "name": "Lagoon 50",
+   "multi": true,
+   "n": 35,
+   "median": 930000,
+   "p25": 848000,
+   "p75": 1045000,
+   "yearFrom": 2010,
+   "yearTo": 2022,
+   "len": 48,
+   "byYear": [
+    {
+     "years": "2010–2019",
+     "n": 18,
+     "median": 918000,
+     "p25": 828000,
+     "p75": 975000
+    },
+    {
+     "years": "2020–2022",
+     "n": 17,
+     "median": 970000,
+     "p25": 866000,
+     "p75": 1104000
+    }
+   ],
+   "countries": [
+    {
+     "code": "hr",
+     "name": "Croatia",
+     "n": 15
+    },
+    {
+     "code": "gr",
+     "name": "Greece",
+     "n": 9
+    },
+    {
+     "code": "it",
+     "name": "Italy",
+     "n": 6
+    },
+    {
+     "code": "es",
+     "name": "Spain",
+     "n": 3
+    },
+    {
+     "code": "tr",
+     "name": "Turkey",
+     "n": 2
+    }
+   ],
+   "cutShare": 17.1,
+   "removedSinceStart": 0,
+   "vatPaid": 22.9,
+   "hist": [
+    {
+     "lo": 700000,
+     "hi": 800000,
+     "n": 4
+    },
+    {
+     "lo": 800000,
+     "hi": 900000,
+     "n": 10
+    },
+    {
+     "lo": 900000,
+     "hi": 1000000,
+     "n": 11
+    },
+    {
+     "lo": 1000000,
+     "hi": 1100000,
+     "n": 5
+    },
+    {
+     "lo": 1100000,
+     "hi": 1200000,
+     "n": 2
+    },
+    {
+     "lo": 1200000,
+     "hi": 1300000,
+     "n": 3
+    }
+   ],
+   "perFoot": 19380
+  },
+  {
+   "slug": "beneteau-oceanis-45",
+   "mk": "beneteau|45 oceanis",
+   "make": "Beneteau",
+   "model": "Oceanis 45",
+   "name": "Beneteau Oceanis 45",
+   "multi": false,
+   "n": 32,
+   "median": 185000,
+   "p25": 162000,
+   "p75": 207000,
+   "yearFrom": 2012,
+   "yearTo": 2019,
+   "len": 46,
+   "byYear": [
+    {
+     "years": "2012–2014",
+     "n": 16,
+     "median": 162000,
+     "p25": 144000,
+     "p75": 173000
+    },
+    {
+     "years": "2016–2019",
+     "n": 16,
+     "median": 202000,
+     "p25": 192000,
+     "p75": 221000
+    }
+   ],
+   "countries": [
+    {
+     "code": "hr",
+     "name": "Croatia",
+     "n": 9
+    },
+    {
+     "code": "fr",
+     "name": "France",
+     "n": 7
+    },
+    {
+     "code": "it",
+     "name": "Italy",
+     "n": 7
+    },
+    {
+     "code": "gr",
+     "name": "Greece",
+     "n": 5
+    },
+    {
+     "code": "es",
+     "name": "Spain",
+     "n": 4
+    }
+   ],
+   "cutShare": 15.6,
+   "removedSinceStart": 4,
+   "vatPaid": 43.8,
+   "hist": [
+    {
+     "lo": 120000,
+     "hi": 140000,
+     "n": 4
+    },
+    {
+     "lo": 140000,
+     "hi": 160000,
+     "n": 3
+    },
+    {
+     "lo": 160000,
+     "hi": 180000,
+     "n": 7
+    },
+    {
+     "lo": 180000,
+     "hi": 200000,
+     "n": 9
+    },
+    {
+     "lo": 200000,
+     "hi": 220000,
+     "n": 4
+    },
+    {
+     "lo": 220000,
+     "hi": 240000,
+     "n": 5
+    }
+   ],
+   "perFoot": 4020
+  },
+  {
+   "slug": "beneteau-oceanis-50",
+   "mk": "beneteau|50 oceanis",
+   "make": "Beneteau",
+   "model": "Oceanis 50",
+   "name": "Beneteau Oceanis 50",
+   "multi": false,
+   "n": 32,
+   "median": 167000,
+   "p25": 148000,
+   "p75": 187000,
+   "yearFrom": 1988,
+   "yearTo": 2012,
+   "len": 50,
+   "byYear": [
+    {
+     "years": "1988–2008",
+     "n": 17,
+     "median": 180000,
+     "p25": 155000,
+     "p75": 189000
+    },
+    {
+     "years": "2009–2012",
+     "n": 15,
+     "median": 148000,
+     "p25": 144000,
+     "p75": 183000
+    }
+   ],
+   "countries": [
+    {
+     "code": "gr",
+     "name": "Greece",
+     "n": 9
+    },
+    {
+     "code": "es",
+     "name": "Spain",
+     "n": 8
+    },
+    {
+     "code": "fr",
+     "name": "France",
+     "n": 5
+    },
+    {
+     "code": "hr",
+     "name": "Croatia",
+     "n": 4
+    },
+    {
+     "code": "it",
+     "name": "Italy",
+     "n": 4
+    },
+    {
+     "code": "tr",
+     "name": "Turkey",
+     "n": 2
+    }
+   ],
+   "cutShare": 9.4,
+   "removedSinceStart": 0,
+   "vatPaid": 53.1,
+   "hist": [
+    {
+     "lo": 100000,
+     "hi": 120000,
+     "n": 2
+    },
+    {
+     "lo": 120000,
+     "hi": 140000,
+     "n": 2
+    },
+    {
+     "lo": 140000,
+     "hi": 160000,
+     "n": 10
+    },
+    {
+     "lo": 160000,
+     "hi": 180000,
+     "n": 5
+    },
+    {
+     "lo": 180000,
+     "hi": 200000,
+     "n": 9
+    },
+    {
+     "lo": 200000,
+     "hi": 220000,
+     "n": 4
+    }
+   ],
+   "perFoot": 3340
+  },
+  {
+   "slug": "lagoon-380",
+   "mk": "lagoon|380",
+   "make": "Lagoon",
+   "model": "380",
+   "name": "Lagoon 380",
+   "multi": true,
+   "n": 32,
+   "median": 219000,
+   "p25": 191000,
+   "p75": 254000,
+   "yearFrom": 2002,
+   "yearTo": 2019,
+   "len": 38,
+   "byYear": [
+    {
+     "years": "2002–2011",
+     "n": 17,
+     "median": 195000,
+     "p25": 185000,
+     "p75": 216000
+    },
+    {
+     "years": "2013–2019",
+     "n": 15,
+     "median": 255000,
+     "p25": 236000,
+     "p75": 270000
+    }
+   ],
+   "countries": [
+    {
+     "code": "gr",
+     "name": "Greece",
+     "n": 14
+    },
+    {
+     "code": "es",
+     "name": "Spain",
+     "n": 5
+    },
+    {
+     "code": "fr",
+     "name": "France",
+     "n": 5
+    },
+    {
+     "code": "it",
+     "name": "Italy",
+     "n": 5
+    },
+    {
+     "code": "hr",
+     "name": "Croatia",
+     "n": 3
+    }
+   ],
+   "cutShare": 3.1,
+   "removedSinceStart": 1,
+   "vatPaid": 31.3,
+   "hist": [
+    {
+     "lo": 150000,
+     "hi": 175000,
+     "n": 3
+    },
+    {
+     "lo": 175000,
+     "hi": 200000,
+     "n": 8
+    },
+    {
+     "lo": 200000,
+     "hi": 225000,
+     "n": 6
+    },
+    {
+     "lo": 225000,
+     "hi": 250000,
+     "n": 6
+    },
+    {
+     "lo": 250000,
+     "hi": 275000,
+     "n": 5
+    },
+    {
+     "lo": 275000,
+     "hi": 300000,
+     "n": 4
+    }
+   ],
+   "perFoot": 5760
+  },
+  {
+   "slug": "jeanneau-sun-odyssey-349",
+   "mk": "jeanneau|349 odyssey sun",
+   "make": "Jeanneau",
+   "model": "Sun Odyssey 349",
+   "name": "Jeanneau Sun Odyssey 349",
+   "multi": false,
+   "n": 32,
+   "median": 122000,
+   "p25": 99000,
+   "p75": 149000,
+   "yearFrom": 2014,
+   "yearTo": 2024,
+   "len": 34,
+   "byYear": [
+    {
+     "years": "2014–2024",
+     "n": 32,
+     "median": 122000,
+     "p25": 99000,
+     "p75": 149000
+    }
+   ],
+   "countries": [
+    {
+     "code": "hr",
+     "name": "Croatia",
+     "n": 16
+    },
+    {
+     "code": "fr",
+     "name": "France",
+     "n": 7
+    },
+    {
+     "code": "it",
+     "name": "Italy",
+     "n": 6
+    },
+    {
+     "code": "gr",
+     "name": "Greece",
+     "n": 3
+    }
+   ],
+   "cutShare": 15.6,
+   "removedSinceStart": 2,
+   "vatPaid": 40.6,
+   "hist": [
+    {
+     "lo": 80000,
+     "hi": 100000,
+     "n": 9
+    },
+    {
+     "lo": 100000,
+     "hi": 120000,
+     "n": 6
+    },
+    {
+     "lo": 120000,
+     "hi": 140000,
+     "n": 6
+    },
+    {
+     "lo": 140000,
+     "hi": 160000,
+     "n": 5
+    },
+    {
+     "lo": 160000,
+     "hi": 180000,
+     "n": 6
+    }
+   ],
+   "perFoot": 3590
+  },
+  {
+   "slug": "bavaria-51-cruiser",
+   "mk": "bavaria|51 cruiser",
+   "make": "Bavaria",
+   "model": "51 Cruiser",
+   "name": "Bavaria 51 Cruiser",
+   "multi": false,
+   "n": 31,
+   "median": 225000,
+   "p25": 198000,
+   "p75": 247000,
+   "yearFrom": 2010,
+   "yearTo": 2021,
+   "len": 51,
+   "byYear": [
+    {
+     "years": "2010–2021",
+     "n": 30,
+     "median": 222000,
+     "p25": 196000,
+     "p75": 247000
+    }
+   ],
+   "countries": [
+    {
+     "code": "hr",
+     "name": "Croatia",
+     "n": 13
+    },
+    {
+     "code": "gr",
+     "name": "Greece",
+     "n": 10
+    },
+    {
+     "code": "it",
+     "name": "Italy",
+     "n": 5
+    },
+    {
+     "code": "es",
+     "name": "Spain",
+     "n": 2
+    },
+    {
+     "code": "tr",
+     "name": "Turkey",
+     "n": 1
+    }
+   ],
+   "cutShare": 6.5,
+   "removedSinceStart": 3,
+   "vatPaid": 12.9,
+   "hist": [
+    {
+     "lo": 150000,
+     "hi": 175000,
+     "n": 4
+    },
+    {
+     "lo": 175000,
+     "hi": 200000,
+     "n": 4
+    },
+    {
+     "lo": 200000,
+     "hi": 225000,
+     "n": 7
+    },
+    {
+     "lo": 225000,
+     "hi": 250000,
+     "n": 9
+    },
+    {
+     "lo": 250000,
+     "hi": 275000,
+     "n": 3
+    },
+    {
+     "lo": 275000,
+     "hi": 300000,
+     "n": 4
+    }
+   ],
+   "perFoot": 4410
+  },
+  {
+   "slug": "beneteau-oceanis-40-1",
+   "mk": "beneteau|40.1 oceanis",
+   "make": "Beneteau",
+   "model": "Oceanis 40.1",
+   "name": "Beneteau Oceanis 40.1",
+   "multi": false,
+   "n": 31,
+   "median": 261000,
+   "p25": 235000,
+   "p75": 299000,
+   "yearFrom": 2021,
+   "yearTo": 2026,
+   "len": 42,
+   "byYear": [
+    {
+     "years": "2021–2026",
+     "n": 31,
+     "median": 261000,
+     "p25": 235000,
+     "p75": 299000
+    }
+   ],
+   "countries": [
+    {
+     "code": "hr",
+     "name": "Croatia",
+     "n": 13
+    },
+    {
+     "code": "fr",
+     "name": "France",
+     "n": 9
+    },
+    {
+     "code": "gr",
+     "name": "Greece",
+     "n": 7
+    },
+    {
+     "code": "es",
+     "name": "Spain",
+     "n": 2
+    }
+   ],
+   "cutShare": 6.5,
+   "removedSinceStart": 3,
+   "vatPaid": 32.3,
+   "hist": [
+    {
+     "lo": 200000,
+     "hi": 225000,
+     "n": 5
+    },
+    {
+     "lo": 225000,
+     "hi": 250000,
+     "n": 7
+    },
+    {
+     "lo": 250000,
+     "hi": 275000,
+     "n": 6
+    },
+    {
+     "lo": 275000,
+     "hi": 300000,
+     "n": 5
+    },
+    {
+     "lo": 300000,
+     "hi": 325000,
+     "n": 6
+    },
+    {
+     "lo": 325000,
+     "hi": 350000,
+     "n": 2
+    }
+   ],
+   "perFoot": 6210
+  },
+  {
+   "slug": "beneteau-oceanis-38-1",
+   "mk": "beneteau|38.1 oceanis",
+   "make": "Beneteau",
+   "model": "Oceanis 38.1",
+   "name": "Beneteau Oceanis 38.1",
+   "multi": false,
+   "n": 29,
+   "median": 164000,
+   "p25": 133000,
+   "p75": 180000,
+   "yearFrom": 2017,
+   "yearTo": 2024,
+   "len": 38,
+   "byYear": [
+    {
+     "years": "2017–2024",
+     "n": 29,
+     "median": 164000,
+     "p25": 133000,
+     "p75": 180000
+    }
+   ],
+   "countries": [
+    {
+     "code": "fr",
+     "name": "France",
+     "n": 14
+    },
+    {
+     "code": "hr",
+     "name": "Croatia",
+     "n": 10
+    },
+    {
+     "code": "es",
+     "name": "Spain",
+     "n": 2
+    },
+    {
+     "code": "it",
+     "name": "Italy",
+     "n": 2
+    },
+    {
+     "code": "gr",
+     "name": "Greece",
+     "n": 1
+    }
+   ],
+   "cutShare": null,
+   "removedSinceStart": 2,
+   "vatPaid": null,
+   "hist": [
+    {
+     "lo": 100000,
+     "hi": 120000,
+     "n": 3
+    },
+    {
+     "lo": 120000,
+     "hi": 140000,
+     "n": 7
+    },
+    {
+     "lo": 140000,
+     "hi": 160000,
+     "n": 4
+    },
+    {
+     "lo": 160000,
+     "hi": 180000,
+     "n": 7
+    },
+    {
+     "lo": 180000,
+     "hi": 200000,
+     "n": 8
+    }
+   ],
+   "perFoot": 4320
+  },
+  {
+   "slug": "beneteau-oceanis-41-1",
+   "mk": "beneteau|41.1 oceanis",
+   "make": "Beneteau",
+   "model": "Oceanis 41.1",
+   "name": "Beneteau Oceanis 41.1",
+   "multi": false,
+   "n": 29,
+   "median": 192000,
+   "p25": 170000,
+   "p75": 210000,
+   "yearFrom": 2016,
+   "yearTo": 2021,
+   "len": 40,
+   "byYear": [
+    {
+     "years": "2016–2021",
+     "n": 29,
+     "median": 192000,
+     "p25": 170000,
+     "p75": 210000
+    }
+   ],
+   "countries": [
+    {
+     "code": "gr",
+     "name": "Greece",
+     "n": 13
+    },
+    {
+     "code": "it",
+     "name": "Italy",
+     "n": 6
+    },
+    {
+     "code": "hr",
+     "name": "Croatia",
+     "n": 4
+    },
+    {
+     "code": "es",
+     "name": "Spain",
+     "n": 3
+    },
+    {
+     "code": "fr",
+     "name": "France",
+     "n": 3
+    }
+   ],
+   "cutShare": null,
+   "removedSinceStart": 3,
+   "vatPaid": null,
+   "hist": [
+    {
+     "lo": 120000,
+     "hi": 140000,
+     "n": 2
+    },
+    {
+     "lo": 140000,
+     "hi": 160000,
+     "n": 2
+    },
+    {
+     "lo": 160000,
+     "hi": 180000,
+     "n": 8
+    },
+    {
+     "lo": 180000,
+     "hi": 200000,
+     "n": 6
+    },
+    {
+     "lo": 200000,
+     "hi": 220000,
+     "n": 7
+    },
+    {
+     "lo": 220000,
+     "hi": 240000,
+     "n": 2
+    },
+    {
+     "lo": 240000,
+     "hi": 260000,
+     "n": 2
+    }
+   ],
+   "perFoot": 4800
+  },
+  {
+   "slug": "beneteau-oceanis-43",
+   "mk": "beneteau|43 oceanis",
+   "make": "Beneteau",
+   "model": "Oceanis 43",
+   "name": "Beneteau Oceanis 43",
+   "multi": false,
+   "n": 29,
+   "median": 121000,
+   "p25": 114000,
+   "p75": 139000,
+   "yearFrom": 2007,
+   "yearTo": 2011,
+   "len": 43,
+   "byYear": [
+    {
+     "years": "2007–2011",
+     "n": 29,
+     "median": 121000,
+     "p25": 114000,
+     "p75": 139000
+    }
+   ],
+   "countries": [
+    {
+     "code": "gr",
+     "name": "Greece",
+     "n": 9
+    },
+    {
+     "code": "fr",
+     "name": "France",
+     "n": 8
+    },
+    {
+     "code": "hr",
+     "name": "Croatia",
+     "n": 5
+    },
+    {
+     "code": "it",
+     "name": "Italy",
+     "n": 4
+    },
+    {
+     "code": "tr",
+     "name": "Turkey",
+     "n": 2
+    },
+    {
+     "code": "es",
+     "name": "Spain",
+     "n": 1
+    }
+   ],
+   "cutShare": null,
+   "removedSinceStart": 2,
+   "vatPaid": null,
+   "hist": [
+    {
+     "lo": 80000,
+     "hi": 100000,
+     "n": 3
+    },
+    {
+     "lo": 100000,
+     "hi": 120000,
+     "n": 10
+    },
+    {
+     "lo": 120000,
+     "hi": 140000,
+     "n": 11
+    },
+    {
+     "lo": 140000,
+     "hi": 160000,
+     "n": 5
+    }
+   ],
+   "perFoot": 2810
+  },
+  {
+   "slug": "lagoon-400",
+   "mk": "lagoon|400",
+   "make": "Lagoon",
+   "model": "400",
+   "name": "Lagoon 400",
+   "multi": true,
+   "n": 29,
+   "median": 295000,
+   "p25": 260000,
+   "p75": 344000,
+   "yearFrom": 2009,
+   "yearTo": 2018,
+   "len": 39,
+   "byYear": [
+    {
+     "years": "2009–2018",
+     "n": 29,
+     "median": 295000,
+     "p25": 260000,
+     "p75": 344000
+    }
+   ],
+   "countries": [
+    {
+     "code": "hr",
+     "name": "Croatia",
+     "n": 15
+    },
+    {
+     "code": "gr",
+     "name": "Greece",
+     "n": 7
+    },
+    {
+     "code": "fr",
+     "name": "France",
+     "n": 5
+    },
+    {
+     "code": "it",
+     "name": "Italy",
+     "n": 1
+    },
+    {
+     "code": "tr",
+     "name": "Turkey",
+     "n": 1
+    }
+   ],
+   "cutShare": null,
+   "removedSinceStart": 1,
+   "vatPaid": null,
+   "hist": [
+    {
+     "lo": 200000,
+     "hi": 250000,
+     "n": 6
+    },
+    {
+     "lo": 250000,
+     "hi": 300000,
+     "n": 10
+    },
+    {
+     "lo": 300000,
+     "hi": 350000,
+     "n": 7
+    },
+    {
+     "lo": 350000,
+     "hi": 400000,
+     "n": 6
+    }
+   ],
+   "perFoot": 7560
+  },
+  {
+   "slug": "bavaria-42-cruiser",
+   "mk": "bavaria|42 cruiser",
+   "make": "Bavaria",
+   "model": "42 Cruiser",
+   "name": "Bavaria 42 Cruiser",
+   "multi": false,
+   "n": 28,
+   "median": 95000,
+   "p25": 85000,
+   "p75": 114000,
+   "yearFrom": 2000,
+   "yearTo": 2007,
+   "len": 43,
+   "byYear": [
+    {
+     "years": "2000–2007",
+     "n": 27,
+     "median": 95000,
+     "p25": 85000,
+     "p75": 113000
+    }
+   ],
+   "countries": [
+    {
+     "code": "gr",
+     "name": "Greece",
+     "n": 15
+    },
+    {
+     "code": "it",
+     "name": "Italy",
+     "n": 7
+    },
+    {
+     "code": "es",
+     "name": "Spain",
+     "n": 3
+    },
+    {
+     "code": "fr",
+     "name": "France",
+     "n": 3
+    }
+   ],
+   "cutShare": null,
+   "removedSinceStart": 4,
+   "vatPaid": null,
+   "hist": [
+    {
+     "lo": 70000,
+     "hi": 80000,
+     "n": 2
+    },
+    {
+     "lo": 80000,
+     "hi": 90000,
+     "n": 9
+    },
+    {
+     "lo": 90000,
+     "hi": 100000,
+     "n": 6
+    },
+    {
+     "lo": 100000,
+     "hi": 110000,
+     "n": 2
+    },
+    {
+     "lo": 110000,
+     "hi": 120000,
+     "n": 7
+    },
+    {
+     "lo": 120000,
+     "hi": 130000,
+     "n": 2
+    }
+   ],
+   "perFoot": 2210
+  },
+  {
+   "slug": "elan-impression-45",
+   "mk": "elan|45 impression",
+   "make": "Elan",
+   "model": "Impression 45",
+   "name": "Elan Impression 45",
+   "multi": false,
+   "n": 28,
+   "median": 149000,
+   "p25": 140000,
+   "p75": 176000,
+   "yearFrom": 2015,
+   "yearTo": 2024,
+   "len": 45,
+   "byYear": [
+    {
+     "years": "2015–2024",
+     "n": 28,
+     "median": 149000,
+     "p25": 140000,
+     "p75": 176000
+    }
+   ],
+   "countries": [
+    {
+     "code": "hr",
+     "name": "Croatia",
+     "n": 25
+    },
+    {
+     "code": "es",
+     "name": "Spain",
+     "n": 1
+    },
+    {
+     "code": "gr",
+     "name": "Greece",
+     "n": 1
+    },
+    {
+     "code": "it",
+     "name": "Italy",
+     "n": 1
+    }
+   ],
+   "cutShare": null,
+   "removedSinceStart": 1,
+   "vatPaid": null,
+   "hist": [
+    {
+     "lo": 100000,
+     "hi": 125000,
+     "n": 2
+    },
+    {
+     "lo": 125000,
+     "hi": 150000,
+     "n": 13
+    },
+    {
+     "lo": 150000,
+     "hi": 175000,
+     "n": 5
+    },
+    {
+     "lo": 175000,
+     "hi": 200000,
+     "n": 3
+    },
+    {
+     "lo": 200000,
+     "hi": 225000,
+     "n": 2
+    },
+    {
+     "lo": 225000,
+     "hi": 250000,
+     "n": 1
+    },
+    {
+     "lo": 250000,
+     "hi": 275000,
+     "n": 0
+    },
+    {
+     "lo": 275000,
+     "hi": 300000,
+     "n": 2
+    }
+   ],
+   "perFoot": 3310
+  },
+  {
+   "slug": "bali-4-2",
+   "mk": "bali|4.2",
+   "make": "Bali",
+   "model": "4.2",
+   "name": "Bali 4.2",
+   "multi": true,
+   "n": 27,
+   "median": 612000,
+   "p25": 580000,
+   "p75": 633000,
+   "yearFrom": 2021,
+   "yearTo": 2026,
+   "len": 42,
+   "byYear": [
+    {
+     "years": "2021–2026",
+     "n": 27,
+     "median": 612000,
+     "p25": 580000,
+     "p75": 633000
+    }
+   ],
+   "countries": [
+    {
+     "code": "hr",
+     "name": "Croatia",
+     "n": 18
+    },
+    {
+     "code": "es",
+     "name": "Spain",
+     "n": 4
+    },
+    {
+     "code": "tr",
+     "name": "Turkey",
+     "n": 4
+    },
+    {
+     "code": "fr",
+     "name": "France",
+     "n": 1
+    }
+   ],
+   "cutShare": null,
+   "removedSinceStart": 0,
+   "vatPaid": null,
+   "hist": [
+    {
+     "lo": 400000,
+     "hi": 450000,
+     "n": 3
+    },
+    {
+     "lo": 450000,
+     "hi": 500000,
+     "n": 1
+    },
+    {
+     "lo": 500000,
+     "hi": 550000,
+     "n": 1
+    },
+    {
+     "lo": 550000,
+     "hi": 600000,
+     "n": 8
+    },
+    {
+     "lo": 600000,
+     "hi": 650000,
+     "n": 8
+    },
+    {
+     "lo": 650000,
+     "hi": 700000,
+     "n": 6
+    }
+   ],
+   "perFoot": 14570
+  },
+  {
+   "slug": "bavaria-40-cruiser",
+   "mk": "bavaria|40 cruiser",
+   "make": "Bavaria",
+   "model": "40 Cruiser",
+   "name": "Bavaria 40 Cruiser",
+   "multi": false,
+   "n": 27,
+   "median": 108000,
+   "p25": 94000,
+   "p75": 118000,
+   "yearFrom": 2001,
+   "yearTo": 2013,
+   "len": 40,
+   "byYear": [
+    {
+     "years": "2001–2013",
+     "n": 27,
+     "median": 108000,
+     "p25": 94000,
+     "p75": 118000
+    }
+   ],
+   "countries": [
+    {
+     "code": "gr",
+     "name": "Greece",
+     "n": 10
+    },
+    {
+     "code": "hr",
+     "name": "Croatia",
+     "n": 9
+    },
+    {
+     "code": "fr",
+     "name": "France",
+     "n": 3
+    },
+    {
+     "code": "es",
+     "name": "Spain",
+     "n": 2
+    },
+    {
+     "code": "it",
+     "name": "Italy",
+     "n": 2
+    },
+    {
+     "code": "tr",
+     "name": "Turkey",
+     "n": 1
+    }
+   ],
+   "cutShare": null,
+   "removedSinceStart": 0,
+   "vatPaid": null,
+   "hist": [
+    {
+     "lo": 60000,
+     "hi": 80000,
+     "n": 4
+    },
+    {
+     "lo": 80000,
+     "hi": 100000,
+     "n": 8
+    },
+    {
+     "lo": 100000,
+     "hi": 120000,
+     "n": 9
+    },
+    {
+     "lo": 120000,
+     "hi": 140000,
+     "n": 4
+    },
+    {
+     "lo": 140000,
+     "hi": 160000,
+     "n": 2
+    }
+   ],
+   "perFoot": 2700
+  },
+  {
+   "slug": "beneteau-oceanis-48",
+   "mk": "beneteau|48 oceanis",
+   "make": "Beneteau",
+   "model": "Oceanis 48",
+   "name": "Beneteau Oceanis 48",
+   "multi": false,
+   "n": 27,
+   "median": 223000,
+   "p25": 212000,
+   "p75": 237000,
+   "yearFrom": 2012,
+   "yearTo": 2019,
+   "len": 47,
+   "byYear": [
+    {
+     "years": "2012–2019",
+     "n": 27,
+     "median": 223000,
+     "p25": 212000,
+     "p75": 237000
+    }
+   ],
+   "countries": [
+    {
+     "code": "it",
+     "name": "Italy",
+     "n": 8
+    },
+    {
+     "code": "gr",
+     "name": "Greece",
+     "n": 7
+    },
+    {
+     "code": "hr",
+     "name": "Croatia",
+     "n": 6
+    },
+    {
+     "code": "fr",
+     "name": "France",
+     "n": 3
+    },
+    {
+     "code": "tr",
+     "name": "Turkey",
+     "n": 2
+    },
+    {
+     "code": "mt",
+     "name": "Malta",
+     "n": 1
+    }
+   ],
+   "cutShare": null,
+   "removedSinceStart": 2,
+   "vatPaid": null,
+   "hist": [
+    {
+     "lo": 175000,
+     "hi": 200000,
+     "n": 3
+    },
+    {
+     "lo": 200000,
+     "hi": 225000,
+     "n": 12
+    },
+    {
+     "lo": 225000,
+     "hi": 250000,
+     "n": 6
+    },
+    {
+     "lo": 250000,
+     "hi": 275000,
+     "n": 3
+    },
+    {
+     "lo": 275000,
+     "hi": 300000,
+     "n": 1
+    },
+    {
+     "lo": 300000,
+     "hi": 325000,
+     "n": 2
+    }
+   ],
+   "perFoot": 4740
+  },
+  {
+   "slug": "beneteau-oceanis-40",
+   "mk": "beneteau|40 oceanis",
+   "make": "Beneteau",
+   "model": "Oceanis 40",
+   "name": "Beneteau Oceanis 40",
+   "multi": false,
+   "n": 26,
+   "median": 114000,
+   "p25": 109000,
+   "p75": 115000,
+   "yearFrom": 2007,
+   "yearTo": 2011,
+   "len": 40,
+   "byYear": [
+    {
+     "years": "2007–2011",
+     "n": 26,
+     "median": 114000,
+     "p25": 109000,
+     "p75": 115000
+    }
+   ],
+   "countries": [
+    {
+     "code": "gr",
+     "name": "Greece",
+     "n": 11
+    },
+    {
+     "code": "fr",
+     "name": "France",
+     "n": 9
+    },
+    {
+     "code": "es",
+     "name": "Spain",
+     "n": 4
+    },
+    {
+     "code": "it",
+     "name": "Italy",
+     "n": 1
+    },
+    {
+     "code": "tr",
+     "name": "Turkey",
+     "n": 1
+    }
+   ],
+   "cutShare": null,
+   "removedSinceStart": 2,
+   "vatPaid": null,
+   "hist": [
+    {
+     "lo": 90000,
+     "hi": 100000,
+     "n": 6
+    },
+    {
+     "lo": 100000,
+     "hi": 110000,
+     "n": 2
+    },
+    {
+     "lo": 110000,
+     "hi": 120000,
+     "n": 15
+    },
+    {
+     "lo": 120000,
+     "hi": 130000,
+     "n": 3
+    }
+   ],
+   "perFoot": 2850
+  },
+  {
+   "slug": "hanse-458",
+   "mk": "hanse|458",
+   "make": "Hanse",
+   "model": "458",
+   "name": "Hanse 458",
+   "multi": false,
+   "n": 26,
+   "median": 265000,
+   "p25": 250000,
+   "p75": 294000,
+   "yearFrom": 2019,
+   "yearTo": 2025,
+   "len": 46,
+   "byYear": [
+    {
+     "years": "2019–2025",
+     "n": 26,
+     "median": 265000,
+     "p25": 250000,
+     "p75": 294000
+    }
+   ],
+   "countries": [
+    {
+     "code": "hr",
+     "name": "Croatia",
+     "n": 14
+    },
+    {
+     "code": "gr",
+     "name": "Greece",
+     "n": 9
+    },
+    {
+     "code": "fr",
+     "name": "France",
+     "n": 2
+    },
+    {
+     "code": "tr",
+     "name": "Turkey",
+     "n": 1
+    }
+   ],
+   "cutShare": null,
+   "removedSinceStart": 1,
+   "vatPaid": null,
+   "hist": [
+    {
+     "lo": 200000,
+     "hi": 250000,
+     "n": 7
+    },
+    {
+     "lo": 250000,
+     "hi": 300000,
+     "n": 13
+    },
+    {
+     "lo": 300000,
+     "hi": 350000,
+     "n": 2
+    },
+    {
+     "lo": 350000,
+     "hi": 400000,
+     "n": 4
+    }
+   ],
+   "perFoot": 5760
+  },
+  {
+   "slug": "bali-4-6",
+   "mk": "bali|4.6",
+   "make": "Bali",
+   "model": "4.6",
+   "name": "Bali 4.6",
+   "multi": true,
+   "n": 24,
+   "median": 854000,
+   "p25": 705000,
+   "p75": 945000,
+   "yearFrom": 2021,
+   "yearTo": 2026,
+   "len": 47,
+   "byYear": [
+    {
+     "years": "2021–2026",
+     "n": 24,
+     "median": 854000,
+     "p25": 705000,
+     "p75": 945000
+    }
+   ],
+   "countries": [
+    {
+     "code": "gr",
+     "name": "Greece",
+     "n": 6
+    },
+    {
+     "code": "hr",
+     "name": "Croatia",
+     "n": 5
+    },
+    {
+     "code": "es",
+     "name": "Spain",
+     "n": 4
+    },
+    {
+     "code": "fr",
+     "name": "France",
+     "n": 3
+    },
+    {
+     "code": "it",
+     "name": "Italy",
+     "n": 3
+    },
+    {
+     "code": "tr",
+     "name": "Turkey",
+     "n": 3
+    }
+   ],
+   "cutShare": null,
+   "removedSinceStart": 2,
+   "vatPaid": null,
+   "hist": [
+    {
+     "lo": 600000,
+     "hi": 700000,
+     "n": 6
+    },
+    {
+     "lo": 700000,
+     "hi": 800000,
+     "n": 3
+    },
+    {
+     "lo": 800000,
+     "hi": 900000,
+     "n": 8
+    },
+    {
+     "lo": 900000,
+     "hi": 1000000,
+     "n": 4
+    },
+    {
+     "lo": 1000000,
+     "hi": 1100000,
+     "n": 0
+    },
+    {
+     "lo": 1100000,
+     "hi": 1200000,
+     "n": 3
+    }
+   ],
+   "perFoot": 18170
+  },
+  {
+   "slug": "beneteau-oceanis-473-clipper",
+   "mk": "beneteau|473 clipper oceanis",
+   "make": "Beneteau",
+   "model": "Oceanis 473 Clipper",
+   "name": "Beneteau Oceanis 473 Clipper",
+   "multi": false,
+   "n": 24,
+   "median": 120000,
+   "p25": 110000,
+   "p75": 141000,
+   "yearFrom": 2001,
+   "yearTo": 2006,
+   "len": 47,
+   "byYear": [
+    {
+     "years": "2001–2006",
+     "n": 24,
+     "median": 120000,
+     "p25": 110000,
+     "p75": 141000
+    }
+   ],
+   "countries": [
+    {
+     "code": "it",
+     "name": "Italy",
+     "n": 8
+    },
+    {
+     "code": "es",
+     "name": "Spain",
+     "n": 5
+    },
+    {
+     "code": "gr",
+     "name": "Greece",
+     "n": 5
+    },
+    {
+     "code": "fr",
+     "name": "France",
+     "n": 3
+    },
+    {
+     "code": "hr",
+     "name": "Croatia",
+     "n": 2
+    },
+    {
+     "code": "tr",
+     "name": "Turkey",
+     "n": 1
+    }
+   ],
+   "cutShare": null,
+   "removedSinceStart": 1,
+   "vatPaid": null,
+   "hist": [
+    {
+     "lo": 80000,
+     "hi": 100000,
+     "n": 4
+    },
+    {
+     "lo": 100000,
+     "hi": 120000,
+     "n": 8
+    },
+    {
+     "lo": 120000,
+     "hi": 140000,
+     "n": 5
+    },
+    {
+     "lo": 140000,
+     "hi": 160000,
+     "n": 7
+    }
+   ],
+   "perFoot": 2550
+  },
+  {
+   "slug": "bavaria-cruiser-45",
+   "mk": "bavaria|45 cruiser",
+   "make": "Bavaria",
+   "model": "45 Cruiser",
+   "name": "Bavaria Cruiser 45",
+   "multi": false,
+   "n": 23,
+   "median": 139000,
+   "p25": 116000,
+   "p75": 149000,
+   "yearFrom": 2010,
+   "yearTo": 2015,
+   "len": 47,
+   "byYear": [
+    {
+     "years": "2010–2015",
+     "n": 23,
+     "median": 139000,
+     "p25": 116000,
+     "p75": 149000
+    }
+   ],
+   "countries": [
+    {
+     "code": "hr",
+     "name": "Croatia",
+     "n": 18
+    },
+    {
+     "code": "es",
+     "name": "Spain",
+     "n": 3
+    },
+    {
+     "code": "gr",
+     "name": "Greece",
+     "n": 1
+    },
+    {
+     "code": "tr",
+     "name": "Turkey",
+     "n": 1
+    }
+   ],
+   "cutShare": null,
+   "removedSinceStart": 1,
+   "vatPaid": null,
+   "hist": [
+    {
+     "lo": 100000,
+     "hi": 120000,
+     "n": 7
+    },
+    {
+     "lo": 120000,
+     "hi": 140000,
+     "n": 5
+    },
+    {
+     "lo": 140000,
+     "hi": 160000,
+     "n": 8
+    },
+    {
+     "lo": 160000,
+     "hi": 180000,
+     "n": 3
+    }
+   ],
+   "perFoot": 2960
+  },
+  {
+   "slug": "jeanneau-sun-odyssey-36i",
+   "mk": "jeanneau|36i odyssey sun",
+   "make": "Jeanneau",
+   "model": "Sun Odyssey 36i",
+   "name": "Jeanneau Sun Odyssey 36i",
+   "multi": false,
+   "n": 23,
+   "median": 76000,
+   "p25": 63000,
+   "p75": 89000,
+   "yearFrom": 2006,
+   "yearTo": 2012,
+   "len": 36,
+   "byYear": [
+    {
+     "years": "2006–2012",
+     "n": 23,
+     "median": 76000,
+     "p25": 63000,
+     "p75": 89000
+    }
+   ],
+   "countries": [
+    {
+     "code": "gr",
+     "name": "Greece",
+     "n": 8
+    },
+    {
+     "code": "hr",
+     "name": "Croatia",
+     "n": 7
+    },
+    {
+     "code": "fr",
+     "name": "France",
+     "n": 4
+    },
+    {
+     "code": "tr",
+     "name": "Turkey",
+     "n": 2
+    },
+    {
+     "code": "es",
+     "name": "Spain",
+     "n": 1
+    },
+    {
+     "code": "it",
+     "name": "Italy",
+     "n": 1
+    }
+   ],
+   "cutShare": null,
+   "removedSinceStart": 1,
+   "vatPaid": null,
+   "hist": [
+    {
+     "lo": 40000,
+     "hi": 50000,
+     "n": 3
+    },
+    {
+     "lo": 50000,
+     "hi": 60000,
+     "n": 2
+    },
+    {
+     "lo": 60000,
+     "hi": 70000,
+     "n": 4
+    },
+    {
+     "lo": 70000,
+     "hi": 80000,
+     "n": 3
+    },
+    {
+     "lo": 80000,
+     "hi": 90000,
+     "n": 6
+    },
+    {
+     "lo": 90000,
+     "hi": 100000,
+     "n": 5
+    }
+   ],
+   "perFoot": 2110
+  },
+  {
+   "slug": "jeanneau-sun-odyssey-45-2",
+   "mk": "jeanneau|45.2 odyssey sun",
+   "make": "Jeanneau",
+   "model": "Sun Odyssey 45.2",
+   "name": "Jeanneau Sun Odyssey 45.2",
+   "multi": false,
+   "n": 23,
+   "median": 105000,
+   "p25": 90000,
+   "p75": 115000,
+   "yearFrom": 1997,
+   "yearTo": 2003,
+   "len": 45,
+   "byYear": [
+    {
+     "years": "1997–2003",
+     "n": 23,
+     "median": 105000,
+     "p25": 90000,
+     "p75": 115000
+    }
+   ],
+   "countries": [
+    {
+     "code": "fr",
+     "name": "France",
+     "n": 7
+    },
+    {
+     "code": "gr",
+     "name": "Greece",
+     "n": 7
+    },
+    {
+     "code": "it",
+     "name": "Italy",
+     "n": 6
+    },
+    {
+     "code": "es",
+     "name": "Spain",
+     "n": 2
+    },
+    {
+     "code": "hr",
+     "name": "Croatia",
+     "n": 1
+    }
+   ],
+   "cutShare": null,
+   "removedSinceStart": 1,
+   "vatPaid": null,
+   "hist": [
+    {
+     "lo": 70000,
+     "hi": 80000,
+     "n": 2
+    },
+    {
+     "lo": 80000,
+     "hi": 90000,
+     "n": 4
+    },
+    {
+     "lo": 90000,
+     "hi": 100000,
+     "n": 4
+    },
+    {
+     "lo": 100000,
+     "hi": 110000,
+     "n": 5
+    },
+    {
+     "lo": 110000,
+     "hi": 120000,
+     "n": 8
+    }
+   ],
+   "perFoot": 2330
+  },
+  {
+   "slug": "hanse-460",
+   "mk": "hanse|460",
+   "make": "Hanse",
+   "model": "460",
+   "name": "Hanse 460",
+   "multi": false,
+   "n": 23,
+   "median": 415000,
+   "p25": 387000,
+   "p75": 439000,
+   "yearFrom": 2022,
+   "yearTo": 2026,
+   "len": 48,
+   "byYear": [
+    {
+     "years": "2022–2026",
+     "n": 23,
+     "median": 415000,
+     "p25": 387000,
+     "p75": 439000
+    }
+   ],
+   "countries": [
+    {
+     "code": "hr",
+     "name": "Croatia",
+     "n": 19
+    },
+    {
+     "code": "it",
+     "name": "Italy",
+     "n": 2
+    },
+    {
+     "code": "tr",
+     "name": "Turkey",
+     "n": 2
+    }
+   ],
+   "cutShare": null,
+   "removedSinceStart": 1,
+   "vatPaid": null,
+   "hist": [
+    {
+     "lo": 350000,
+     "hi": 400000,
+     "n": 8
+    },
+    {
+     "lo": 400000,
+     "hi": 450000,
+     "n": 10
+    },
+    {
+     "lo": 450000,
+     "hi": 500000,
+     "n": 1
+    },
+    {
+     "lo": 500000,
+     "hi": 550000,
+     "n": 1
+    },
+    {
+     "lo": 550000,
+     "hi": 600000,
+     "n": 3
+    }
+   ],
+   "perFoot": 8650
+  },
+  {
+   "slug": "beneteau-oceanis-41",
+   "mk": "beneteau|41 oceanis",
+   "make": "Beneteau",
+   "model": "Oceanis 41",
+   "name": "Beneteau Oceanis 41",
+   "multi": false,
+   "n": 22,
+   "median": 152000,
+   "p25": 135000,
+   "p75": 174000,
+   "yearFrom": 2012,
+   "yearTo": 2015,
+   "len": 41,
+   "byYear": [
+    {
+     "years": "2012–2015",
+     "n": 21,
+     "median": 155000,
+     "p25": 135000,
+     "p75": 174000
+    }
+   ],
+   "countries": [
+    {
+     "code": "fr",
+     "name": "France",
+     "n": 8
+    },
+    {
+     "code": "hr",
+     "name": "Croatia",
+     "n": 6
+    },
+    {
+     "code": "gr",
+     "name": "Greece",
+     "n": 5
+    },
+    {
+     "code": "es",
+     "name": "Spain",
+     "n": 2
+    },
+    {
+     "code": "it",
+     "name": "Italy",
+     "n": 1
+    }
+   ],
+   "cutShare": null,
+   "removedSinceStart": 2,
+   "vatPaid": null,
+   "hist": [
+    {
+     "lo": 120000,
+     "hi": 140000,
+     "n": 8
+    },
+    {
+     "lo": 140000,
+     "hi": 160000,
+     "n": 4
+    },
+    {
+     "lo": 160000,
+     "hi": 180000,
+     "n": 8
+    },
+    {
+     "lo": 180000,
+     "hi": 200000,
+     "n": 2
+    }
+   ],
+   "perFoot": 3710
+  },
+  {
+   "slug": "bavaria-c42",
+   "mk": "bavaria|c42",
+   "make": "Bavaria",
+   "model": "C42",
+   "name": "Bavaria C42",
+   "multi": false,
+   "n": 20,
+   "median": 279000,
+   "p25": 234000,
+   "p75": 298000,
+   "yearFrom": 2020,
+   "yearTo": 2025,
+   "len": 41,
+   "byYear": [
+    {
+     "years": "2020–2025",
+     "n": 20,
+     "median": 279000,
+     "p25": 234000,
+     "p75": 298000
+    }
+   ],
+   "countries": [
+    {
+     "code": "es",
+     "name": "Spain",
+     "n": 9
+    },
+    {
+     "code": "gr",
+     "name": "Greece",
+     "n": 5
+    },
+    {
+     "code": "hr",
+     "name": "Croatia",
+     "n": 5
+    },
+    {
+     "code": "it",
+     "name": "Italy",
+     "n": 1
+    }
+   ],
+   "cutShare": null,
+   "removedSinceStart": 2,
+   "vatPaid": null,
+   "hist": [
+    {
+     "lo": 175000,
+     "hi": 200000,
+     "n": 2
+    },
+    {
+     "lo": 200000,
+     "hi": 225000,
+     "n": 2
+    },
+    {
+     "lo": 225000,
+     "hi": 250000,
+     "n": 5
+    },
+    {
+     "lo": 250000,
+     "hi": 275000,
+     "n": 1
+    },
+    {
+     "lo": 275000,
+     "hi": 300000,
+     "n": 6
+    },
+    {
+     "lo": 300000,
+     "hi": 325000,
+     "n": 3
+    },
+    {
+     "lo": 325000,
+     "hi": 350000,
+     "n": 1
+    }
+   ],
+   "perFoot": 6800
+  },
+  {
+   "slug": "bavaria-38",
+   "mk": "bavaria|38",
+   "make": "Bavaria",
+   "model": "38",
+   "name": "Bavaria 38",
+   "multi": false,
+   "n": 19,
+   "median": 71000,
+   "p25": 56000,
+   "p75": 85000,
+   "yearFrom": 1987,
+   "yearTo": 2008,
+   "len": 39,
+   "byYear": [
+    {
+     "years": "1987–2008",
+     "n": 19,
+     "median": 71000,
+     "p25": 56000,
+     "p75": 85000
+    }
+   ],
+   "countries": [
+    {
+     "code": "gr",
+     "name": "Greece",
+     "n": 7
+    },
+    {
+     "code": "fr",
+     "name": "France",
+     "n": 4
+    },
+    {
+     "code": "it",
+     "name": "Italy",
+     "n": 4
+    },
+    {
+     "code": "es",
+     "name": "Spain",
+     "n": 3
+    },
+    {
+     "code": "hr",
+     "name": "Croatia",
+     "n": 1
+    }
+   ],
+   "cutShare": null,
+   "removedSinceStart": 5,
+   "vatPaid": null,
+   "hist": [
+    {
+     "lo": 40000,
+     "hi": 50000,
+     "n": 2
+    },
+    {
+     "lo": 50000,
+     "hi": 60000,
+     "n": 5
+    },
+    {
+     "lo": 60000,
+     "hi": 70000,
+     "n": 2
+    },
+    {
+     "lo": 70000,
+     "hi": 80000,
+     "n": 2
+    },
+    {
+     "lo": 80000,
+     "hi": 90000,
+     "n": 6
+    },
+    {
+     "lo": 90000,
+     "hi": 100000,
+     "n": 2
+    }
+   ],
+   "perFoot": 1820
+  },
+  {
+   "slug": "beneteau-oceanis-411-clipper",
+   "mk": "beneteau|411 clipper oceanis",
+   "make": "Beneteau",
+   "model": "Oceanis 411 Clipper",
+   "name": "Beneteau Oceanis 411 Clipper",
+   "multi": false,
+   "n": 19,
+   "median": 84000,
+   "p25": 76000,
+   "p75": 99000,
+   "yearFrom": 1998,
+   "yearTo": 2003,
+   "len": 41,
+   "byYear": [
+    {
+     "years": "1998–2003",
+     "n": 19,
+     "median": 84000,
+     "p25": 76000,
+     "p75": 99000
+    }
+   ],
+   "countries": [
+    {
+     "code": "fr",
+     "name": "France",
+     "n": 9
+    },
+    {
+     "code": "gr",
+     "name": "Greece",
+     "n": 4
+    },
+    {
+     "code": "hr",
+     "name": "Croatia",
+     "n": 3
+    },
+    {
+     "code": "it",
+     "name": "Italy",
+     "n": 2
+    },
+    {
+     "code": "es",
+     "name": "Spain",
+     "n": 1
+    }
+   ],
+   "cutShare": null,
+   "removedSinceStart": 2,
+   "vatPaid": null,
+   "hist": [
+    {
+     "lo": 60000,
+     "hi": 70000,
+     "n": 1
+    },
+    {
+     "lo": 70000,
+     "hi": 80000,
+     "n": 5
+    },
+    {
+     "lo": 80000,
+     "hi": 90000,
+     "n": 7
+    },
+    {
+     "lo": 90000,
+     "hi": 100000,
+     "n": 3
+    },
+    {
+     "lo": 100000,
+     "hi": 110000,
+     "n": 1
+    },
+    {
+     "lo": 110000,
+     "hi": 120000,
+     "n": 2
+    }
+   ],
+   "perFoot": 2050
+  },
+  {
+   "slug": "elan-impression-40",
+   "mk": "elan|40 impression",
+   "make": "Elan",
+   "model": "Impression 40",
+   "name": "Elan Impression 40",
+   "multi": false,
+   "n": 19,
+   "median": 150000,
+   "p25": 141000,
+   "p75": 167000,
+   "yearFrom": 2015,
+   "yearTo": 2019,
+   "len": 39,
+   "byYear": [
+    {
+     "years": "2015–2019",
+     "n": 19,
+     "median": 150000,
+     "p25": 141000,
+     "p75": 167000
+    }
+   ],
+   "countries": [
+    {
+     "code": "hr",
+     "name": "Croatia",
+     "n": 17
+    },
+    {
+     "code": "es",
+     "name": "Spain",
+     "n": 1
+    },
+    {
+     "code": "fr",
+     "name": "France",
+     "n": 1
+    }
+   ],
+   "cutShare": null,
+   "removedSinceStart": 2,
+   "vatPaid": null,
+   "hist": [
+    {
+     "lo": 100000,
+     "hi": 120000,
+     "n": 2
+    },
+    {
+     "lo": 120000,
+     "hi": 140000,
+     "n": 3
+    },
+    {
+     "lo": 140000,
+     "hi": 160000,
+     "n": 7
+    },
+    {
+     "lo": 160000,
+     "hi": 180000,
+     "n": 4
+    },
+    {
+     "lo": 180000,
+     "hi": 200000,
+     "n": 3
+    }
+   ],
+   "perFoot": 3850
+  },
+  {
+   "slug": "excess-11",
+   "mk": "excess|11",
+   "make": "Excess",
+   "model": "11",
+   "name": "Excess 11",
+   "multi": true,
+   "n": 19,
+   "median": 399000,
+   "p25": 338000,
+   "p75": 462000,
+   "yearFrom": 2021,
+   "yearTo": 2026,
+   "len": 38,
+   "byYear": [
+    {
+     "years": "2021–2026",
+     "n": 19,
+     "median": 399000,
+     "p25": 338000,
+     "p75": 462000
+    }
+   ],
+   "countries": [
+    {
+     "code": "fr",
+     "name": "France",
+     "n": 7
+    },
+    {
+     "code": "gr",
+     "name": "Greece",
+     "n": 4
+    },
+    {
+     "code": "es",
+     "name": "Spain",
+     "n": 2
+    },
+    {
+     "code": "hr",
+     "name": "Croatia",
+     "n": 2
+    },
+    {
+     "code": "it",
+     "name": "Italy",
+     "n": 2
+    },
+    {
+     "code": "tr",
+     "name": "Turkey",
+     "n": 2
+    }
+   ],
+   "cutShare": null,
+   "removedSinceStart": 4,
+   "vatPaid": null,
+   "hist": [
+    {
+     "lo": 300000,
+     "hi": 350000,
+     "n": 6
+    },
+    {
+     "lo": 350000,
+     "hi": 400000,
+     "n": 4
+    },
+    {
+     "lo": 400000,
+     "hi": 450000,
+     "n": 2
+    },
+    {
+     "lo": 450000,
+     "hi": 500000,
+     "n": 4
+    },
+    {
+     "lo": 500000,
+     "hi": 550000,
+     "n": 3
+    }
+   ],
+   "perFoot": 10500
+  },
+  {
+   "slug": "lagoon-52-f",
+   "mk": "lagoon|52 f",
+   "make": "Lagoon",
+   "model": "52 F",
+   "name": "Lagoon 52 F",
+   "multi": true,
+   "n": 19,
+   "median": 854000,
+   "p25": 754000,
+   "p75": 1036000,
+   "yearFrom": 2014,
+   "yearTo": 2021,
+   "len": 52,
+   "byYear": [
+    {
+     "years": "2014–2021",
+     "n": 19,
+     "median": 854000,
+     "p25": 754000,
+     "p75": 1036000
+    }
+   ],
+   "countries": [
+    {
+     "code": "gr",
+     "name": "Greece",
+     "n": 7
+    },
+    {
+     "code": "it",
+     "name": "Italy",
+     "n": 5
+    },
+    {
+     "code": "hr",
+     "name": "Croatia",
+     "n": 3
+    },
+    {
+     "code": "es",
+     "name": "Spain",
+     "n": 2
+    },
+    {
+     "code": "tr",
+     "name": "Turkey",
+     "n": 2
+    }
+   ],
+   "cutShare": null,
+   "removedSinceStart": 0,
+   "vatPaid": null,
+   "hist": [
+    {
+     "lo": 600000,
+     "hi": 700000,
+     "n": 4
+    },
+    {
+     "lo": 700000,
+     "hi": 800000,
+     "n": 1
+    },
+    {
+     "lo": 800000,
+     "hi": 900000,
+     "n": 5
+    },
+    {
+     "lo": 900000,
+     "hi": 1000000,
+     "n": 4
+    },
+    {
+     "lo": 1000000,
+     "hi": 1100000,
+     "n": 1
+    },
+    {
+     "lo": 1100000,
+     "hi": 1200000,
+     "n": 1
+    },
+    {
+     "lo": 1200000,
+     "hi": 1300000,
+     "n": 3
+    }
+   ],
+   "perFoot": 16420
+  },
+  {
+   "slug": "bavaria-44",
+   "mk": "bavaria|44",
+   "make": "Bavaria",
+   "model": "44",
+   "name": "Bavaria 44",
+   "multi": false,
+   "n": 19,
+   "median": 95000,
+   "p25": 79000,
+   "p75": 105000,
+   "yearFrom": 1993,
+   "yearTo": 2004,
+   "len": 45,
+   "byYear": [
+    {
+     "years": "1993–2004",
+     "n": 19,
+     "median": 95000,
+     "p25": 79000,
+     "p75": 105000
+    }
+   ],
+   "countries": [
+    {
+     "code": "fr",
+     "name": "France",
+     "n": 8
+    },
+    {
+     "code": "hr",
+     "name": "Croatia",
+     "n": 6
+    },
+    {
+     "code": "gr",
+     "name": "Greece",
+     "n": 2
+    },
+    {
+     "code": "it",
+     "name": "Italy",
+     "n": 2
+    },
+    {
+     "code": "tr",
+     "name": "Turkey",
+     "n": 1
+    }
+   ],
+   "cutShare": null,
+   "removedSinceStart": 1,
+   "vatPaid": null,
+   "hist": [
+    {
+     "lo": 60000,
+     "hi": 70000,
+     "n": 1
+    },
+    {
+     "lo": 70000,
+     "hi": 80000,
+     "n": 6
+    },
+    {
+     "lo": 80000,
+     "hi": 90000,
+     "n": 2
+    },
+    {
+     "lo": 90000,
+     "hi": 100000,
+     "n": 4
+    },
+    {
+     "lo": 100000,
+     "hi": 110000,
+     "n": 5
+    },
+    {
+     "lo": 110000,
+     "hi": 120000,
+     "n": 1
+    }
+   ],
+   "perFoot": 2110
+  },
+  {
+   "slug": "jeanneau-sun-odyssey-449",
+   "mk": "jeanneau|449 odyssey sun",
+   "make": "Jeanneau",
+   "model": "Sun Odyssey 449",
+   "name": "Jeanneau Sun Odyssey 449",
+   "multi": false,
+   "n": 19,
+   "median": 176000,
+   "p25": 167000,
+   "p75": 195000,
+   "yearFrom": 2016,
+   "yearTo": 2019,
+   "len": 45,
+   "byYear": [
+    {
+     "years": "2016–2019",
+     "n": 19,
+     "median": 176000,
+     "p25": 167000,
+     "p75": 195000
+    }
+   ],
+   "countries": [
+    {
+     "code": "hr",
+     "name": "Croatia",
+     "n": 12
+    },
+    {
+     "code": "it",
+     "name": "Italy",
+     "n": 3
+    },
+    {
+     "code": "fr",
+     "name": "France",
+     "n": 2
+    },
+    {
+     "code": "gr",
+     "name": "Greece",
+     "n": 2
+    }
+   ],
+   "cutShare": null,
+   "removedSinceStart": 0,
+   "vatPaid": null,
+   "hist": [
+    {
+     "lo": 140000,
+     "hi": 160000,
+     "n": 1
+    },
+    {
+     "lo": 160000,
+     "hi": 180000,
+     "n": 9
+    },
+    {
+     "lo": 180000,
+     "hi": 200000,
+     "n": 5
+    },
+    {
+     "lo": 200000,
+     "hi": 220000,
+     "n": 4
+    }
+   ],
+   "perFoot": 3910
+  },
+  {
+   "slug": "jeanneau-sun-odyssey-519",
+   "mk": "jeanneau|519 odyssey sun",
+   "make": "Jeanneau",
+   "model": "Sun Odyssey 519",
+   "name": "Jeanneau Sun Odyssey 519",
+   "multi": false,
+   "n": 19,
+   "median": 243000,
+   "p25": 221000,
+   "p75": 278000,
+   "yearFrom": 2016,
+   "yearTo": 2021,
+   "len": 52,
+   "byYear": [
+    {
+     "years": "2016–2021",
+     "n": 19,
+     "median": 243000,
+     "p25": 221000,
+     "p75": 278000
+    }
+   ],
+   "countries": [
+    {
+     "code": "hr",
+     "name": "Croatia",
+     "n": 7
+    },
+    {
+     "code": "it",
+     "name": "Italy",
+     "n": 5
+    },
+    {
+     "code": "gr",
+     "name": "Greece",
+     "n": 4
+    },
+    {
+     "code": "fr",
+     "name": "France",
+     "n": 3
+    }
+   ],
+   "cutShare": null,
+   "removedSinceStart": 0,
+   "vatPaid": null,
+   "hist": [
+    {
+     "lo": 175000,
+     "hi": 200000,
+     "n": 2
+    },
+    {
+     "lo": 200000,
+     "hi": 225000,
+     "n": 5
+    },
+    {
+     "lo": 225000,
+     "hi": 250000,
+     "n": 5
+    },
+    {
+     "lo": 250000,
+     "hi": 275000,
+     "n": 1
+    },
+    {
+     "lo": 275000,
+     "hi": 300000,
+     "n": 4
+    },
+    {
+     "lo": 300000,
+     "hi": 325000,
+     "n": 2
+    }
+   ],
+   "perFoot": 4670
+  },
+  {
+   "slug": "lagoon-51",
+   "mk": "lagoon|51",
+   "make": "Lagoon",
+   "model": "51",
+   "name": "Lagoon 51",
+   "multi": true,
+   "n": 19,
+   "median": 1294000,
+   "p25": 1238000,
+   "p75": 1494000,
+   "yearFrom": 2022,
+   "yearTo": 2026,
+   "len": 51,
+   "byYear": [
+    {
+     "years": "2022–2026",
+     "n": 18,
+     "median": 1294000,
+     "p25": 1238000,
+     "p75": 1528000
+    }
+   ],
+   "countries": [
+    {
+     "code": "hr",
+     "name": "Croatia",
+     "n": 12
+    },
+    {
+     "code": "gr",
+     "name": "Greece",
+     "n": 3
+    },
+    {
+     "code": "fr",
+     "name": "France",
+     "n": 2
+    },
+    {
+     "code": "tr",
+     "name": "Turkey",
+     "n": 2
+    }
+   ],
+   "cutShare": null,
+   "removedSinceStart": 0,
+   "vatPaid": null,
+   "hist": [
+    {
+     "lo": 1000000,
+     "hi": 1200000,
+     "n": 2
+    },
+    {
+     "lo": 1200000,
+     "hi": 1400000,
+     "n": 11
+    },
+    {
+     "lo": 1400000,
+     "hi": 1600000,
+     "n": 6
+    }
+   ],
+   "perFoot": 25370
+  },
+  {
+   "slug": "bavaria-c38",
+   "mk": "bavaria|c38",
+   "make": "Bavaria",
+   "model": "C38",
+   "name": "Bavaria C38",
+   "multi": false,
+   "n": 18,
+   "median": 209000,
+   "p25": 195000,
+   "p75": 261000,
+   "yearFrom": 2022,
+   "yearTo": 2026,
+   "len": 37,
+   "byYear": [
+    {
+     "years": "2022–2026",
+     "n": 18,
+     "median": 209000,
+     "p25": 195000,
+     "p75": 261000
+    }
+   ],
+   "countries": [
+    {
+     "code": "hr",
+     "name": "Croatia",
+     "n": 11
+    },
+    {
+     "code": "es",
+     "name": "Spain",
+     "n": 4
+    },
+    {
+     "code": "fr",
+     "name": "France",
+     "n": 3
+    }
+   ],
+   "cutShare": null,
+   "removedSinceStart": 0,
+   "vatPaid": null,
+   "hist": [
+    {
+     "lo": 175000,
+     "hi": 200000,
+     "n": 5
+    },
+    {
+     "lo": 200000,
+     "hi": 225000,
+     "n": 5
+    },
+    {
+     "lo": 225000,
+     "hi": 250000,
+     "n": 2
+    },
+    {
+     "lo": 250000,
+     "hi": 275000,
+     "n": 2
+    },
+    {
+     "lo": 275000,
+     "hi": 300000,
+     "n": 1
+    },
+    {
+     "lo": 300000,
+     "hi": 325000,
+     "n": 0
+    },
+    {
+     "lo": 325000,
+     "hi": 350000,
+     "n": 3
+    }
+   ],
+   "perFoot": 5650
+  },
+  {
+   "slug": "beneteau-oceanis-54",
+   "mk": "beneteau|54 oceanis",
+   "make": "Beneteau",
+   "model": "Oceanis 54",
+   "name": "Beneteau Oceanis 54",
+   "multi": false,
+   "n": 18,
+   "median": 255000,
+   "p25": 217000,
+   "p75": 714000,
+   "yearFrom": 2009,
+   "yearTo": 2025,
+   "len": 54,
+   "byYear": [
+    {
+     "years": "2009–2025",
+     "n": 18,
+     "median": 255000,
+     "p25": 217000,
+     "p75": 714000
+    }
+   ],
+   "countries": [
+    {
+     "code": "gr",
+     "name": "Greece",
+     "n": 6
+    },
+    {
+     "code": "fr",
+     "name": "France",
+     "n": 4
+    },
+    {
+     "code": "it",
+     "name": "Italy",
+     "n": 3
+    },
+    {
+     "code": "es",
+     "name": "Spain",
+     "n": 2
+    },
+    {
+     "code": "hr",
+     "name": "Croatia",
+     "n": 1
+    },
+    {
+     "code": "mt",
+     "name": "Malta",
+     "n": 1
+    },
+    {
+     "code": "tr",
+     "name": "Turkey",
+     "n": 1
+    }
+   ],
+   "cutShare": null,
+   "removedSinceStart": 2,
+   "vatPaid": null,
+   "hist": [
+    {
+     "lo": 200000,
+     "hi": 300000,
+     "n": 12
+    },
+    {
+     "lo": 300000,
+     "hi": 400000,
+     "n": 0
+    },
+    {
+     "lo": 400000,
+     "hi": 500000,
+     "n": 0
+    },
+    {
+     "lo": 500000,
+     "hi": 600000,
+     "n": 0
+    },
+    {
+     "lo": 600000,
+     "hi": 700000,
+     "n": 1
+    },
+    {
+     "lo": 700000,
+     "hi": 800000,
+     "n": 1
+    },
+    {
+     "lo": 800000,
+     "hi": 900000,
+     "n": 2
+    },
+    {
+     "lo": 900000,
+     "hi": 1000000,
+     "n": 2
+    }
+   ],
+   "perFoot": 4720
+  },
+  {
+   "slug": "dufour-460",
+   "mk": "dufour|460",
+   "make": "Dufour",
+   "model": "460",
+   "name": "Dufour 460",
+   "multi": false,
+   "n": 18,
+   "median": 161000,
+   "p25": 156000,
+   "p75": 168000,
+   "yearFrom": 2016,
+   "yearTo": 2019,
+   "len": 46,
+   "byYear": [
+    {
+     "years": "2016–2019",
+     "n": 18,
+     "median": 161000,
+     "p25": 156000,
+     "p75": 168000
+    }
+   ],
+   "countries": [
+    {
+     "code": "fr",
+     "name": "France",
+     "n": 9
+    },
+    {
+     "code": "hr",
+     "name": "Croatia",
+     "n": 5
+    },
+    {
+     "code": "gr",
+     "name": "Greece",
+     "n": 3
+    },
+    {
+     "code": "it",
+     "name": "Italy",
+     "n": 1
+    }
+   ],
+   "cutShare": null,
+   "removedSinceStart": 0,
+   "vatPaid": null,
+   "hist": [
+    {
+     "lo": 140000,
+     "hi": 160000,
+     "n": 9
+    },
+    {
+     "lo": 160000,
+     "hi": 180000,
+     "n": 6
+    },
+    {
+     "lo": 180000,
+     "hi": 200000,
+     "n": 3
+    }
+   ],
+   "perFoot": 3500
+  },
+  {
+   "slug": "hanse-455",
+   "mk": "hanse|455",
+   "make": "Hanse",
+   "model": "455",
+   "name": "Hanse 455",
+   "multi": false,
+   "n": 18,
+   "median": 184000,
+   "p25": 179000,
+   "p75": 238000,
+   "yearFrom": 2016,
+   "yearTo": 2018,
+   "len": 46,
+   "byYear": [
+    {
+     "years": "2016–2018",
+     "n": 18,
+     "median": 184000,
+     "p25": 179000,
+     "p75": 238000
+    }
+   ],
+   "countries": [
+    {
+     "code": "hr",
+     "name": "Croatia",
+     "n": 13
+    },
+    {
+     "code": "gr",
+     "name": "Greece",
+     "n": 4
+    },
+    {
+     "code": "fr",
+     "name": "France",
+     "n": 1
+    }
+   ],
+   "cutShare": null,
+   "removedSinceStart": 2,
+   "vatPaid": null,
+   "hist": [
+    {
+     "lo": 150000,
+     "hi": 175000,
+     "n": 2
+    },
+    {
+     "lo": 175000,
+     "hi": 200000,
+     "n": 8
+    },
+    {
+     "lo": 200000,
+     "hi": 225000,
+     "n": 3
+    },
+    {
+     "lo": 225000,
+     "hi": 250000,
+     "n": 2
+    },
+    {
+     "lo": 250000,
+     "hi": 275000,
+     "n": 1
+    },
+    {
+     "lo": 275000,
+     "hi": 300000,
+     "n": 0
+    },
+    {
+     "lo": 300000,
+     "hi": 325000,
+     "n": 1
+    },
+    {
+     "lo": 325000,
+     "hi": 350000,
+     "n": 1
+    }
+   ],
+   "perFoot": 4000
+  },
+  {
+   "slug": "bavaria-cruiser-41",
+   "mk": "bavaria|41 cruiser",
+   "make": "Bavaria",
+   "model": "41 Cruiser",
+   "name": "Bavaria Cruiser 41",
+   "multi": false,
+   "n": 18,
+   "median": 113000,
+   "p25": 99000,
+   "p75": 123000,
+   "yearFrom": 2004,
+   "yearTo": 2020,
+   "len": 41,
+   "byYear": [
+    {
+     "years": "2004–2020",
+     "n": 18,
+     "median": 113000,
+     "p25": 99000,
+     "p75": 123000
+    }
+   ],
+   "countries": [
+    {
+     "code": "hr",
+     "name": "Croatia",
+     "n": 10
+    },
+    {
+     "code": "gr",
+     "name": "Greece",
+     "n": 7
+    },
+    {
+     "code": "tr",
+     "name": "Turkey",
+     "n": 1
+    }
+   ],
+   "cutShare": null,
+   "removedSinceStart": 0,
+   "vatPaid": null,
+   "hist": [
+    {
+     "lo": 80000,
+     "hi": 100000,
+     "n": 6
+    },
+    {
+     "lo": 100000,
+     "hi": 120000,
+     "n": 7
+    },
+    {
+     "lo": 120000,
+     "hi": 140000,
+     "n": 1
+    },
+    {
+     "lo": 140000,
+     "hi": 160000,
+     "n": 2
+    },
+    {
+     "lo": 160000,
+     "hi": 180000,
+     "n": 1
+    },
+    {
+     "lo": 180000,
+     "hi": 200000,
+     "n": 1
+    }
+   ],
+   "perFoot": 2760
+  },
+  {
+   "slug": "dufour-385-grand-large",
+   "mk": "dufour|385 grand large",
+   "make": "Dufour",
+   "model": "385 Grand Large",
+   "name": "Dufour 385 Grand Large",
+   "multi": false,
+   "n": 17,
+   "median": 80000,
+   "p25": 77000,
+   "p75": 95000,
+   "yearFrom": 2004,
+   "yearTo": 2008,
+   "len": 39,
+   "byYear": [
+    {
+     "years": "2004–2008",
+     "n": 17,
+     "median": 80000,
+     "p25": 77000,
+     "p75": 95000
+    }
+   ],
+   "countries": [
+    {
+     "code": "fr",
+     "name": "France",
+     "n": 8
+    },
+    {
+     "code": "gr",
+     "name": "Greece",
+     "n": 3
+    },
+    {
+     "code": "it",
+     "name": "Italy",
+     "n": 3
+    },
+    {
+     "code": "es",
+     "name": "Spain",
+     "n": 2
+    },
+    {
+     "code": "cy",
+     "name": "Cyprus",
+     "n": 1
+    }
+   ],
+   "cutShare": null,
+   "removedSinceStart": 3,
+   "vatPaid": null,
+   "hist": [
+    {
+     "lo": 60000,
+     "hi": 70000,
+     "n": 2
+    },
+    {
+     "lo": 70000,
+     "hi": 80000,
+     "n": 6
+    },
+    {
+     "lo": 80000,
+     "hi": 90000,
+     "n": 2
+    },
+    {
+     "lo": 90000,
+     "hi": 100000,
+     "n": 5
+    },
+    {
+     "lo": 100000,
+     "hi": 110000,
+     "n": 2
+    }
+   ],
+   "perFoot": 2050
+  },
+  {
+   "slug": "beneteau-oceanis-35-1",
+   "mk": "beneteau|35.1 oceanis",
+   "make": "Beneteau",
+   "model": "Oceanis 35.1",
+   "name": "Beneteau Oceanis 35.1",
+   "multi": false,
+   "n": 17,
+   "median": 123000,
+   "p25": 115000,
+   "p75": 135000,
+   "yearFrom": 2017,
+   "yearTo": 2021,
+   "len": 34,
+   "byYear": [
+    {
+     "years": "2017–2021",
+     "n": 17,
+     "median": 123000,
+     "p25": 115000,
+     "p75": 135000
+    }
+   ],
+   "countries": [
+    {
+     "code": "fr",
+     "name": "France",
+     "n": 12
+    },
+    {
+     "code": "hr",
+     "name": "Croatia",
+     "n": 2
+    },
+    {
+     "code": "it",
+     "name": "Italy",
+     "n": 2
+    },
+    {
+     "code": "es",
+     "name": "Spain",
+     "n": 1
+    }
+   ],
+   "cutShare": null,
+   "removedSinceStart": 2,
+   "vatPaid": null,
+   "hist": [
+    {
+     "lo": 100000,
+     "hi": 120000,
+     "n": 8
+    },
+    {
+     "lo": 120000,
+     "hi": 140000,
+     "n": 7
+    },
+    {
+     "lo": 140000,
+     "hi": 160000,
+     "n": 0
+    },
+    {
+     "lo": 160000,
+     "hi": 180000,
+     "n": 0
+    },
+    {
+     "lo": 180000,
+     "hi": 200000,
+     "n": 2
+    }
+   ],
+   "perFoot": 3620
+  },
+  {
+   "slug": "beneteau-oceanis-393-clipper",
+   "mk": "beneteau|393 clipper oceanis",
+   "make": "Beneteau",
+   "model": "Oceanis Clipper 393",
+   "name": "Beneteau Oceanis 393 Clipper",
+   "multi": false,
+   "n": 17,
+   "median": 79000,
+   "p25": 75000,
+   "p75": 83000,
+   "yearFrom": 2001,
+   "yearTo": 2006,
+   "len": 39,
+   "byYear": [
+    {
+     "years": "2001–2006",
+     "n": 17,
+     "median": 79000,
+     "p25": 75000,
+     "p75": 83000
+    }
+   ],
+   "countries": [
+    {
+     "code": "gr",
+     "name": "Greece",
+     "n": 7
+    },
+    {
+     "code": "fr",
+     "name": "France",
+     "n": 6
+    },
+    {
+     "code": "it",
+     "name": "Italy",
+     "n": 3
+    },
+    {
+     "code": "es",
+     "name": "Spain",
+     "n": 1
+    }
+   ],
+   "cutShare": null,
+   "removedSinceStart": 2,
+   "vatPaid": null,
+   "hist": [
+    {
+     "lo": 60000,
+     "hi": 70000,
+     "n": 2
+    },
+    {
+     "lo": 70000,
+     "hi": 80000,
+     "n": 8
+    },
+    {
+     "lo": 80000,
+     "hi": 90000,
+     "n": 7
+    }
+   ],
+   "perFoot": 2030
+  },
+  {
+   "slug": "hanse-588",
+   "mk": "hanse|588",
+   "make": "Hanse",
+   "model": "588",
+   "name": "Hanse 588",
+   "multi": false,
+   "n": 17,
+   "median": 595000,
+   "p25": 535000,
+   "p75": 648000,
+   "yearFrom": 2017,
+   "yearTo": 2024,
+   "len": 56,
+   "byYear": [
+    {
+     "years": "2017–2024",
+     "n": 17,
+     "median": 595000,
+     "p25": 535000,
+     "p75": 648000
+    }
+   ],
+   "countries": [
+    {
+     "code": "hr",
+     "name": "Croatia",
+     "n": 8
+    },
+    {
+     "code": "it",
+     "name": "Italy",
+     "n": 5
+    },
+    {
+     "code": "fr",
+     "name": "France",
+     "n": 2
+    },
+    {
+     "code": "es",
+     "name": "Spain",
+     "n": 1
+    },
+    {
+     "code": "gr",
+     "name": "Greece",
+     "n": 1
+    }
+   ],
+   "cutShare": null,
+   "removedSinceStart": 0,
+   "vatPaid": null,
+   "hist": [
+    {
+     "lo": 400000,
+     "hi": 500000,
+     "n": 2
+    },
+    {
+     "lo": 500000,
+     "hi": 600000,
+     "n": 7
+    },
+    {
+     "lo": 600000,
+     "hi": 700000,
+     "n": 4
+    },
+    {
+     "lo": 700000,
+     "hi": 800000,
+     "n": 0
+    },
+    {
+     "lo": 800000,
+     "hi": 900000,
+     "n": 0
+    },
+    {
+     "lo": 900000,
+     "hi": 1000000,
+     "n": 1
+    },
+    {
+     "lo": 1000000,
+     "hi": 1100000,
+     "n": 3
+    }
+   ],
+   "perFoot": 10630
+  },
+  {
+   "slug": "jeanneau-sun-odyssey-380",
+   "mk": "jeanneau|380 odyssey sun",
+   "make": "Jeanneau",
+   "model": "Sun Odyssey 380",
+   "name": "Jeanneau Sun Odyssey 380",
+   "multi": false,
+   "n": 17,
+   "median": 244000,
+   "p25": 230000,
+   "p75": 250000,
+   "yearFrom": 2023,
+   "yearTo": 2026,
+   "len": 37,
+   "byYear": [
+    {
+     "years": "2023–2026",
+     "n": 17,
+     "median": 244000,
+     "p25": 230000,
+     "p75": 250000
+    }
+   ],
+   "countries": [
+    {
+     "code": "fr",
+     "name": "France",
+     "n": 8
+    },
+    {
+     "code": "hr",
+     "name": "Croatia",
+     "n": 4
+    },
+    {
+     "code": "it",
+     "name": "Italy",
+     "n": 4
+    },
+    {
+     "code": "es",
+     "name": "Spain",
+     "n": 1
+    }
+   ],
+   "cutShare": null,
+   "removedSinceStart": 3,
+   "vatPaid": null,
+   "hist": [
+    {
+     "lo": 225000,
+     "hi": 250000,
+     "n": 13
+    },
+    {
+     "lo": 250000,
+     "hi": 275000,
+     "n": 2
+    },
+    {
+     "lo": 275000,
+     "hi": 300000,
+     "n": 2
+    }
+   ],
+   "perFoot": 6590
+  },
+  {
+   "slug": "jeanneau-sun-odyssey-45",
+   "mk": "jeanneau|45 odyssey sun",
+   "make": "Jeanneau",
+   "model": "Sun Odyssey 45",
+   "name": "Jeanneau Sun Odyssey 45",
+   "multi": false,
+   "n": 17,
+   "median": 149000,
+   "p25": 136000,
+   "p75": 157000,
+   "yearFrom": 2000,
+   "yearTo": 2008,
+   "len": 45,
+   "byYear": [
+    {
+     "years": "2000–2008",
+     "n": 17,
+     "median": 149000,
+     "p25": 136000,
+     "p75": 157000
+    }
+   ],
+   "countries": [
+    {
+     "code": "it",
+     "name": "Italy",
+     "n": 7
+    },
+    {
+     "code": "gr",
+     "name": "Greece",
+     "n": 5
+    },
+    {
+     "code": "es",
+     "name": "Spain",
+     "n": 2
+    },
+    {
+     "code": "fr",
+     "name": "France",
+     "n": 2
+    },
+    {
+     "code": "tr",
+     "name": "Turkey",
+     "n": 1
+    }
+   ],
+   "cutShare": null,
+   "removedSinceStart": 0,
+   "vatPaid": null,
+   "hist": [
+    {
+     "lo": 100000,
+     "hi": 120000,
+     "n": 1
+    },
+    {
+     "lo": 120000,
+     "hi": 140000,
+     "n": 6
+    },
+    {
+     "lo": 140000,
+     "hi": 160000,
+     "n": 8
+    },
+    {
+     "lo": 160000,
+     "hi": 180000,
+     "n": 2
+    }
+   ],
+   "perFoot": 3310
+  },
+  {
+   "slug": "jeanneau-sun-odyssey-54-ds",
+   "mk": "jeanneau|54 ds odyssey sun",
+   "make": "Jeanneau",
+   "model": "Sun Odyssey 54 DS",
+   "name": "Jeanneau Sun Odyssey 54 DS",
+   "multi": false,
+   "n": 17,
+   "median": 237000,
+   "p25": 179000,
+   "p75": 260000,
+   "yearFrom": 2003,
+   "yearTo": 2016,
+   "len": 54,
+   "byYear": [
+    {
+     "years": "2003–2016",
+     "n": 17,
+     "median": 237000,
+     "p25": 179000,
+     "p75": 260000
+    }
+   ],
+   "countries": [
+    {
+     "code": "gr",
+     "name": "Greece",
+     "n": 5
+    },
+    {
+     "code": "es",
+     "name": "Spain",
+     "n": 4
+    },
+    {
+     "code": "hr",
+     "name": "Croatia",
+     "n": 4
+    },
+    {
+     "code": "it",
+     "name": "Italy",
+     "n": 3
+    },
+    {
+     "code": "tr",
+     "name": "Turkey",
+     "n": 1
+    }
+   ],
+   "cutShare": null,
+   "removedSinceStart": 2,
+   "vatPaid": null,
+   "hist": [
+    {
+     "lo": 125000,
+     "hi": 150000,
+     "n": 1
+    },
+    {
+     "lo": 150000,
+     "hi": 175000,
+     "n": 3
+    },
+    {
+     "lo": 175000,
+     "hi": 200000,
+     "n": 2
+    },
+    {
+     "lo": 200000,
+     "hi": 225000,
+     "n": 2
+    },
+    {
+     "lo": 225000,
+     "hi": 250000,
+     "n": 3
+    },
+    {
+     "lo": 250000,
+     "hi": 275000,
+     "n": 3
+    },
+    {
+     "lo": 275000,
+     "hi": 300000,
+     "n": 3
+    }
+   ],
+   "perFoot": 4390
+  },
+  {
+   "slug": "bavaria-36",
+   "mk": "bavaria|36",
+   "make": "Bavaria",
+   "model": "36",
+   "name": "Bavaria 36",
+   "multi": false,
+   "n": 17,
+   "median": 58000,
+   "p25": 57000,
+   "p75": 68000,
+   "yearFrom": 1998,
+   "yearTo": 2012,
+   "len": 36,
+   "byYear": [
+    {
+     "years": "1998–2012",
+     "n": 17,
+     "median": 58000,
+     "p25": 57000,
+     "p75": 68000
+    }
+   ],
+   "countries": [
+    {
+     "code": "gr",
+     "name": "Greece",
+     "n": 6
+    },
+    {
+     "code": "fr",
+     "name": "France",
+     "n": 5
+    },
+    {
+     "code": "it",
+     "name": "Italy",
+     "n": 4
+    },
+    {
+     "code": "hr",
+     "name": "Croatia",
+     "n": 2
+    }
+   ],
+   "cutShare": null,
+   "removedSinceStart": 3,
+   "vatPaid": null,
+   "hist": [
+    {
+     "lo": 40000,
+     "hi": 50000,
+     "n": 3
+    },
+    {
+     "lo": 50000,
+     "hi": 60000,
+     "n": 6
+    },
+    {
+     "lo": 60000,
+     "hi": 70000,
+     "n": 7
+    },
+    {
+     "lo": 70000,
+     "hi": 80000,
+     "n": 1
+    }
+   ],
+   "perFoot": 1610
+  },
+  {
+   "slug": "hanse-508",
+   "mk": "hanse|508",
+   "make": "Hanse",
+   "model": "508",
+   "name": "Hanse 508",
+   "multi": false,
+   "n": 17,
+   "median": 353000,
+   "p25": 334000,
+   "p75": 397000,
+   "yearFrom": 2019,
+   "yearTo": 2023,
+   "len": 51,
+   "byYear": [
+    {
+     "years": "2019–2023",
+     "n": 17,
+     "median": 353000,
+     "p25": 334000,
+     "p75": 397000
+    }
+   ],
+   "countries": [
+    {
+     "code": "hr",
+     "name": "Croatia",
+     "n": 10
+    },
+    {
+     "code": "gr",
+     "name": "Greece",
+     "n": 5
+    },
+    {
+     "code": "fr",
+     "name": "France",
+     "n": 1
+    },
+    {
+     "code": "it",
+     "name": "Italy",
+     "n": 1
+    }
+   ],
+   "cutShare": null,
+   "removedSinceStart": 0,
+   "vatPaid": null,
+   "hist": [
+    {
+     "lo": 300000,
+     "hi": 350000,
+     "n": 8
+    },
+    {
+     "lo": 350000,
+     "hi": 400000,
+     "n": 5
+    },
+    {
+     "lo": 400000,
+     "hi": 450000,
+     "n": 4
+    }
+   ],
+   "perFoot": 6920
+  },
+  {
+   "slug": "elan-impression-45-1",
+   "mk": "elan|45.1 impression",
+   "make": "Elan",
+   "model": "Impression 45.1",
+   "name": "Elan Impression 45.1",
+   "multi": false,
+   "n": 17,
+   "median": 216000,
+   "p25": 200000,
+   "p75": 249000,
+   "yearFrom": 2020,
+   "yearTo": 2022,
+   "len": 45,
+   "byYear": [
+    {
+     "years": "2020–2022",
+     "n": 17,
+     "median": 216000,
+     "p25": 200000,
+     "p75": 249000
+    }
+   ],
+   "countries": [
+    {
+     "code": "hr",
+     "name": "Croatia",
+     "n": 15
+    },
+    {
+     "code": "it",
+     "name": "Italy",
+     "n": 1
+    },
+    {
+     "code": "tr",
+     "name": "Turkey",
+     "n": 1
+    }
+   ],
+   "cutShare": null,
+   "removedSinceStart": 0,
+   "vatPaid": null,
+   "hist": [
+    {
+     "lo": 175000,
+     "hi": 200000,
+     "n": 2
+    },
+    {
+     "lo": 200000,
+     "hi": 225000,
+     "n": 9
+    },
+    {
+     "lo": 225000,
+     "hi": 250000,
+     "n": 2
+    },
+    {
+     "lo": 250000,
+     "hi": 275000,
+     "n": 1
+    },
+    {
+     "lo": 275000,
+     "hi": 300000,
+     "n": 3
+    }
+   ],
+   "perFoot": 4800
+  },
+  {
+   "slug": "beneteau-oceanis-423-clipper",
+   "mk": "beneteau|423 clipper oceanis",
+   "make": "Beneteau",
+   "model": "Oceanis Clipper 423",
+   "name": "Beneteau Oceanis 423 Clipper",
+   "multi": false,
+   "n": 16,
+   "median": 99000,
+   "p25": 96000,
+   "p75": 109000,
+   "yearFrom": 2003,
+   "yearTo": 2006,
+   "len": 43,
+   "byYear": [
+    {
+     "years": "2003–2006",
+     "n": 16,
+     "median": 99000,
+     "p25": 96000,
+     "p75": 109000
+    }
+   ],
+   "countries": [
+    {
+     "code": "fr",
+     "name": "France",
+     "n": 6
+    },
+    {
+     "code": "it",
+     "name": "Italy",
+     "n": 5
+    },
+    {
+     "code": "gr",
+     "name": "Greece",
+     "n": 2
+    },
+    {
+     "code": "cy",
+     "name": "Cyprus",
+     "n": 1
+    },
+    {
+     "code": "es",
+     "name": "Spain",
+     "n": 1
+    },
+    {
+     "code": "hr",
+     "name": "Croatia",
+     "n": 1
+    }
+   ],
+   "cutShare": null,
+   "removedSinceStart": 0,
+   "vatPaid": null,
+   "hist": [
+    {
+     "lo": 70000,
+     "hi": 80000,
+     "n": 2
+    },
+    {
+     "lo": 80000,
+     "hi": 90000,
+     "n": 2
+    },
+    {
+     "lo": 90000,
+     "hi": 100000,
+     "n": 5
+    },
+    {
+     "lo": 100000,
+     "hi": 110000,
+     "n": 4
+    },
+    {
+     "lo": 110000,
+     "hi": 120000,
+     "n": 1
+    },
+    {
+     "lo": 120000,
+     "hi": 130000,
+     "n": 2
+    }
+   ],
+   "perFoot": 2300
+  },
+  {
+   "slug": "beneteau-50",
+   "mk": "beneteau|50",
+   "make": "Beneteau",
+   "model": "50",
+   "name": "Beneteau 50",
+   "multi": false,
+   "n": 16,
+   "median": 135000,
+   "p25": 122000,
+   "p75": 139000,
+   "yearFrom": 1995,
+   "yearTo": 2005,
+   "len": 50,
+   "byYear": [
+    {
+     "years": "1995–2005",
+     "n": 16,
+     "median": 135000,
+     "p25": 122000,
+     "p75": 139000
+    }
+   ],
+   "countries": [
+    {
+     "code": "fr",
+     "name": "France",
+     "n": 8
+    },
+    {
+     "code": "es",
+     "name": "Spain",
+     "n": 3
+    },
+    {
+     "code": "it",
+     "name": "Italy",
+     "n": 3
+    },
+    {
+     "code": "gr",
+     "name": "Greece",
+     "n": 1
+    },
+    {
+     "code": "hr",
+     "name": "Croatia",
+     "n": 1
+    }
+   ],
+   "cutShare": null,
+   "removedSinceStart": 0,
+   "vatPaid": null,
+   "hist": [
+    {
+     "lo": 100000,
+     "hi": 120000,
+     "n": 3
+    },
+    {
+     "lo": 120000,
+     "hi": 140000,
+     "n": 10
+    },
+    {
+     "lo": 140000,
+     "hi": 160000,
+     "n": 2
+    },
+    {
+     "lo": 160000,
+     "hi": 180000,
+     "n": 1
+    }
+   ],
+   "perFoot": 2700
+  },
+  {
+   "slug": "beneteau-oceanis-55",
+   "mk": "beneteau|55 oceanis",
+   "make": "Beneteau",
+   "model": "Oceanis 55",
+   "name": "Beneteau Oceanis 55",
+   "multi": false,
+   "n": 16,
+   "median": 395000,
+   "p25": 320000,
+   "p75": 443000,
+   "yearFrom": 2015,
+   "yearTo": 2017,
+   "len": 55,
+   "byYear": [
+    {
+     "years": "2015–2017",
+     "n": 16,
+     "median": 395000,
+     "p25": 320000,
+     "p75": 443000
+    }
+   ],
+   "countries": [
+    {
+     "code": "es",
+     "name": "Spain",
+     "n": 7
+    },
+    {
+     "code": "gr",
+     "name": "Greece",
+     "n": 3
+    },
+    {
+     "code": "fr",
+     "name": "France",
+     "n": 2
+    },
+    {
+     "code": "hr",
+     "name": "Croatia",
+     "n": 2
+    },
+    {
+     "code": "it",
+     "name": "Italy",
+     "n": 1
+    },
+    {
+     "code": "tr",
+     "name": "Turkey",
+     "n": 1
+    }
+   ],
+   "cutShare": null,
+   "removedSinceStart": 0,
+   "vatPaid": null,
+   "hist": [
+    {
+     "lo": 200000,
+     "hi": 250000,
+     "n": 3
+    },
+    {
+     "lo": 250000,
+     "hi": 300000,
+     "n": 0
+    },
+    {
+     "lo": 300000,
+     "hi": 350000,
+     "n": 3
+    },
+    {
+     "lo": 350000,
+     "hi": 400000,
+     "n": 2
+    },
+    {
+     "lo": 400000,
+     "hi": 450000,
+     "n": 4
+    },
+    {
+     "lo": 450000,
+     "hi": 500000,
+     "n": 4
+    }
+   ],
+   "perFoot": 7180
+  },
+  {
+   "slug": "fountaine-pajot-saona-47",
+   "mk": "fountaine pajot|saona 47",
+   "make": "Fountaine Pajot",
+   "model": "Saona 47",
+   "name": "Fountaine Pajot Saona 47",
+   "multi": true,
+   "n": 16,
+   "median": 789000,
+   "p25": 743000,
+   "p75": 902000,
+   "yearFrom": 2018,
+   "yearTo": 2020,
+   "len": 46,
+   "byYear": [
+    {
+     "years": "2018–2020",
+     "n": 16,
+     "median": 789000,
+     "p25": 743000,
+     "p75": 902000
+    }
+   ],
+   "countries": [
+    {
+     "code": "hr",
+     "name": "Croatia",
+     "n": 7
+    },
+    {
+     "code": "gr",
+     "name": "Greece",
+     "n": 6
+    },
+    {
+     "code": "es",
+     "name": "Spain",
+     "n": 2
+    },
+    {
+     "code": "fr",
+     "name": "France",
+     "n": 1
+    }
+   ],
+   "cutShare": null,
+   "removedSinceStart": 0,
+   "vatPaid": null,
+   "hist": [
+    {
+     "lo": 600000,
+     "hi": 700000,
+     "n": 2
+    },
+    {
+     "lo": 700000,
+     "hi": 800000,
+     "n": 6
+    },
+    {
+     "lo": 800000,
+     "hi": 900000,
+     "n": 4
+    },
+    {
+     "lo": 900000,
+     "hi": 1000000,
+     "n": 2
+    },
+    {
+     "lo": 1000000,
+     "hi": 1100000,
+     "n": 0
+    },
+    {
+     "lo": 1100000,
+     "hi": 1200000,
+     "n": 2
+    }
+   ],
+   "perFoot": 17150
+  },
+  {
+   "slug": "jeanneau-sun-odyssey-37",
+   "mk": "jeanneau|37 odyssey sun",
+   "make": "Jeanneau",
+   "model": "Sun Odyssey 37",
+   "name": "Jeanneau Sun Odyssey 37",
+   "multi": false,
+   "n": 16,
+   "median": 62000,
+   "p25": 57000,
+   "p75": 69000,
+   "yearFrom": 1994,
+   "yearTo": 2006,
+   "len": 37,
+   "byYear": [
+    {
+     "years": "1994–2006",
+     "n": 16,
+     "median": 62000,
+     "p25": 57000,
+     "p75": 69000
+    }
+   ],
+   "countries": [
+    {
+     "code": "fr",
+     "name": "France",
+     "n": 7
+    },
+    {
+     "code": "gr",
+     "name": "Greece",
+     "n": 3
+    },
+    {
+     "code": "it",
+     "name": "Italy",
+     "n": 2
+    },
+    {
+     "code": "tr",
+     "name": "Turkey",
+     "n": 2
+    },
+    {
+     "code": "es",
+     "name": "Spain",
+     "n": 1
+    },
+    {
+     "code": "hr",
+     "name": "Croatia",
+     "n": 1
+    }
+   ],
+   "cutShare": null,
+   "removedSinceStart": 1,
+   "vatPaid": null,
+   "hist": [
+    {
+     "lo": 50000,
+     "hi": 60000,
+     "n": 8
+    },
+    {
+     "lo": 60000,
+     "hi": 70000,
+     "n": 6
+    },
+    {
+     "lo": 70000,
+     "hi": 80000,
+     "n": 2
+    }
+   ],
+   "perFoot": 1680
+  },
+  {
+   "slug": "beneteau-oceanis-31",
+   "mk": "beneteau|31 oceanis",
+   "make": "Beneteau",
+   "model": "Oceanis 31",
+   "name": "Beneteau Oceanis 31",
+   "multi": false,
+   "n": 16,
+   "median": 66000,
+   "p25": 61000,
+   "p75": 80000,
+   "yearFrom": 2008,
+   "yearTo": 2020,
+   "len": 32,
+   "byYear": [
+    {
+     "years": "2008–2020",
+     "n": 16,
+     "median": 66000,
+     "p25": 61000,
+     "p75": 80000
+    }
+   ],
+   "countries": [
+    {
+     "code": "fr",
+     "name": "France",
+     "n": 12
+    },
+    {
+     "code": "it",
+     "name": "Italy",
+     "n": 3
+    },
+    {
+     "code": "gr",
+     "name": "Greece",
+     "n": 1
+    }
+   ],
+   "cutShare": null,
+   "removedSinceStart": 2,
+   "vatPaid": null,
+   "hist": [
+    {
+     "lo": 40000,
+     "hi": 50000,
+     "n": 1
+    },
+    {
+     "lo": 50000,
+     "hi": 60000,
+     "n": 2
+    },
+    {
+     "lo": 60000,
+     "hi": 70000,
+     "n": 8
+    },
+    {
+     "lo": 70000,
+     "hi": 80000,
+     "n": 1
+    },
+    {
+     "lo": 80000,
+     "hi": 90000,
+     "n": 2
+    },
+    {
+     "lo": 90000,
+     "hi": 100000,
+     "n": 2
+    }
+   ],
+   "perFoot": 2060
+  },
+  {
+   "slug": "jeanneau-53",
+   "mk": "jeanneau|53",
+   "make": "Jeanneau",
+   "model": "53",
+   "name": "Jeanneau 53",
+   "multi": false,
+   "n": 16,
+   "median": 231000,
+   "p25": 227000,
+   "p75": 240000,
+   "yearFrom": 2010,
+   "yearTo": 2014,
+   "len": 52,
+   "byYear": [
+    {
+     "years": "2010–2014",
+     "n": 16,
+     "median": 231000,
+     "p25": 227000,
+     "p75": 240000
+    }
+   ],
+   "countries": [
+    {
+     "code": "it",
+     "name": "Italy",
+     "n": 6
+    },
+    {
+     "code": "gr",
+     "name": "Greece",
+     "n": 5
+    },
+    {
+     "code": "fr",
+     "name": "France",
+     "n": 4
+    },
+    {
+     "code": "hr",
+     "name": "Croatia",
+     "n": 1
+    }
+   ],
+   "cutShare": null,
+   "removedSinceStart": 1,
+   "vatPaid": null,
+   "hist": [
+    {
+     "lo": 175000,
+     "hi": 200000,
+     "n": 2
+    },
+    {
+     "lo": 200000,
+     "hi": 225000,
+     "n": 2
+    },
+    {
+     "lo": 225000,
+     "hi": 250000,
+     "n": 9
+    },
+    {
+     "lo": 250000,
+     "hi": 275000,
+     "n": 2
+    },
+    {
+     "lo": 275000,
+     "hi": 300000,
+     "n": 1
+    }
+   ],
+   "perFoot": 4440
+  },
+  {
+   "slug": "bali-4-1",
+   "mk": "bali|4.1",
+   "make": "Bali",
+   "model": "4.1",
+   "name": "Bali 4.1",
+   "multi": true,
+   "n": 15,
+   "median": 388000,
+   "p25": 344000,
+   "p75": 426000,
+   "yearFrom": 2018,
+   "yearTo": 2020,
+   "len": 40,
+   "byYear": [
+    {
+     "years": "2018–2020",
+     "n": 15,
+     "median": 388000,
+     "p25": 344000,
+     "p75": 426000
+    }
+   ],
+   "countries": [
+    {
+     "code": "hr",
+     "name": "Croatia",
+     "n": 7
+    },
+    {
+     "code": "gr",
+     "name": "Greece",
+     "n": 3
+    },
+    {
+     "code": "it",
+     "name": "Italy",
+     "n": 3
+    },
+    {
+     "code": "es",
+     "name": "Spain",
+     "n": 1
+    },
+    {
+     "code": "tr",
+     "name": "Turkey",
+     "n": 1
+    }
+   ],
+   "cutShare": null,
+   "removedSinceStart": 0,
+   "vatPaid": null,
+   "hist": [
+    {
+     "lo": 300000,
+     "hi": 350000,
+     "n": 5
+    },
+    {
+     "lo": 350000,
+     "hi": 400000,
+     "n": 4
+    },
+    {
+     "lo": 400000,
+     "hi": 450000,
+     "n": 3
+    },
+    {
+     "lo": 450000,
+     "hi": 500000,
+     "n": 3
+    }
+   ],
+   "perFoot": 9700
+  },
+  {
+   "slug": "bavaria-56-cruiser",
+   "mk": "bavaria|56 cruiser",
+   "make": "Bavaria",
+   "model": "56 Cruiser",
+   "name": "Bavaria 56 Cruiser",
+   "multi": false,
+   "n": 15,
+   "median": 250000,
+   "p25": 162000,
+   "p75": 274000,
+   "yearFrom": 2013,
+   "yearTo": 2016,
+   "len": 55,
+   "byYear": [
+    {
+     "years": "2013–2016",
+     "n": 15,
+     "median": 250000,
+     "p25": 162000,
+     "p75": 274000
+    }
+   ],
+   "countries": [
+    {
+     "code": "hr",
+     "name": "Croatia",
+     "n": 10
+    },
+    {
+     "code": "gr",
+     "name": "Greece",
+     "n": 3
+    },
+    {
+     "code": "es",
+     "name": "Spain",
+     "n": 1
+    },
+    {
+     "code": "it",
+     "name": "Italy",
+     "n": 1
+    }
+   ],
+   "cutShare": null,
+   "removedSinceStart": 0,
+   "vatPaid": null,
+   "hist": [
+    {
+     "lo": 150000,
+     "hi": 175000,
+     "n": 5
+    },
+    {
+     "lo": 175000,
+     "hi": 200000,
+     "n": 1
+    },
+    {
+     "lo": 200000,
+     "hi": 225000,
+     "n": 1
+    },
+    {
+     "lo": 225000,
+     "hi": 250000,
+     "n": 1
+    },
+    {
+     "lo": 250000,
+     "hi": 275000,
+     "n": 3
+    },
+    {
+     "lo": 275000,
+     "hi": 300000,
+     "n": 4
+    }
+   ],
+   "perFoot": 4550
+  },
+  {
+   "slug": "grand-soleil-45",
+   "mk": "grand soleil|45",
+   "make": "Grand Soleil",
+   "model": "45",
+   "name": "Grand Soleil 45",
+   "multi": false,
+   "n": 15,
+   "median": 152000,
+   "p25": 102000,
+   "p75": 172000,
+   "yearFrom": 1989,
+   "yearTo": 2024,
+   "len": 46,
+   "byYear": [
+    {
+     "years": "1989–2024",
+     "n": 15,
+     "median": 152000,
+     "p25": 102000,
+     "p75": 172000
+    }
+   ],
+   "countries": [
+    {
+     "code": "it",
+     "name": "Italy",
+     "n": 7
+    },
+    {
+     "code": "fr",
+     "name": "France",
+     "n": 4
+    },
+    {
+     "code": "gr",
+     "name": "Greece",
+     "n": 2
+    },
+    {
+     "code": "es",
+     "name": "Spain",
+     "n": 1
+    },
+    {
+     "code": "hr",
+     "name": "Croatia",
+     "n": 1
+    }
+   ],
+   "cutShare": null,
+   "removedSinceStart": 0,
+   "vatPaid": null,
+   "hist": [
+    {
+     "lo": 80000,
+     "hi": 100000,
+     "n": 4
+    },
+    {
+     "lo": 100000,
+     "hi": 120000,
+     "n": 2
+    },
+    {
+     "lo": 120000,
+     "hi": 140000,
+     "n": 0
+    },
+    {
+     "lo": 140000,
+     "hi": 160000,
+     "n": 2
+    },
+    {
+     "lo": 160000,
+     "hi": 180000,
+     "n": 4
+    },
+    {
+     "lo": 180000,
+     "hi": 200000,
+     "n": 2
+    },
+    {
+     "lo": 200000,
+     "hi": 220000,
+     "n": 1
+    }
+   ],
+   "perFoot": 3300
+  },
+  {
+   "slug": "beneteau-oceanis-30-1",
+   "mk": "beneteau|30.1 oceanis",
+   "make": "Beneteau",
+   "model": "Oceanis 30.1",
+   "name": "Beneteau Oceanis 30.1",
+   "multi": false,
+   "n": 15,
+   "median": 122000,
+   "p25": 114000,
+   "p75": 140000,
+   "yearFrom": 2020,
+   "yearTo": 2025,
+   "len": 31,
+   "byYear": [
+    {
+     "years": "2020–2025",
+     "n": 15,
+     "median": 122000,
+     "p25": 114000,
+     "p75": 140000
+    }
+   ],
+   "countries": [
+    {
+     "code": "fr",
+     "name": "France",
+     "n": 12
+    },
+    {
+     "code": "it",
+     "name": "Italy",
+     "n": 2
+    },
+    {
+     "code": "tr",
+     "name": "Turkey",
+     "n": 1
+    }
+   ],
+   "cutShare": null,
+   "removedSinceStart": 1,
+   "vatPaid": null,
+   "hist": [
+    {
+     "lo": 80000,
+     "hi": 100000,
+     "n": 2
+    },
+    {
+     "lo": 100000,
+     "hi": 120000,
+     "n": 5
+    },
+    {
+     "lo": 120000,
+     "hi": 140000,
+     "n": 5
+    },
+    {
+     "lo": 140000,
+     "hi": 160000,
+     "n": 3
+    }
+   ],
+   "perFoot": 3940
+  },
+  {
+   "slug": "dufour-382-grand-large",
+   "mk": "dufour|382 grand large",
+   "make": "Dufour",
+   "model": "382 Grand Large",
+   "name": "Dufour 382 Grand Large",
+   "multi": false,
+   "n": 15,
+   "median": 118000,
+   "p25": 103000,
+   "p75": 134000,
+   "yearFrom": 2015,
+   "yearTo": 2019,
+   "len": 37,
+   "byYear": [
+    {
+     "years": "2015–2019",
+     "n": 15,
+     "median": 118000,
+     "p25": 103000,
+     "p75": 134000
+    }
+   ],
+   "countries": [
+    {
+     "code": "hr",
+     "name": "Croatia",
+     "n": 10
+    },
+    {
+     "code": "fr",
+     "name": "France",
+     "n": 3
+    },
+    {
+     "code": "it",
+     "name": "Italy",
+     "n": 1
+    },
+    {
+     "code": "tr",
+     "name": "Turkey",
+     "n": 1
+    }
+   ],
+   "cutShare": null,
+   "removedSinceStart": 3,
+   "vatPaid": null,
+   "hist": [
+    {
+     "lo": 60000,
+     "hi": 80000,
+     "n": 1
+    },
+    {
+     "lo": 80000,
+     "hi": 100000,
+     "n": 2
+    },
+    {
+     "lo": 100000,
+     "hi": 120000,
+     "n": 5
+    },
+    {
+     "lo": 120000,
+     "hi": 140000,
+     "n": 4
+    },
+    {
+     "lo": 140000,
+     "hi": 160000,
+     "n": 1
+    },
+    {
+     "lo": 160000,
+     "hi": 180000,
+     "n": 2
+    }
+   ],
+   "perFoot": 3190
+  }
+ ],
+ "priceHist": {
+  "mono": [
+   {
+    "lo": 0,
+    "hi": 25000,
+    "n": 223
+   },
+   {
+    "lo": 25000,
+    "hi": 50000,
+    "n": 510
+   },
+   {
+    "lo": 50000,
+    "hi": 75000,
+    "n": 569
+   },
+   {
+    "lo": 75000,
+    "hi": 100000,
+    "n": 682
+   },
+   {
+    "lo": 100000,
+    "hi": 150000,
+    "n": 905
+   },
+   {
+    "lo": 150000,
+    "hi": 200000,
+    "n": 625
+   },
+   {
+    "lo": 200000,
+    "hi": 300000,
+    "n": 807
+   },
+   {
+    "lo": 300000,
+    "hi": 400000,
+    "n": 364
+   },
+   {
+    "lo": 400000,
+    "hi": 600000,
+    "n": 308
+   },
+   {
+    "lo": 600000,
+    "hi": 1000000,
+    "n": 140
+   },
+   {
+    "lo": 1000000,
+    "hi": 2000000,
+    "n": 60
+   },
+   {
+    "lo": 2000000,
+    "hi": 1000000000,
+    "n": 35
+   }
+  ],
+  "multi": [
+   {
+    "lo": 0,
+    "hi": 25000,
+    "n": 0
+   },
+   {
+    "lo": 25000,
+    "hi": 50000,
+    "n": 3
+   },
+   {
+    "lo": 50000,
+    "hi": 75000,
+    "n": 3
+   },
+   {
+    "lo": 75000,
+    "hi": 100000,
+    "n": 11
+   },
+   {
+    "lo": 100000,
+    "hi": 150000,
+    "n": 12
+   },
+   {
+    "lo": 150000,
+    "hi": 200000,
+    "n": 34
+   },
+   {
+    "lo": 200000,
+    "hi": 300000,
+    "n": 105
+   },
+   {
+    "lo": 300000,
+    "hi": 400000,
+    "n": 119
+   },
+   {
+    "lo": 400000,
+    "hi": 600000,
+    "n": 251
+   },
+   {
+    "lo": 600000,
+    "hi": 1000000,
+    "n": 260
+   },
+   {
+    "lo": 1000000,
+    "hi": 2000000,
+    "n": 105
+   },
+   {
+    "lo": 2000000,
+    "hi": 1000000000,
+    "n": 48
+   }
+  ]
+ },
+ "perFoot": [
+  {
+   "code": "fr",
+   "name": "France",
+   "n": 1246,
+   "median": 2380
+  },
+  {
+   "code": "it",
+   "name": "Italy",
+   "n": 655,
+   "median": 2710
+  },
+  {
+   "code": "gr",
+   "name": "Greece",
+   "n": 746,
+   "median": 2760
+  },
+  {
+   "code": "es",
+   "name": "Spain",
+   "n": 421,
+   "median": 2820
+  },
+  {
+   "code": "tr",
+   "name": "Turkey",
+   "n": 115,
+   "median": 3180
+  },
+  {
+   "code": "hr",
+   "name": "Croatia",
+   "n": 843,
+   "median": 3910
+  }
+ ],
+ "lengthCurve": [
+  {
+   "ft": 25,
+   "n": 56,
+   "median": 18000,
+   "p25": 14000,
+   "p75": 32000
+  },
+  {
+   "ft": 27,
+   "n": 59,
+   "median": 28000,
+   "p25": 13000,
+   "p75": 55000
+  },
+  {
+   "ft": 29,
+   "n": 80,
+   "median": 29000,
+   "p25": 21000,
+   "p75": 46000
+  },
+  {
+   "ft": 31,
+   "n": 214,
+   "median": 47000,
+   "p25": 30000,
+   "p75": 79000
+  },
+  {
+   "ft": 33,
+   "n": 344,
+   "median": 65000,
+   "p25": 40000,
+   "p75": 96000
+  },
+  {
+   "ft": 35,
+   "n": 380,
+   "median": 72000,
+   "p25": 49000,
+   "p75": 112000
+  },
+  {
+   "ft": 37,
+   "n": 431,
+   "median": 85000,
+   "p25": 59000,
+   "p75": 131000
+  },
+  {
+   "ft": 39,
+   "n": 481,
+   "median": 99000,
+   "p25": 76000,
+   "p75": 155000
+  },
+  {
+   "ft": 41,
+   "n": 455,
+   "median": 119000,
+   "p25": 79000,
+   "p75": 194000
+  },
+  {
+   "ft": 43,
+   "n": 437,
+   "median": 136000,
+   "p25": 94000,
+   "p75": 243000
+  },
+  {
+   "ft": 45,
+   "n": 481,
+   "median": 159000,
+   "p25": 105000,
+   "p75": 223000
+  },
+  {
+   "ft": 47,
+   "n": 476,
+   "median": 211000,
+   "p25": 149000,
+   "p75": 296000
+  },
+  {
+   "ft": 49,
+   "n": 307,
+   "median": 215000,
+   "p25": 150000,
+   "p75": 299000
+  },
+  {
+   "ft": 51,
+   "n": 239,
+   "median": 219000,
+   "p25": 143000,
+   "p75": 308000
+  },
+  {
+   "ft": 53,
+   "n": 214,
+   "median": 293000,
+   "p25": 216000,
+   "p75": 467000
+  },
+  {
+   "ft": 55,
+   "n": 135,
+   "median": 348000,
+   "p25": 218000,
+   "p75": 494000
+  },
+  {
+   "ft": 57,
+   "n": 89,
+   "median": 475000,
+   "p25": 330000,
+   "p75": 748000
+  },
+  {
+   "ft": 59,
+   "n": 63,
+   "median": 424000,
+   "p25": 337000,
+   "p75": 582000
+  }
+ ],
+ "ageCurve": [
+  {
+   "year": 1975,
+   "n": 21,
+   "median": 45000,
+   "p25": 27000,
+   "p75": 90000
+  },
+  {
+   "year": 1976,
+   "n": 26,
+   "median": 35000,
+   "p25": 25000,
+   "p75": 71000
+  },
+  {
+   "year": 1977,
+   "n": 28,
+   "median": 48000,
+   "p25": 25000,
+   "p75": 70000
+  },
+  {
+   "year": 1978,
+   "n": 34,
+   "median": 33000,
+   "p25": 22000,
+   "p75": 53000
+  },
+  {
+   "year": 1979,
+   "n": 43,
+   "median": 36000,
+   "p25": 15000,
+   "p75": 77000
+  },
+  {
+   "year": 1980,
+   "n": 40,
+   "median": 49000,
+   "p25": 27000,
+   "p75": 77000
+  },
+  {
+   "year": 1981,
+   "n": 43,
+   "median": 65000,
+   "p25": 31000,
+   "p75": 148000
+  },
+  {
+   "year": 1982,
+   "n": 41,
+   "median": 43000,
+   "p25": 28000,
+   "p75": 115000
+  },
+  {
+   "year": 1983,
+   "n": 45,
+   "median": 45000,
+   "p25": 29000,
+   "p75": 68000
+  },
+  {
+   "year": 1984,
+   "n": 47,
+   "median": 40000,
+   "p25": 22000,
+   "p75": 92000
+  },
+  {
+   "year": 1985,
+   "n": 38,
+   "median": 47000,
+   "p25": 29000,
+   "p75": 68000
+  },
+  {
+   "year": 1986,
+   "n": 41,
+   "median": 49000,
+   "p25": 27000,
+   "p75": 155000
+  },
+  {
+   "year": 1987,
+   "n": 55,
+   "median": 55000,
+   "p25": 40000,
+   "p75": 99000
+  },
+  {
+   "year": 1988,
+   "n": 59,
+   "median": 54000,
+   "p25": 38000,
+   "p75": 87000
+  },
+  {
+   "year": 1989,
+   "n": 59,
+   "median": 62000,
+   "p25": 36000,
+   "p75": 79000
+  },
+  {
+   "year": 1990,
+   "n": 75,
+   "median": 69000,
+   "p25": 42000,
+   "p75": 105000
+  },
+  {
+   "year": 1991,
+   "n": 57,
+   "median": 76000,
+   "p25": 60000,
+   "p75": 120000
+  },
+  {
+   "year": 1992,
+   "n": 66,
+   "median": 69000,
+   "p25": 47000,
+   "p75": 117000
+  },
+  {
+   "year": 1993,
+   "n": 52,
+   "median": 82000,
+   "p25": 60000,
+   "p75": 142000
+  },
+  {
+   "year": 1994,
+   "n": 34,
+   "median": 68000,
+   "p25": 44000,
+   "p75": 104000
+  },
+  {
+   "year": 1995,
+   "n": 52,
+   "median": 75000,
+   "p25": 53000,
+   "p75": 119000
+  },
+  {
+   "year": 1996,
+   "n": 43,
+   "median": 90000,
+   "p25": 64000,
+   "p75": 167000
+  },
+  {
+   "year": 1997,
+   "n": 47,
+   "median": 72000,
+   "p25": 38000,
+   "p75": 111000
+  },
+  {
+   "year": 1998,
+   "n": 62,
+   "median": 79000,
+   "p25": 57000,
+   "p75": 121000
+  },
+  {
+   "year": 1999,
+   "n": 74,
+   "median": 76000,
+   "p25": 55000,
+   "p75": 113000
+  },
+  {
+   "year": 2000,
+   "n": 126,
+   "median": 80000,
+   "p25": 54000,
+   "p75": 110000
+  },
+  {
+   "year": 2001,
+   "n": 113,
+   "median": 75000,
+   "p25": 52000,
+   "p75": 115000
+  },
+  {
+   "year": 2002,
+   "n": 151,
+   "median": 95000,
+   "p25": 64000,
+   "p75": 146000
+  },
+  {
+   "year": 2003,
+   "n": 179,
+   "median": 89000,
+   "p25": 65000,
+   "p75": 151000
+  },
+  {
+   "year": 2004,
+   "n": 149,
+   "median": 99000,
+   "p25": 75000,
+   "p75": 138000
+  },
+  {
+   "year": 2005,
+   "n": 155,
+   "median": 100000,
+   "p25": 75000,
+   "p75": 198000
+  },
+  {
+   "year": 2006,
+   "n": 180,
+   "median": 104000,
+   "p25": 69000,
+   "p75": 161000
+  },
+  {
+   "year": 2007,
+   "n": 163,
+   "median": 117000,
+   "p25": 79000,
+   "p75": 159000
+  },
+  {
+   "year": 2008,
+   "n": 194,
+   "median": 115000,
+   "p25": 87000,
+   "p75": 157000
+  },
+  {
+   "year": 2009,
+   "n": 114,
+   "median": 130000,
+   "p25": 94000,
+   "p75": 178000
+  },
+  {
+   "year": 2010,
+   "n": 139,
+   "median": 150000,
+   "p25": 109000,
+   "p75": 220000
+  },
+  {
+   "year": 2011,
+   "n": 126,
+   "median": 148000,
+   "p25": 105000,
+   "p75": 239000
+  },
+  {
+   "year": 2012,
+   "n": 146,
+   "median": 139000,
+   "p25": 102000,
+   "p75": 216000
+  },
+  {
+   "year": 2013,
+   "n": 92,
+   "median": 156000,
+   "p25": 119000,
+   "p75": 219000
+  },
+  {
+   "year": 2014,
+   "n": 98,
+   "median": 159000,
+   "p25": 97000,
+   "p75": 225000
+  },
+  {
+   "year": 2015,
+   "n": 135,
+   "median": 192000,
+   "p25": 145000,
+   "p75": 245000
+  },
+  {
+   "year": 2016,
+   "n": 169,
+   "median": 169000,
+   "p25": 123000,
+   "p75": 226000
+  },
+  {
+   "year": 2017,
+   "n": 206,
+   "median": 180000,
+   "p25": 132000,
+   "p75": 243000
+  },
+  {
+   "year": 2018,
+   "n": 218,
+   "median": 186000,
+   "p25": 137000,
+   "p75": 266000
+  },
+  {
+   "year": 2019,
+   "n": 219,
+   "median": 220000,
+   "p25": 167000,
+   "p75": 296000
+  },
+  {
+   "year": 2020,
+   "n": 189,
+   "median": 263000,
+   "p25": 194000,
+   "p75": 360000
+  },
+  {
+   "year": 2021,
+   "n": 129,
+   "median": 270000,
+   "p25": 206000,
+   "p75": 411000
+  },
+  {
+   "year": 2022,
+   "n": 148,
+   "median": 292000,
+   "p25": 211000,
+   "p75": 440000
+  },
+  {
+   "year": 2023,
+   "n": 190,
+   "median": 318000,
+   "p25": 238000,
+   "p75": 435000
+  },
+  {
+   "year": 2024,
+   "n": 122,
+   "median": 321000,
+   "p25": 232000,
+   "p75": 481000
+  },
+  {
+   "year": 2025,
+   "n": 58,
+   "median": 370000,
+   "p25": 292000,
+   "p75": 467000
+  },
+  {
+   "year": 2026,
+   "n": 23,
+   "median": 406000,
+   "p25": 325000,
+   "p75": 631000
+  }
+ ],
+ "builders": [
+  {
+   "name": "Beneteau",
+   "n": 1039,
+   "median": 130000,
+   "multi": false
+  },
+  {
+   "name": "Jeanneau",
+   "n": 871,
+   "median": 138000,
+   "multi": false
+  },
+  {
+   "name": "Bavaria",
+   "n": 748,
+   "median": 119000,
+   "multi": false
+  },
+  {
+   "name": "Dufour",
+   "n": 485,
+   "median": 140000,
+   "multi": false
+  },
+  {
+   "name": "Lagoon",
+   "n": 478,
+   "median": 529000,
+   "multi": true
+  },
+  {
+   "name": "Hanse",
+   "n": 277,
+   "median": 248000,
+   "multi": false
+  },
+  {
+   "name": "Elan",
+   "n": 168,
+   "median": 170000,
+   "multi": false
+  },
+  {
+   "name": "Bali",
+   "n": 145,
+   "median": 599000,
+   "multi": true
+  },
+  {
+   "name": "Fountaine Pajot",
+   "n": 98,
+   "median": 554000,
+   "multi": true
+  },
+  {
+   "name": "Grand Soleil",
+   "n": 80,
+   "median": 124000,
+   "multi": false
+  },
+  {
+   "name": "X-Yachts",
+   "n": 75,
+   "median": 282000,
+   "multi": false
+  },
+  {
+   "name": "Wauquiez",
+   "n": 51,
+   "median": 75000,
+   "multi": false
+  }
+ ],
+ "mix": [
+  {
+   "code": "fr",
+   "name": "France",
+   "n": 1707,
+   "multi": 126,
+   "vatPaid": 1537,
+   "vatNot": 93
+  },
+  {
+   "code": "hr",
+   "name": "Croatia",
+   "n": 1338,
+   "multi": 296,
+   "vatPaid": 156,
+   "vatNot": 1046
+  },
+  {
+   "code": "gr",
+   "name": "Greece",
+   "n": 1171,
+   "multi": 235,
+   "vatPaid": 406,
+   "vatNot": 509
+  },
+  {
+   "code": "it",
+   "name": "Italy",
+   "n": 992,
+   "multi": 115,
+   "vatPaid": 685,
+   "vatNot": 211
+  },
+  {
+   "code": "es",
+   "name": "Spain",
+   "n": 743,
+   "multi": 126,
+   "vatPaid": 442,
+   "vatNot": 135
+  },
+  {
+   "code": "tr",
+   "name": "Turkey",
+   "n": 202,
+   "multi": 49,
+   "vatPaid": 42,
+   "vatNot": 115
+  }
+ ],
+ "cutHist": [
+  {
+   "lo": 0,
+   "hi": 2.5,
+   "n": 48
+  },
+  {
+   "lo": 2.5,
+   "hi": 5,
+   "n": 104
+  },
+  {
+   "lo": 5,
+   "hi": 7.5,
+   "n": 100
+  },
+  {
+   "lo": 7.5,
+   "hi": 10,
+   "n": 83
+  },
+  {
+   "lo": 10,
+   "hi": 15,
+   "n": 91
+  },
+  {
+   "lo": 15,
+   "hi": 20,
+   "n": 33
+  },
+  {
+   "lo": 20,
+   "hi": 30,
+   "n": 18
+  },
+  {
+   "lo": 30,
+   "hi": 41,
+   "n": 2
+  }
+ ],
+ "countryMore": {
+  "gr": {
+   "models": [
+    {
+     "name": "Bavaria Cruiser 46",
+     "slug": "bavaria-cruiser-46",
+     "n": 27,
+     "median": 180000
+    },
+    {
+     "name": "Lagoon 42",
+     "slug": "lagoon-42",
+     "n": 24,
+     "median": 446000
+    },
+    {
+     "name": "Bavaria 42 Cruiser",
+     "slug": "bavaria-42-cruiser",
+     "n": 15,
+     "median": 95000
+    },
+    {
+     "name": "Beneteau Oceanis 51.1",
+     "slug": "beneteau-oceanis-51-1",
+     "n": 15,
+     "median": 440000
+    },
+    {
+     "name": "Lagoon 380",
+     "slug": "lagoon-380",
+     "n": 14,
+     "median": null
+    },
+    {
+     "name": "Beneteau Oceanis 41.1",
+     "slug": "beneteau-oceanis-41-1",
+     "n": 13,
+     "median": null
+    },
+    {
+     "name": "Beneteau Oceanis 46.1",
+     "slug": "beneteau-oceanis-46-1",
+     "n": 13,
+     "median": null
+    },
+    {
+     "name": "Lagoon 450 F",
+     "slug": "lagoon-450-f",
+     "n": 12,
+     "median": null
+    },
+    {
+     "name": "Bavaria 37 Cruiser",
+     "slug": "bavaria-37-cruiser",
+     "n": 11,
+     "median": null
+    },
+    {
+     "name": "Beneteau Oceanis 40",
+     "slug": "beneteau-oceanis-40",
+     "n": 11,
+     "median": null
+    },
+    {
+     "name": "Jeanneau Sun Odyssey 490",
+     "slug": "jeanneau-sun-odyssey-490",
+     "n": 11,
+     "median": null
+    },
+    {
+     "name": "Bavaria 40 Cruiser",
+     "slug": "bavaria-40-cruiser",
+     "n": 10,
+     "median": null
+    }
+   ],
+   "decades": [
+    {
+     "decade": "before 1980",
+     "n": 30,
+     "median": 49000,
+     "p25": 36000,
+     "p75": 86000
+    },
+    {
+     "decade": "1980s",
+     "n": 94,
+     "median": 56000,
+     "p25": 38000,
+     "p75": 99000
+    },
+    {
+     "decade": "1990s",
+     "n": 110,
+     "median": 78000,
+     "p25": 56000,
+     "p75": 121000
+    },
+    {
+     "decade": "2000s",
+     "n": 315,
+     "median": 111000,
+     "p25": 79000,
+     "p75": 149000
+    },
+    {
+     "decade": "2010s",
+     "n": 269,
+     "median": 198000,
+     "p25": 148000,
+     "p75": 260000
+    },
+    {
+     "decade": "2020s",
+     "n": 114,
+     "median": 301000,
+     "p25": 252000,
+     "p75": 394000
+    }
+   ],
+   "hist": [
+    {
+     "lo": 0,
+     "hi": 25000,
+     "n": 16
+    },
+    {
+     "lo": 25000,
+     "hi": 50000,
+     "n": 92
+    },
+    {
+     "lo": 50000,
+     "hi": 75000,
+     "n": 104
+    },
+    {
+     "lo": 75000,
+     "hi": 100000,
+     "n": 117
+    },
+    {
+     "lo": 100000,
+     "hi": 150000,
+     "n": 182
+    },
+    {
+     "lo": 150000,
+     "hi": 200000,
+     "n": 111
+    },
+    {
+     "lo": 200000,
+     "hi": 300000,
+     "n": 176
+    },
+    {
+     "lo": 300000,
+     "hi": 400000,
+     "n": 62
+    },
+    {
+     "lo": 400000,
+     "hi": 600000,
+     "n": 44
+    },
+    {
+     "lo": 600000,
+     "hi": 1000000,
+     "n": 14
+    },
+    {
+     "lo": 1000000,
+     "hi": 2000000,
+     "n": 10
+    },
+    {
+     "lo": 2000000,
+     "hi": 1000000000,
+     "n": 8
+    }
+   ],
+   "builders": [
+    {
+     "name": "Beneteau",
+     "n": 224
+    },
+    {
+     "name": "Bavaria",
+     "n": 174
+    },
+    {
+     "name": "Jeanneau",
+     "n": 173
+    },
+    {
+     "name": "Lagoon",
+     "n": 122
+    },
+    {
+     "name": "Hanse",
+     "n": 57
+    },
+    {
+     "name": "Dufour",
+     "n": 41
+    },
+    {
+     "name": "Fountaine Pajot",
+     "n": 36
+    },
+    {
+     "name": "Moody",
+     "n": 22
+    }
+   ]
+  },
+  "hr": {
+   "models": [
+    {
+     "name": "Bavaria Cruiser 46",
+     "slug": "bavaria-cruiser-46",
+     "n": 47,
+     "median": 166000
+    },
+    {
+     "name": "Lagoon 42",
+     "slug": "lagoon-42",
+     "n": 37,
+     "median": 520000
+    },
+    {
+     "name": "Bavaria 37 Cruiser",
+     "slug": "bavaria-37-cruiser",
+     "n": 28,
+     "median": 119000
+    },
+    {
+     "name": "Jeanneau Sun Odyssey 440",
+     "slug": "jeanneau-sun-odyssey-440",
+     "n": 28,
+     "median": 266000
+    },
+    {
+     "name": "Bavaria 34 Cruiser",
+     "slug": "bavaria-34-cruiser",
+     "n": 25,
+     "median": 99000
+    },
+    {
+     "name": "Elan Impression 45",
+     "slug": "elan-impression-45",
+     "n": 25,
+     "median": 149000
+    },
+    {
+     "name": "Beneteau Oceanis 46.1",
+     "slug": "beneteau-oceanis-46-1",
+     "n": 24,
+     "median": 349000
+    },
+    {
+     "name": "Lagoon 40",
+     "slug": "lagoon-40",
+     "n": 21,
+     "median": 375000
+    },
+    {
+     "name": "Dufour 460 Grand Large",
+     "slug": "dufour-460-grand-large",
+     "n": 20,
+     "median": 206000
+    },
+    {
+     "name": "Lagoon 450 F",
+     "slug": "lagoon-450-f",
+     "n": 20,
+     "median": 463000
+    },
+    {
+     "name": "Hanse 460",
+     "slug": "hanse-460",
+     "n": 19,
+     "median": 414000
+    },
+    {
+     "name": "Lagoon 46",
+     "slug": "lagoon-46",
+     "n": 19,
+     "median": 785000
+    }
+   ],
+   "decades": [
+    {
+     "decade": "before 1980",
+     "n": 4,
+     "median": null
+    },
+    {
+     "decade": "1980s",
+     "n": 13,
+     "median": null
+    },
+    {
+     "decade": "1990s",
+     "n": 20,
+     "median": 95000,
+     "p25": 64000,
+     "p75": 151000
+    },
+    {
+     "decade": "2000s",
+     "n": 120,
+     "median": 100000,
+     "p25": 71000,
+     "p75": 130000
+    },
+    {
+     "decade": "2010s",
+     "n": 552,
+     "median": 161000,
+     "p25": 111000,
+     "p75": 219000
+    },
+    {
+     "decade": "2020s",
+     "n": 330,
+     "median": 308000,
+     "p25": 235000,
+     "p75": 413000
+    }
+   ],
+   "hist": [
+    {
+     "lo": 0,
+     "hi": 25000,
+     "n": 3
+    },
+    {
+     "lo": 25000,
+     "hi": 50000,
+     "n": 18
+    },
+    {
+     "lo": 50000,
+     "hi": 75000,
+     "n": 50
+    },
+    {
+     "lo": 75000,
+     "hi": 100000,
+     "n": 122
+    },
+    {
+     "lo": 100000,
+     "hi": 150000,
+     "n": 194
+    },
+    {
+     "lo": 150000,
+     "hi": 200000,
+     "n": 179
+    },
+    {
+     "lo": 200000,
+     "hi": 300000,
+     "n": 232
+    },
+    {
+     "lo": 300000,
+     "hi": 400000,
+     "n": 119
+    },
+    {
+     "lo": 400000,
+     "hi": 600000,
+     "n": 90
+    },
+    {
+     "lo": 600000,
+     "hi": 1000000,
+     "n": 27
+    },
+    {
+     "lo": 1000000,
+     "hi": 2000000,
+     "n": 4
+    },
+    {
+     "lo": 2000000,
+     "hi": 1000000000,
+     "n": 4
+    }
+   ],
+   "builders": [
+    {
+     "name": "Bavaria",
+     "n": 264
+    },
+    {
+     "name": "Lagoon",
+     "n": 174
+    },
+    {
+     "name": "Beneteau",
+     "n": 163
+    },
+    {
+     "name": "Jeanneau",
+     "n": 162
+    },
+    {
+     "name": "Elan",
+     "n": 134
+    },
+    {
+     "name": "Hanse",
+     "n": 119
+    },
+    {
+     "name": "Dufour",
+     "n": 115
+    },
+    {
+     "name": "Bali",
+     "n": 59
+    }
+   ]
+  },
+  "tr": {
+   "models": [
+    {
+     "name": "Bavaria Cruiser 46",
+     "slug": "bavaria-cruiser-46",
+     "n": 7,
+     "median": null
+    },
+    {
+     "name": "Bali 4.4",
+     "slug": null,
+     "n": 5,
+     "median": null
+    },
+    {
+     "name": "Dufour 36 Classic",
+     "slug": null,
+     "n": 5,
+     "median": null
+    }
+   ],
+   "decades": [
+    {
+     "decade": "before 1980",
+     "n": 1,
+     "median": null
+    },
+    {
+     "decade": "1980s",
+     "n": 11,
+     "median": null
+    },
+    {
+     "decade": "1990s",
+     "n": 15,
+     "median": 138000,
+     "p25": 92000,
+     "p75": 375000
+    },
+    {
+     "decade": "2000s",
+     "n": 56,
+     "median": 107000,
+     "p25": 75000,
+     "p75": 156000
+    },
+    {
+     "decade": "2010s",
+     "n": 43,
+     "median": 215000,
+     "p25": 179000,
+     "p75": 314000
+    },
+    {
+     "decade": "2020s",
+     "n": 27,
+     "median": 324000,
+     "p25": 261000,
+     "p75": 540000
+    }
+   ],
+   "hist": [
+    {
+     "lo": 0,
+     "hi": 25000,
+     "n": 0
+    },
+    {
+     "lo": 25000,
+     "hi": 50000,
+     "n": 10
+    },
+    {
+     "lo": 50000,
+     "hi": 75000,
+     "n": 10
+    },
+    {
+     "lo": 75000,
+     "hi": 100000,
+     "n": 19
+    },
+    {
+     "lo": 100000,
+     "hi": 150000,
+     "n": 28
+    },
+    {
+     "lo": 150000,
+     "hi": 200000,
+     "n": 20
+    },
+    {
+     "lo": 200000,
+     "hi": 300000,
+     "n": 28
+    },
+    {
+     "lo": 300000,
+     "hi": 400000,
+     "n": 15
+    },
+    {
+     "lo": 400000,
+     "hi": 600000,
+     "n": 13
+    },
+    {
+     "lo": 600000,
+     "hi": 1000000,
+     "n": 7
+    },
+    {
+     "lo": 1000000,
+     "hi": 2000000,
+     "n": 3
+    },
+    {
+     "lo": 2000000,
+     "hi": 1000000000,
+     "n": 0
+    }
+   ],
+   "builders": [
+    {
+     "name": "Beneteau",
+     "n": 32
+    },
+    {
+     "name": "Jeanneau",
+     "n": 32
+    },
+    {
+     "name": "Bavaria",
+     "n": 25
+    },
+    {
+     "name": "Lagoon",
+     "n": 23
+    },
+    {
+     "name": "Bali",
+     "n": 18
+    },
+    {
+     "name": "Dufour",
+     "n": 11
+    },
+    {
+     "name": "Hanse",
+     "n": 10
+    },
+    {
+     "name": "Hallberg-Rassy",
+     "n": 3
+    }
+   ]
+  },
+  "it": {
+   "models": [
+    {
+     "name": "Jeanneau Sun Odyssey 440",
+     "slug": "jeanneau-sun-odyssey-440",
+     "n": 13,
+     "median": null
+    },
+    {
+     "name": "Beneteau Oceanis 46.1",
+     "slug": "beneteau-oceanis-46-1",
+     "n": 12,
+     "median": null
+    },
+    {
+     "name": "Lagoon 42",
+     "slug": "lagoon-42",
+     "n": 9,
+     "median": null
+    },
+    {
+     "name": "Bavaria Cruiser 46",
+     "slug": "bavaria-cruiser-46",
+     "n": 8,
+     "median": null
+    },
+    {
+     "name": "Beneteau Oceanis 473 Clipper",
+     "slug": "beneteau-oceanis-473-clipper",
+     "n": 8,
+     "median": null
+    },
+    {
+     "name": "Beneteau Oceanis 48",
+     "slug": "beneteau-oceanis-48",
+     "n": 8,
+     "median": null
+    },
+    {
+     "name": "Dufour 460 Grand Large",
+     "slug": "dufour-460-grand-large",
+     "n": 8,
+     "median": null
+    },
+    {
+     "name": "Jeanneau Sun Odyssey 410",
+     "slug": "jeanneau-sun-odyssey-410",
+     "n": 8,
+     "median": null
+    },
+    {
+     "name": "Bavaria 42 Cruiser",
+     "slug": "bavaria-42-cruiser",
+     "n": 7,
+     "median": null
+    },
+    {
+     "name": "Bavaria 50 Cruiser",
+     "slug": "bavaria-50-cruiser",
+     "n": 7,
+     "median": null
+    },
+    {
+     "name": "Beneteau Oceanis 45",
+     "slug": "beneteau-oceanis-45",
+     "n": 7,
+     "median": null
+    },
+    {
+     "name": "Grand Soleil 45",
+     "slug": "grand-soleil-45",
+     "n": 7,
+     "median": null
+    }
+   ],
+   "decades": [
+    {
+     "decade": "before 1980",
+     "n": 55,
+     "median": 65000,
+     "p25": 27000,
+     "p75": 109000
+    },
+    {
+     "decade": "1980s",
+     "n": 99,
+     "median": 67000,
+     "p25": 38000,
+     "p75": 125000
+    },
+    {
+     "decade": "1990s",
+     "n": 95,
+     "median": 83000,
+     "p25": 63000,
+     "p75": 120000
+    },
+    {
+     "decade": "2000s",
+     "n": 296,
+     "median": 115000,
+     "p25": 79000,
+     "p75": 175000
+    },
+    {
+     "decade": "2010s",
+     "n": 228,
+     "median": 220000,
+     "p25": 158000,
+     "p75": 293000
+    },
+    {
+     "decade": "2020s",
+     "n": 100,
+     "median": 283000,
+     "p25": 230000,
+     "p75": 513000
+    }
+   ],
+   "hist": [
+    {
+     "lo": 0,
+     "hi": 25000,
+     "n": 26
+    },
+    {
+     "lo": 25000,
+     "hi": 50000,
+     "n": 79
+    },
+    {
+     "lo": 50000,
+     "hi": 75000,
+     "n": 88
+    },
+    {
+     "lo": 75000,
+     "hi": 100000,
+     "n": 138
+    },
+    {
+     "lo": 100000,
+     "hi": 150000,
+     "n": 130
+    },
+    {
+     "lo": 150000,
+     "hi": 200000,
+     "n": 86
+    },
+    {
+     "lo": 200000,
+     "hi": 300000,
+     "n": 156
+    },
+    {
+     "lo": 300000,
+     "hi": 400000,
+     "n": 49
+    },
+    {
+     "lo": 400000,
+     "hi": 600000,
+     "n": 61
+    },
+    {
+     "lo": 600000,
+     "hi": 1000000,
+     "n": 42
+    },
+    {
+     "lo": 1000000,
+     "hi": 2000000,
+     "n": 14
+    },
+    {
+     "lo": 2000000,
+     "hi": 1000000000,
+     "n": 8
+    }
+   ],
+   "builders": [
+    {
+     "name": "Beneteau",
+     "n": 133
+    },
+    {
+     "name": "Jeanneau",
+     "n": 131
+    },
+    {
+     "name": "Bavaria",
+     "n": 89
+    },
+    {
+     "name": "Dufour",
+     "n": 71
+    },
+    {
+     "name": "Lagoon",
+     "n": 60
+    },
+    {
+     "name": "Hanse",
+     "n": 42
+    },
+    {
+     "name": "Grand Soleil",
+     "n": 39
+    },
+    {
+     "name": "Bali",
+     "n": 22
+    }
+   ]
+  },
+  "es": {
+   "models": [
+    {
+     "name": "Lagoon 46",
+     "slug": "lagoon-46",
+     "n": 14,
+     "median": null
+    },
+    {
+     "name": "Bavaria C42",
+     "slug": "bavaria-c42",
+     "n": 9,
+     "median": null
+    },
+    {
+     "name": "Lagoon 42",
+     "slug": "lagoon-42",
+     "n": 9,
+     "median": null
+    },
+    {
+     "name": "Bavaria Vision 42",
+     "slug": null,
+     "n": 8,
+     "median": null
+    },
+    {
+     "name": "Beneteau Oceanis 50",
+     "slug": "beneteau-oceanis-50",
+     "n": 8,
+     "median": null
+    },
+    {
+     "name": "Beneteau Oceanis 51.1",
+     "slug": "beneteau-oceanis-51-1",
+     "n": 7,
+     "median": null
+    },
+    {
+     "name": "Beneteau Oceanis 55",
+     "slug": "beneteau-oceanis-55",
+     "n": 7,
+     "median": null
+    },
+    {
+     "name": "Bavaria 34 Cruiser",
+     "slug": "bavaria-34-cruiser",
+     "n": 6,
+     "median": null
+    },
+    {
+     "name": "Bavaria 50 Cruiser",
+     "slug": "bavaria-50-cruiser",
+     "n": 5,
+     "median": null
+    },
+    {
+     "name": "Beneteau Oceanis 473 Clipper",
+     "slug": "beneteau-oceanis-473-clipper",
+     "n": 5,
+     "median": null
+    },
+    {
+     "name": "Lagoon 380",
+     "slug": "lagoon-380",
+     "n": 5,
+     "median": null
+    },
+    {
+     "name": "Lagoon 40",
+     "slug": "lagoon-40",
+     "n": 5,
+     "median": null
+    }
+   ],
+   "decades": [
+    {
+     "decade": "before 1980",
+     "n": 44,
+     "median": 37000,
+     "p25": 21000,
+     "p75": 121000
+    },
+    {
+     "decade": "1980s",
+     "n": 64,
+     "median": 51000,
+     "p25": 32000,
+     "p75": 92000
+    },
+    {
+     "decade": "1990s",
+     "n": 72,
+     "median": 99000,
+     "p25": 57000,
+     "p75": 176000
+    },
+    {
+     "decade": "2000s",
+     "n": 231,
+     "median": 125000,
+     "p25": 84000,
+     "p75": 225000
+    },
+    {
+     "decade": "2010s",
+     "n": 120,
+     "median": 225000,
+     "p25": 144000,
+     "p75": 340000
+    },
+    {
+     "decade": "2020s",
+     "n": 82,
+     "median": 334000,
+     "p25": 251000,
+     "p75": 552000
+    }
+   ],
+   "hist": [
+    {
+     "lo": 0,
+     "hi": 25000,
+     "n": 37
+    },
+    {
+     "lo": 25000,
+     "hi": 50000,
+     "n": 58
+    },
+    {
+     "lo": 50000,
+     "hi": 75000,
+     "n": 54
+    },
+    {
+     "lo": 75000,
+     "hi": 100000,
+     "n": 73
+    },
+    {
+     "lo": 100000,
+     "hi": 150000,
+     "n": 95
+    },
+    {
+     "lo": 150000,
+     "hi": 200000,
+     "n": 74
+    },
+    {
+     "lo": 200000,
+     "hi": 300000,
+     "n": 76
+    },
+    {
+     "lo": 300000,
+     "hi": 400000,
+     "n": 54
+    },
+    {
+     "lo": 400000,
+     "hi": 600000,
+     "n": 45
+    },
+    {
+     "lo": 600000,
+     "hi": 1000000,
+     "n": 26
+    },
+    {
+     "lo": 1000000,
+     "hi": 2000000,
+     "n": 16
+    },
+    {
+     "lo": 2000000,
+     "hi": 1000000000,
+     "n": 9
+    }
+   ],
+   "builders": [
+    {
+     "name": "Beneteau",
+     "n": 120
+    },
+    {
+     "name": "Bavaria",
+     "n": 98
+    },
+    {
+     "name": "Jeanneau",
+     "n": 68
+    },
+    {
+     "name": "Lagoon",
+     "n": 57
+    },
+    {
+     "name": "Dufour",
+     "n": 37
+    },
+    {
+     "name": "Hanse",
+     "n": 20
+    },
+    {
+     "name": "Bali",
+     "n": 16
+    },
+    {
+     "name": "X-Yachts",
+     "n": 13
+    }
+   ]
+  },
+  "fr": {
+   "models": [
+    {
+     "name": "Jeanneau Sun Odyssey 410",
+     "slug": "jeanneau-sun-odyssey-410",
+     "n": 15,
+     "median": 270000
+    },
+    {
+     "name": "Beneteau Oceanis 38.1",
+     "slug": "beneteau-oceanis-38-1",
+     "n": 14,
+     "median": null
+    },
+    {
+     "name": "Beneteau Oceanis 30.1",
+     "slug": "beneteau-oceanis-30-1",
+     "n": 12,
+     "median": null
+    },
+    {
+     "name": "Beneteau Oceanis 31",
+     "slug": "beneteau-oceanis-31",
+     "n": 12,
+     "median": null
+    },
+    {
+     "name": "Beneteau Oceanis 35.1",
+     "slug": "beneteau-oceanis-35-1",
+     "n": 12,
+     "median": null
+    },
+    {
+     "name": "Bavaria 37 Cruiser",
+     "slug": "bavaria-37-cruiser",
+     "n": 10,
+     "median": null
+    },
+    {
+     "name": "Jeanneau Sun Odyssey 379",
+     "slug": null,
+     "n": 10,
+     "median": null
+    },
+    {
+     "name": "Beneteau Oceanis 323 Clipper",
+     "slug": null,
+     "n": 9,
+     "median": null
+    },
+    {
+     "name": "Beneteau Oceanis 40",
+     "slug": "beneteau-oceanis-40",
+     "n": 9,
+     "median": null
+    },
+    {
+     "name": "Beneteau Oceanis 40.1",
+     "slug": "beneteau-oceanis-40-1",
+     "n": 9,
+     "median": null
+    },
+    {
+     "name": "Beneteau Oceanis 411 Clipper",
+     "slug": "beneteau-oceanis-411-clipper",
+     "n": 9,
+     "median": null
+    },
+    {
+     "name": "Dufour 460",
+     "slug": "dufour-460",
+     "n": 9,
+     "median": null
+    }
+   ],
+   "decades": [
+    {
+     "decade": "before 1980",
+     "n": 102,
+     "median": 30000,
+     "p25": 16000,
+     "p75": 68000
+    },
+    {
+     "decade": "1980s",
+     "n": 185,
+     "median": 40000,
+     "p25": 25000,
+     "p75": 65000
+    },
+    {
+     "decade": "1990s",
+     "n": 249,
+     "median": 68000,
+     "p25": 40000,
+     "p75": 98000
+    },
+    {
+     "decade": "2000s",
+     "n": 502,
+     "median": 82000,
+     "p25": 55000,
+     "p75": 125000
+    },
+    {
+     "decade": "2010s",
+     "n": 329,
+     "median": 150000,
+     "p25": 109000,
+     "p75": 220000
+    },
+    {
+     "decade": "2020s",
+     "n": 210,
+     "median": 240000,
+     "p25": 159000,
+     "p75": 388000
+    }
+   ],
+   "hist": [
+    {
+     "lo": 0,
+     "hi": 25000,
+     "n": 138
+    },
+    {
+     "lo": 25000,
+     "hi": 50000,
+     "n": 252
+    },
+    {
+     "lo": 50000,
+     "hi": 75000,
+     "n": 263
+    },
+    {
+     "lo": 75000,
+     "hi": 100000,
+     "n": 210
+    },
+    {
+     "lo": 100000,
+     "hi": 150000,
+     "n": 270
+    },
+    {
+     "lo": 150000,
+     "hi": 200000,
+     "n": 154
+    },
+    {
+     "lo": 200000,
+     "hi": 300000,
+     "n": 134
+    },
+    {
+     "lo": 300000,
+     "hi": 400000,
+     "n": 64
+    },
+    {
+     "lo": 400000,
+     "hi": 600000,
+     "n": 54
+    },
+    {
+     "lo": 600000,
+     "hi": 1000000,
+     "n": 23
+    },
+    {
+     "lo": 1000000,
+     "hi": 2000000,
+     "n": 13
+    },
+    {
+     "lo": 2000000,
+     "hi": 1000000000,
+     "n": 6
+    }
+   ],
+   "builders": [
+    {
+     "name": "Beneteau",
+     "n": 360
+    },
+    {
+     "name": "Jeanneau",
+     "n": 303
+    },
+    {
+     "name": "Dufour",
+     "n": 206
+    },
+    {
+     "name": "Bavaria",
+     "n": 98
+    },
+    {
+     "name": "Lagoon",
+     "n": 40
+    },
+    {
+     "name": "Wauquiez",
+     "n": 35
+    },
+    {
+     "name": "Hanse",
+     "n": 28
+    },
+    {
+     "name": "X-Yachts",
+     "n": 24
+    }
+   ]
+  }
+ }
+}
