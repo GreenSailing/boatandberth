@@ -1,5 +1,5 @@
 {
- "made": "2026-12-13T12:28:22.581Z",
+ "made": "2026-12-14T05:15:39.928Z",
  "dataDate": "2026-12-13",
  "trackingSince": "2026-11-12",
  "rules": {
@@ -9214,6 +9214,548 @@
     {
      "name": "X-Yachts",
      "n": 24
+    }
+   ]
+  }
+ },
+ "articles": {
+  "ft40": {
+   "all": {
+    "n": 1210,
+    "median": 115000,
+    "p25": 80000,
+    "p75": 187000
+   },
+   "medianYear": 2007,
+   "countries": [
+    {
+     "code": "it",
+     "name": "Italy",
+     "n": 195,
+     "median": 98000,
+     "p25": 75000,
+     "p75": 170000,
+     "medianYear": 2004
+    },
+    {
+     "code": "fr",
+     "name": "France",
+     "n": 357,
+     "median": 109000,
+     "p25": 73000,
+     "p75": 160000,
+     "medianYear": 2005
+    },
+    {
+     "code": "gr",
+     "name": "Greece",
+     "n": 276,
+     "median": 110000,
+     "p25": 79000,
+     "p75": 167000,
+     "medianYear": 2006
+    },
+    {
+     "code": "es",
+     "name": "Spain",
+     "n": 142,
+     "median": 119000,
+     "p25": 88000,
+     "p75": 184000,
+     "medianYear": 2006
+    },
+    {
+     "code": "tr",
+     "name": "Turkey",
+     "n": 35,
+     "median": 121000,
+     "p25": 86000,
+     "p75": 245000,
+     "medianYear": 2006
+    },
+    {
+     "code": "hr",
+     "name": "Croatia",
+     "n": 200,
+     "median": 165000,
+     "p25": 113000,
+     "p75": 250000,
+     "medianYear": 2018
+    }
+   ],
+   "sameAge": [
+    {
+     "code": "hr",
+     "name": "Croatia",
+     "n": 38,
+     "median": 106000,
+     "p25": 93000,
+     "p75": 134000
+    },
+    {
+     "code": "gr",
+     "name": "Greece",
+     "n": 94,
+     "median": 113000,
+     "p25": 98000,
+     "p75": 135000
+    },
+    {
+     "code": "it",
+     "name": "Italy",
+     "n": 50,
+     "median": 115000,
+     "p25": 88000,
+     "p75": 146000
+    },
+    {
+     "code": "fr",
+     "name": "France",
+     "n": 106,
+     "median": 119000,
+     "p25": 99000,
+     "p75": 144000
+    },
+    {
+     "code": "es",
+     "name": "Spain",
+     "n": 42,
+     "median": 125000,
+     "p25": 108000,
+     "p75": 158000
+    },
+    {
+     "code": "tr",
+     "name": "Turkey",
+     "n": 16,
+     "median": 130000,
+     "p25": 107000,
+     "p75": 250000
+    }
+   ]
+  },
+  "cuts": {
+   "boats": 6179,
+   "everCut": 552,
+   "everShare": 8.9,
+   "medianCut": 7.2,
+   "p75Cut": 10.8,
+   "byCountry": [
+    {
+     "code": "gr",
+     "name": "Greece",
+     "n": 1171,
+     "share": 12.2,
+     "medianCut": 7.7
+    },
+    {
+     "code": "hr",
+     "name": "Croatia",
+     "n": 1338,
+     "share": 11.8,
+     "medianCut": 5.9
+    },
+    {
+     "code": "tr",
+     "name": "Turkey",
+     "n": 202,
+     "share": 8.4,
+     "medianCut": null
+    },
+    {
+     "code": "it",
+     "name": "Italy",
+     "n": 992,
+     "share": 5.7,
+     "medianCut": 8.5
+    },
+    {
+     "code": "es",
+     "name": "Spain",
+     "n": 743,
+     "share": 6.6,
+     "medianCut": 8.4
+    },
+    {
+     "code": "fr",
+     "name": "France",
+     "n": 1707,
+     "share": 7.4,
+     "medianCut": 6.7
+    }
+   ],
+   "byPrice": [
+    {
+     "label": "under €50k",
+     "n": 736,
+     "share": 8,
+     "medianCut": 10.9
+    },
+    {
+     "label": "€50k–100k",
+     "n": 1265,
+     "share": 10.7,
+     "medianCut": 7.2
+    },
+    {
+     "label": "€100k–200k",
+     "n": 1576,
+     "share": 9.9,
+     "medianCut": 7.2
+    },
+    {
+     "label": "€200k–400k",
+     "n": 1395,
+     "share": 8.5,
+     "medianCut": 7.6
+    },
+    {
+     "label": "over €400k",
+     "n": 1207,
+     "share": 7,
+     "medianCut": 5.6
+    }
+   ]
+  },
+  "age": {
+   "band": "36–42 ft monohulls",
+   "n": 1638,
+   "curve": [
+    {
+     "years": "1990–1991",
+     "mid": 1990.5,
+     "n": 47,
+     "median": 65000,
+     "p25": 48000,
+     "p75": 78000
+    },
+    {
+     "years": "1992–1993",
+     "mid": 1992.5,
+     "n": 42,
+     "median": 74000,
+     "p25": 60000,
+     "p75": 95000
+    },
+    {
+     "years": "1994–1995",
+     "mid": 1994.5,
+     "n": 33,
+     "median": 81000,
+     "p25": 69000,
+     "p75": 119000
+    },
+    {
+     "years": "1996–1997",
+     "mid": 1996.5,
+     "n": 31,
+     "median": 79000,
+     "p25": 56000,
+     "p75": 92000
+    },
+    {
+     "years": "1998–1999",
+     "mid": 1998.5,
+     "n": 57,
+     "median": 79000,
+     "p25": 68000,
+     "p75": 98000
+    },
+    {
+     "years": "2000–2001",
+     "mid": 2000.5,
+     "n": 88,
+     "median": 79000,
+     "p25": 70000,
+     "p75": 96000
+    },
+    {
+     "years": "2002–2003",
+     "mid": 2002.5,
+     "n": 118,
+     "median": 79000,
+     "p25": 67000,
+     "p75": 103000
+    },
+    {
+     "years": "2004–2005",
+     "mid": 2004.5,
+     "n": 124,
+     "median": 90000,
+     "p25": 77000,
+     "p75": 115000
+    },
+    {
+     "years": "2006–2007",
+     "mid": 2006.5,
+     "n": 108,
+     "median": 96000,
+     "p25": 79000,
+     "p75": 115000
+    },
+    {
+     "years": "2008–2009",
+     "mid": 2008.5,
+     "n": 96,
+     "median": 109000,
+     "p25": 90000,
+     "p75": 124000
+    },
+    {
+     "years": "2010–2011",
+     "mid": 2010.5,
+     "n": 69,
+     "median": 124000,
+     "p25": 110000,
+     "p75": 146000
+    },
+    {
+     "years": "2012–2013",
+     "mid": 2012.5,
+     "n": 73,
+     "median": 130000,
+     "p25": 115000,
+     "p75": 161000
+    },
+    {
+     "years": "2014–2015",
+     "mid": 2014.5,
+     "n": 55,
+     "median": 148000,
+     "p25": 99000,
+     "p75": 172000
+    },
+    {
+     "years": "2016–2017",
+     "mid": 2016.5,
+     "n": 89,
+     "median": 144000,
+     "p25": 110000,
+     "p75": 169000
+    },
+    {
+     "years": "2018–2019",
+     "mid": 2018.5,
+     "n": 115,
+     "median": 169000,
+     "p25": 135000,
+     "p75": 200000
+    },
+    {
+     "years": "2020–2021",
+     "mid": 2020.5,
+     "n": 89,
+     "median": 226000,
+     "p25": 192000,
+     "p75": 263000
+    },
+    {
+     "years": "2022–2023",
+     "mid": 2022.5,
+     "n": 117,
+     "median": 260000,
+     "p25": 228000,
+     "p75": 294000
+    },
+    {
+     "years": "2024–2025",
+     "mid": 2024.5,
+     "n": 59,
+     "median": 283000,
+     "p25": 247000,
+     "p75": 327000
+    }
+   ],
+   "yearlyLoss": 5.6
+  },
+  "brands": {
+   "names": [
+    "Bavaria",
+    "Beneteau",
+    "Jeanneau",
+    "Dufour",
+    "Hanse"
+   ],
+   "rows": [
+    {
+     "label": "33–36 ft",
+     "cells": [
+      {
+       "name": "Bavaria",
+       "n": 62,
+       "median": 65000,
+       "medianYear": 2005,
+       "sameEra": 72000,
+       "sameEraN": 19
+      },
+      {
+       "name": "Beneteau",
+       "n": 115,
+       "median": 74000,
+       "medianYear": 2006,
+       "sameEra": 104000,
+       "sameEraN": 29
+      },
+      {
+       "name": "Jeanneau",
+       "n": 140,
+       "median": 73000,
+       "medianYear": 2007,
+       "sameEra": 92000,
+       "sameEraN": 38
+      },
+      {
+       "name": "Dufour",
+       "n": 113,
+       "median": 99000,
+       "medianYear": 2015,
+       "sameEra": 107000,
+       "sameEraN": 42
+      },
+      {
+       "name": "Hanse",
+       "n": 23,
+       "median": 80000,
+       "medianYear": 2008,
+       "sameEra": null,
+       "sameEraN": 7
+      }
+     ]
+    },
+    {
+     "label": "37–40 ft",
+     "cells": [
+      {
+       "name": "Bavaria",
+       "n": 212,
+       "median": 100000,
+       "medianYear": 2011,
+       "sameEra": 108000,
+       "sameEraN": 88
+      },
+      {
+       "name": "Beneteau",
+       "n": 219,
+       "median": 114000,
+       "medianYear": 2010,
+       "sameEra": 129000,
+       "sameEraN": 85
+      },
+      {
+       "name": "Jeanneau",
+       "n": 165,
+       "median": 104000,
+       "medianYear": 2007,
+       "sameEra": 123000,
+       "sameEraN": 38
+      },
+      {
+       "name": "Dufour",
+       "n": 78,
+       "median": 105000,
+       "medianYear": 2007,
+       "sameEra": 138000,
+       "sameEraN": 23
+      },
+      {
+       "name": "Hanse",
+       "n": 42,
+       "median": 139000,
+       "medianYear": 2013,
+       "sameEra": 139000,
+       "sameEraN": 27
+      }
+     ]
+    },
+    {
+     "label": "41–44 ft",
+     "cells": [
+      {
+       "name": "Bavaria",
+       "n": 104,
+       "median": 113000,
+       "medianYear": 2006,
+       "sameEra": 171000,
+       "sameEraN": 28
+      },
+      {
+       "name": "Beneteau",
+       "n": 172,
+       "median": 120000,
+       "medianYear": 2007,
+       "sameEra": 135000,
+       "sameEraN": 41
+      },
+      {
+       "name": "Jeanneau",
+       "n": 171,
+       "median": 174000,
+       "medianYear": 2016,
+       "sameEra": 165000,
+       "sameEraN": 61
+      },
+      {
+       "name": "Dufour",
+       "n": 62,
+       "median": 156000,
+       "medianYear": 2013,
+       "sameEra": null,
+       "sameEraN": 14
+      },
+      {
+       "name": "Hanse",
+       "n": 15,
+       "median": 260000,
+       "medianYear": 2020,
+       "sameEra": null,
+       "sameEraN": 5
+      }
+     ]
+    },
+    {
+     "label": "45–49 ft",
+     "cells": [
+      {
+       "name": "Bavaria",
+       "n": 200,
+       "median": 158000,
+       "medianYear": 2015,
+       "sameEra": 168000,
+       "sameEraN": 98
+      },
+      {
+       "name": "Beneteau",
+       "n": 213,
+       "median": 195000,
+       "medianYear": 2013,
+       "sameEra": 189000,
+       "sameEraN": 82
+      },
+      {
+       "name": "Jeanneau",
+       "n": 176,
+       "median": 170000,
+       "medianYear": 2009,
+       "sameEra": 177000,
+       "sameEraN": 70
+      },
+      {
+       "name": "Dufour",
+       "n": 113,
+       "median": 224000,
+       "medianYear": 2018,
+       "sameEra": 194000,
+       "sameEraN": 65
+      },
+      {
+       "name": "Hanse",
+       "n": 84,
+       "median": 264000,
+       "medianYear": 2020,
+       "sameEra": 187000,
+       "sameEraN": 30
+      }
+     ]
     }
    ]
   }
