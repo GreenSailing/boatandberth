@@ -1,5 +1,5 @@
 {
- "made": "2026-12-14T05:15:39.928Z",
+ "made": "2026-12-14T06:25:37.005Z",
  "dataDate": "2026-12-13",
  "trackingSince": "2026-11-12",
  "rules": {
@@ -9568,6 +9568,148 @@
    ],
    "yearlyLoss": 5.6
   },
+  "catMono": {
+   "mono": {
+    "n": 1373,
+    "median": 139000,
+    "p25": 94000,
+    "p75": 220000,
+    "medianYear": 2008
+   },
+   "cat": {
+    "n": 383,
+    "median": 539000,
+    "p25": 414000,
+    "p75": 681000,
+    "medianYear": 2020
+   },
+   "countries": [
+    {
+     "code": "gr",
+     "name": "Greece",
+     "mono": 125000,
+     "monoN": 296,
+     "cat": 528000,
+     "catN": 87
+    },
+    {
+     "code": "hr",
+     "name": "Croatia",
+     "mono": 180000,
+     "monoN": 305,
+     "cat": 543000,
+     "catN": 144
+    },
+    {
+     "code": "tr",
+     "name": "Turkey",
+     "mono": 166000,
+     "monoN": 46,
+     "cat": 552000,
+     "catN": 21
+    },
+    {
+     "code": "it",
+     "name": "Italy",
+     "mono": 128000,
+     "monoN": 235,
+     "cat": 429000,
+     "catN": 38
+    },
+    {
+     "code": "es",
+     "name": "Spain",
+     "mono": 135000,
+     "monoN": 139,
+     "cat": 635000,
+     "catN": 50
+    },
+    {
+     "code": "fr",
+     "name": "France",
+     "mono": 118000,
+     "monoN": 349,
+     "cat": 485000,
+     "catN": 41
+    }
+   ],
+   "sameAge": {
+    "mono": {
+     "n": 281,
+     "median": 198000,
+     "p25": 165000,
+     "p75": 245000
+    },
+    "cat": {
+     "n": 183,
+     "median": 453000,
+     "p25": 386000,
+     "p75": 554000
+    }
+   }
+  },
+  "vat": [
+   {
+    "code": "gr",
+    "name": "Greece",
+    "n": 1171,
+    "paid": 34.7,
+    "notPaid": 43.5,
+    "unknown": 21.9,
+    "catNotPaid": 64.7,
+    "monoNotPaid": 38.1
+   },
+   {
+    "code": "hr",
+    "name": "Croatia",
+    "n": 1338,
+    "paid": 11.7,
+    "notPaid": 78.2,
+    "unknown": 10.2,
+    "catNotPaid": 79.4,
+    "monoNotPaid": 77.8
+   },
+   {
+    "code": "tr",
+    "name": "Turkey",
+    "n": 202,
+    "paid": 20.8,
+    "notPaid": 56.9,
+    "unknown": 22.3,
+    "catNotPaid": 65.3,
+    "monoNotPaid": 54.2
+   },
+   {
+    "code": "it",
+    "name": "Italy",
+    "n": 992,
+    "paid": 69.1,
+    "notPaid": 21.3,
+    "unknown": 9.7,
+    "catNotPaid": 57.4,
+    "monoNotPaid": 16.5
+   },
+   {
+    "code": "es",
+    "name": "Spain",
+    "n": 743,
+    "paid": 59.5,
+    "notPaid": 18.2,
+    "unknown": 22.3,
+    "catNotPaid": 46.8,
+    "monoNotPaid": 12.3
+   },
+   {
+    "code": "fr",
+    "name": "France",
+    "n": 1707,
+    "paid": 90,
+    "notPaid": 5.4,
+    "unknown": 4.5,
+    "catNotPaid": 26.2,
+    "monoNotPaid": 3.8
+   }
+  ],
   "brands": {
    "names": [
     "Bavaria",
