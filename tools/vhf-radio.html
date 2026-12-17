@@ -157,7 +157,7 @@ html[data-theme="dark"] main>section>button:not(.sec):not(.k),html[data-theme="d
 html[data-theme="dark"] .todo .goal,html[data-theme="dark"] details.say div,html[data-theme="dark"] #log,html[data-theme="dark"] .assessor{background:#1B3147;color:var(--ink)}
 html[data-theme="dark"] .todo .goal b,html[data-theme="dark"] details.say summary{color:var(--teal)}
 html[data-theme="dark"] .small,html[data-theme="dark"] .stage,html[data-theme="dark"] .todo .sit,html[data-theme="dark"] ol.steps small,html[data-theme="dark"] .boatline,html[data-theme="dark"] .typeinst{color:#9DB3C6}
-html[data-theme="dark"] .boatline b{color:var(--ink)}
+html[data-theme="dark"] .boatline b,html[data-theme="dark"] .boatmore b{color:var(--ink)}
 html[data-theme="dark"] .todo .dont,html[data-theme="dark"] .bad{color:#F08A80}
 html[data-theme="dark"] .ok{color:#6FCF97}
 html[data-theme="dark"] .assessor{border-left-color:var(--teal)}
@@ -612,7 +612,7 @@ function lcd(){
   const cursorList=(key)=>{const m=MENUS[key];return '<span class="mtitle">'+m.title+'</span>\n'+m.items.map((it,i)=>(i===radio.cur?"▶ ":"  ")+it).join("\n")+"\n";};
   if(radio.menu==="off"){
     const d=new Date();const date=["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"][d.getUTCMonth()]+String(d.getUTCDate()).padStart(2,"0");
-    s+='<div class="scr"><div class="l">\n50°24.8000N\n003°04.4000W\n'+date+' '+utc().replace(" UTC","").replace(/(\d\d)(\d\d)/,"$1:$2")+'\nMMSI '+CARD.mmsi+'</div><div class="r"><span class="big">'+String(radio.ch).padStart(2,"0")+'</span><span class="chname">'+(CHLABEL[radio.ch]||"")+'</span></div></div>';
+    const P=CARD.pos.split(" "),dm=v=>parseFloat(v).toFixed(4).padStart(7,"0");s+='<div class="scr"><div class="l">\n'+P[0]+'°'+dm(P[1])+P[2]+'\n'+P[3]+'°'+dm(P[4])+P[5]+'\n'+date+' '+utc().replace(" UTC","").replace(/(\d\d)(\d\d)/,"$1:$2")+'\nMMSI '+CARD.mmsi+'</div><div class="r"><span class="big">'+String(radio.ch).padStart(2,"0")+'</span><span class="chname">'+(CHLABEL[radio.ch]||"")+'</span></div></div>';
     if(radio.alarm) s+='<span class="alarm">RECEIVED DISTRESS\n '+radio.alarm.mmsi+" "+radio.alarm.nature.toUpperCase()+"\n "+radio.alarm.pos+"  POB "+radio.alarm.persons+'</span>\n';
     if(radio.rxIndividual) s+="RX INDIVIDUAL "+radio.rxIndividual+"\n";
     if(radio.distressSent) s+='<span class="alarm">DISTRESS SENT  WAITING FOR ACK\nCH16  '+(radio.nature==="undesignated"?"UNDESIGNATED":radio.nature.toUpperCase())+'</span>\n';
@@ -1035,7 +1035,7 @@ function skip(){
 }
 
 /* ---------- wiring ---------- */
-$("card").innerHTML="<span class=\"boatline\"><b>LIRA</b><span>· SW4321 · MMSI 237001457 · 37° 50.2' N 023° 36.4' E</span><button type=\"button\" id=\"boatI\" aria-label=\"More about your boat\" aria-expanded=\"false\">i</button></span><span class=\"boatmore\" id=\"boatMore\" hidden>Call sign: <b>Sierra Whiskey Four Three Two One</b><br>Channels: 16 distress and calling · 12 port authority · 09 Alimos Marina · 22 Olympia Radio weather (06, 10, 16, 22 UTC). Hellenic Coast Guard: 16 or DSC, phone 108 or 112.<br><span id=\"voskInfo\"></span></span>";
+$("card").innerHTML="<span class=\"boatline\"><b>LIRA</b><span>· SW4321 · MMSI 237001457 · 37° 50.2' N 023° 36.4' E</span><button type=\"button\" id=\"boatI\" aria-label=\"More about your boat\" aria-expanded=\"false\">i</button></span><span class=\"boatmore\" id=\"boatMore\" hidden>Position: <b>37° 50.2' N 023° 36.4' E</b><br>Call sign: <b>Sierra Whiskey Four Three Two One</b><br>Channels: 16 distress and calling · 12 port authority · 09 Alimos Marina · 22 Olympia Radio weather (06, 10, 16, 22 UTC). Hellenic Coast Guard: 16 or DSC, phone 108 or 112.<br><span id=\"voskInfo\"></span></span>";
 $("boatI").onclick=()=>{const m=$("boatMore"),o=m.hidden;m.hidden=!o;$("boatI").textContent=o?"×":"i";$("boatI").setAttribute("aria-expanded",String(o));};
 $("hear").onclick=()=>{ctx();say($("taskBrief").textContent);};
 $("done").onclick=mark;
