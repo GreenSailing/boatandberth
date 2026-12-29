@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Country guides: buying and keeping a sailboat in the Mediterranean | Boat &amp; Berth</title>
+<meta name="apple-itunes-app" content="app-id=6839174787">
+<title>Country guides: buying and keeping a sailboat in the Mediterranean</title>
 <meta name="description" content="Costs, checks, marinas and paperwork for eight countries, from the Boat &amp; Berth app. The full guides are free in the app.">
 <meta property="og:title" content="Country guides: buying and keeping a sailboat in the Mediterranean | Boat &amp; Berth">
 <meta property="og:description" content="Costs, checks, marinas and paperwork for eight countries, from the Boat &amp; Berth app. The full guides are free in the app.">
@@ -37,6 +38,9 @@ h1,h2,h3{font-family:"Caladea",Georgia,"Times New Roman",serif;line-height:1.15;
 /* top bar */
 .bar{background:var(--deep);color:#fff;position:sticky;top:0;z-index:5}
 .bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px}
+.mstrip{background:#E8793A;color:#13293D;text-align:center;padding:8px 16px;font-size:.9rem;line-height:1.4}.mstrip a{color:#13293D;font-weight:700}
+.bar .wrap>a{flex-shrink:0}.mnav summary{white-space:nowrap}@media (max-width:520px){.lang>span{display:none}.lang select{max-width:112px}.bar .wrap{gap:8px}.bar img{height:30px}.mstrip{font-size:.82rem}}
+.mnav{position:relative;margin-left:auto;color:#fff;font-weight:600}.mnav summary{cursor:pointer;list-style:none;padding:8px 4px}.mnav summary::-webkit-details-marker{display:none}.mnav summary::after{content:" ▾"}.mnav div{position:absolute;right:0;top:100%;background:#fff;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.2);padding:6px;min-width:190px;z-index:9}.mnav a{display:block;padding:9px 12px;color:#13293D;text-decoration:none;border-radius:6px;font-weight:500}.mnav a:hover{background:#EEF3F7}
 .bar img{height:38px;width:auto}
 .lang{display:flex;align-items:center;gap:8px;font-size:.85rem;color:#C9D8E4}
 .lang select{font:inherit;color:#fff;background:#1E3B55;border:1px solid #3B5B78;border-radius:8px;padding:8px 10px;min-height:40px}
@@ -56,6 +60,7 @@ h1,h2,h3{font-family:"Caladea",Georgia,"Times New Roman",serif;line-height:1.15;
 .store svg{width:26px;height:26px;fill:none;stroke:var(--orange);stroke-width:1.8;stroke-linecap:round;flex:none}
 .store small{display:block;font-size:.72rem;line-height:1.2;color:#C9D8E4}
 .store b{display:block;font-size:1.08rem;line-height:1.25;font-weight:600}
+a.store.live{text-decoration:none;cursor:pointer;box-shadow:0 0 0 2px var(--orange) inset}a.store.live:hover,a.store.live:focus-visible{filter:brightness(1.15)}
 .plans{padding:52px 0;background:var(--paper);border-top:1px solid var(--line)}
 .plans .note{margin:8px 0 0;color:var(--soft);max-width:44rem}
 .pcards{display:grid;grid-template-columns:1fr;gap:14px;margin-top:22px}
@@ -215,6 +220,28 @@ footer p{margin:0}
 .js .tabshots.one figure[hidden]{display:none}
 @media (max-width:520px){.journey button span{font-size:.72rem}.qlist{columns:1}}
 
+/* v0.218 site: main links and the market strip (filled weekly by tools/site_market.js) */
+.snav{display:flex;gap:2px;margin-left:auto}.snav a{color:#fff;text-decoration:none;font-weight:600;font-size:.93rem;padding:8px 9px;border-radius:8px;white-space:nowrap}.snav a:hover{background:#1E3B55}
+@media (max-width:1100px){.snav{display:none}}@media (min-width:1101px){.mnav{display:none}}.snav a.sget{background:#E8793A;color:#13293D}.snav a.sget:hover{background:#f08c52}@media (max-width:440px){.bar img{height:26px}.lang select{max-width:96px;padding:6px 6px}.mnav summary{padding:8px 2px}.bar .wrap{gap:6px;padding:0 12px}}
+.mkt{background:#fff;border-bottom:1px solid var(--line);padding:30px 0}
+.mkt .top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.mkt h2{font-size:clamp(1.4rem,3.4vw,1.9rem)}
+.mkt .top a{font-weight:600}
+.mkt .tl{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}
+.mkt .tl div{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--paper)}
+.mkt small{display:block;color:var(--soft);font-size:.8rem;line-height:1.3}
+.mkt b{display:block;font-size:1.45rem;font-variant-numeric:tabular-nums;line-height:1.25}
+.mkt .note{font-size:.82rem;color:var(--soft);margin:10px 0 0}
+.mkt .links{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px;font-size:.95rem}
+@media (max-width:760px){.mkt .tl{grid-template-columns:1fr 1fr}.mkt b{font-size:1.2rem}}
+.qrhero{display:none;align-items:center;gap:12px;margin-top:14px;max-width:30em;font-size:.88rem;color:#4a5d73;line-height:1.4}.qrhero img{width:84px;height:84px;background:#fff;border-radius:8px;border:1px solid #d5dfea;padding:3px;flex:none}@media (min-width:1000px) and (hover:hover){.qrhero{display:flex}}
+.modesban{background:#13293D;color:#fff;padding:56px 0;overflow:hidden}.modesban .wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:40px;align-items:center}
+.mbk{display:inline-block;font-size:.8rem;font-weight:600;letter-spacing:.04em;color:#E8793A;text-transform:uppercase}.modesban h2{color:#fff;margin:8px 0 10px}.modesban p{color:#c9d6e2}
+.mbbtn{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}.mbbtn a{padding:11px 16px;border-radius:10px;background:#E8793A;color:#13293D;font-weight:600;text-decoration:none}.mbbtn a+a{background:transparent;color:#fff;border:1px solid #ffffff55}
+.mbpics{position:relative;height:330px}.mbpics img{position:absolute;border-radius:12px;box-shadow:0 14px 34px rgba(0,0,0,.45);height:auto}
+.mbtab{width:78%;left:0;top:30px;border:6px solid #0b1a28;border-radius:16px}.mbph{width:28%;right:12%;top:0;border:5px solid #0b1a28;border-radius:18px}.mbph2{width:24%;right:0;top:60px;border:5px solid #0b1a28;border-radius:18px}
+@media (max-width:820px){.modesban .wrap{grid-template-columns:1fr}.mbpics{height:260px}}
+
 .g-head{background:var(--paper);border-bottom:1px solid var(--line);padding:34px 0 30px}
 .crumbs{font-size:.92rem;color:var(--soft);margin-bottom:12px}.crumbs a{color:var(--soft)}
 .g-head h1{font-size:clamp(1.8rem,5vw,2.7rem)}
@@ -245,6 +272,10 @@ table.g tr.grp td{background:var(--paper);font-weight:600;color:var(--deep)}
 .check{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
 .check b{display:block}.check p{margin:4px 0 0;font-size:.96rem}.check dl{margin:8px 0 0;display:grid;grid-template-columns:auto 1fr;gap:3px 10px;font-size:.9rem}.check dt{color:var(--soft)}.check dd{margin:0}
 .area{margin:14px 0 4px;font-weight:600}
+nav.toc{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:22px 0 0;max-width:46rem;font-size:.96rem}nav.toc ul{margin:0;padding-left:1.1em;line-height:1.6}nav.toc ul ul{font-size:.93rem}
+.g-body h2,.g-body h3{scroll-margin-top:70px}
+ol.steps{margin:6px 0 10px;padding-left:1.4em;line-height:1.55;max-width:48rem}ol.steps li{margin:0 0 7px}
+.needh{font-weight:600;margin:10px 0 4px}
 ul.mlist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:4px 18px}
 ul.mlist li{padding:5px 0;border-bottom:1px dashed var(--line);display:flex;justify-content:space-between;gap:10px}ul.mlist li span{color:var(--soft);text-align:right}
 .cta{margin:40px 0 0;background:var(--deep);color:#E6EEF4;border-radius:16px;padding:22px}
@@ -256,42 +287,7 @@ ul.mlist li{padding:5px 0;border-bottom:1px dashed var(--line);display:flex;just
 @media (min-width:820px){.factgrid{grid-template-columns:repeat(5,minmax(0,1fr))}ul.mlist{grid-template-columns:1fr 1fr}.glist{grid-template-columns:repeat(4,1fr)}}
 </style>
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <script data-goatcounter="https://boatandberth.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-
 <!--gcss--><style>.gnav{display:flex;gap:2px;margin-left:auto;margin-right:10px}.gnav a{color:#fff;text-decoration:none;font-weight:600;font-size:.93rem;padding:8px 9px;border-radius:8px;white-space:nowrap}.gnav a:hover{background:#1E3B55}.gnav a.ga{background:#E8793A;color:#13293D;margin-left:6px}.gnav a.ga:hover{background:#f08c52}.gnav a.gm{border:1px solid #3B5B78;margin-left:6px}@media (max-width:1240px){.gnav{display:none}}</style><!--/gcss-->
 </head>
 <body>
@@ -299,41 +295,6 @@ ul.mlist li{padding:5px 0;border-bottom:1px dashed var(--line);display:flex;just
   <div class="wrap">
     <a href="../" aria-label="Boat &amp; Berth"><img src="../img/logo-white.svg" width="164" height="38" alt="Boat &amp; Berth"></a>
     <!--gnav--><nav class="gnav" aria-label="Main"><a href="/market/">Market</a><a href="/market/countries.html">Countries</a><a href="/models/">Models</a><a href="/guides/">Guides</a><a href="/tools/">Learn</a><a href="/market/pulse/">Weekly</a><a class="ga" href="/app/">The app</a></nav><!--/gnav-->
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
     
     <label class="lang"><span>Language</span><select id="lang" aria-label="Language"><option value="../guides/" selected>English</option><option value="../de/guides/">Deutsch</option><option value="../fr/guides/">Français</option><option value="../it/guides/">Italiano</option><option value="../es/guides/">Español</option><option value="../nl/guides/">Nederlands</option><option value="../el/guides/">Ελληνικά</option></select></label>
   </div>
